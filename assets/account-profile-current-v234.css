@@ -34,6 +34,60 @@ app-cuenta .save-button.sonyer-saving{cursor:wait;opacity:.92}
 app-cuenta .save-button.sonyer-saving>span:last-child svg{display:none!important}
 app-cuenta .save-button.sonyer-saving>span:last-child:after{content:"";width:19px;height:19px;border:2px solid rgba(50,16,58,.25);border-top-color:#32103a;border-radius:50%;display:block;animation:sonyer-save-spin .65s linear infinite}
 @keyframes sonyer-save-spin{to{transform:rotate(360deg)}}
+
+/* V262: estado real de las notificaciones push en segundo plano. */
+app-cuenta .yapeton-push-status-row .service-copy{
+  gap:.55vw!important;
+}
+app-cuenta .yapeton-push-status-row .service-copy strong{
+  font-size:3.75cqw!important;
+  line-height:1.12!important;
+}
+app-cuenta .yapeton-push-status-row .push-status-badge{
+  width:max-content!important;
+  margin-top:.35cqw!important;
+  padding:1cqw 2.1cqw!important;
+  border-radius:99cqw!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:1.2cqw!important;
+  color:#118b79!important;
+  background:#ddf8f2!important;
+  font-size:2.55cqw!important;
+  line-height:1!important;
+  font-weight:850!important;
+  letter-spacing:.08cqw!important;
+  text-transform:uppercase!important;
+}
+app-cuenta .yapeton-push-status-row .push-status-badge::before{
+  content:""!important;
+  width:2.15cqw!important;
+  height:2.15cqw!important;
+  flex:0 0 2.15cqw!important;
+  border-radius:50%!important;
+  background:#20cba8!important;
+  box-shadow:0 0 0 1.1cqw rgba(32,203,168,.11)!important;
+}
+app-cuenta .yapeton-push-status-row[data-push-state="pending"] .push-status-badge,
+app-cuenta .yapeton-push-status-row[data-push-state="offline"] .push-status-badge{
+  color:#9b6a11!important;
+  background:#fff1cf!important;
+}
+app-cuenta .yapeton-push-status-row[data-push-state="pending"] .push-status-badge::before,
+app-cuenta .yapeton-push-status-row[data-push-state="offline"] .push-status-badge::before{
+  background:#e7a92e!important;
+  box-shadow:0 0 0 1.1cqw rgba(231,169,46,.11)!important;
+}
+app-cuenta .yapeton-push-status-row[data-push-state="blocked"] .push-status-badge,
+app-cuenta .yapeton-push-status-row[data-push-state="disabled"] .push-status-badge{
+  color:#b23b53!important;
+  background:#ffe7ec!important;
+}
+app-cuenta .yapeton-push-status-row[data-push-state="blocked"] .push-status-badge::before,
+app-cuenta .yapeton-push-status-row[data-push-state="disabled"] .push-status-badge::before{
+  background:#dd4c66!important;
+  box-shadow:0 0 0 1.1cqw rgba(221,76,102,.1)!important;
+}
 /* Borrado de historial V65: el progreso vive dentro del botón de confirmación. */
 .modal-danger.loading {
   display: inline-flex !important;

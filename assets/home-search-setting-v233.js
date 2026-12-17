@@ -65,7 +65,7 @@
       if (description.textContent !== descriptionText) description.textContent = descriptionText;
     }
     var count = root.querySelector(".section-count");
-    if (count && count.textContent !== "4 controles") count.textContent = "4 controles";
+    if (count && count.textContent !== "5 controles") count.textContent = "5 controles";
   }
 
   function syncSearchBox(box, enabled) {

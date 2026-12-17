@@ -336,7 +336,7 @@
   function ensureSystemWorker() {
     if (!('serviceWorker' in navigator)) return Promise.resolve(null);
     if (systemWorkerPromise) return systemWorkerPromise;
-    systemWorkerPromise = navigator.serviceWorker.register('/notification-sw-v261.js', { scope: '/' })
+    systemWorkerPromise = navigator.serviceWorker.register('/notification-sw-v262.js', { scope: '/' })
       .then(function (registration) {
         try { registration.update(); } catch (_) {}
         return navigator.serviceWorker.ready.then(function (readyRegistration) {
