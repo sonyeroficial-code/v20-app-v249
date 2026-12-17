@@ -32,7 +32,7 @@
     </style>
     <script>
     (function () {
-      var migrationKey = 'v97-voucher-share-fast-logo-build-258';
+      var migrationKey = 'v98-voucher-share-stable-logo-build-259';
       document.documentElement.classList.add('v156-cache-migration');
 
       var savedName = String(localStorage.getItem('titular') || '').trim();
@@ -72,7 +72,7 @@
         localStorage.setItem(migrationKey, 'done');
         if (removed[0] + removed[1] > 0) {
           var next = new URL(window.location.href);
-          next.searchParams.set('app-build', '258');
+          next.searchParams.set('app-build', '259');
           window.location.replace(next.toString());
           return;
         }
@@ -107,7 +107,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <script src="/assets/ios-viewport-fix-v250.js?v=252"></script>
     <script src="/assets/voucher-share-fix-v255.js?v=255"></script>
-    <script src="/assets/voucher-share-direct-v256.js?v=258" type="module"></script>
+    <script src="/assets/voucher-share-direct-v256.js?v=259" type="module"></script>
     <!-- Sin favicon en web; el icono solo aparece al instalar la app (viene del manifest) -->
     <link rel="icon" href="data:,">
     <link rel="manifest" href="/manifest.webmanifest">
