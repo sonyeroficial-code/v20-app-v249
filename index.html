@@ -32,7 +32,7 @@
     </style>
     <script>
     (function () {
-      var migrationKey = 'v91-ios-stable-keyboard-build-252';
+      var migrationKey = 'v92-ios-screen-background-build-253';
       document.documentElement.classList.add('v156-cache-migration');
 
       var savedName = String(localStorage.getItem('titular') || '').trim();
@@ -72,7 +72,7 @@
         localStorage.setItem(migrationKey, 'done');
         if (removed[0] + removed[1] > 0) {
           var next = new URL(window.location.href);
-          next.searchParams.set('app-build', '252');
+          next.searchParams.set('app-build', '253');
           window.location.replace(next.toString());
           return;
         }
@@ -110,6 +110,7 @@
     <link rel="icon" href="data:,">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#742284">
+    <script src="/assets/ios-screen-background-v253.js?v=253"></script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="/assets/icons/Icon.png">
