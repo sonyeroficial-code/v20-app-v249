@@ -55,11 +55,16 @@
     var field = event.target;
     if (!field || !field.matches || !field.matches(".setup-overlay input, .setup-overlay textarea, .setup-overlay select")) return;
     schedule();
-    [90, 240].forEach(function (delay) {
+    var iosKeyboard = typeof window.__iosViewportMetricsV250 === "function";
+    (iosKeyboard ? [180, 360] : [90, 240]).forEach(function (delay) {
       setTimeout(function () {
         if (!field.isConnected || document.activeElement !== field) return;
         try {
-          field.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+          field.scrollIntoView({
+            block: "center",
+            inline: "nearest",
+            behavior: iosKeyboard ? "auto" : "smooth"
+          });
         } catch (_) {
           field.scrollIntoView(false);
         }

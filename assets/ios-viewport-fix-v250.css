@@ -1,4 +1,4 @@
-/* V250: altura estable y área segura para Safari/PWA en iPhone y iPad. */
+/* V251: altura estable, área segura y teclado sin saltos en iPhone/iPad. */
 html.ios-viewport-v250,
 html.ios-viewport-v250 body,
 html.ios-viewport-v250 app-root {
@@ -36,4 +36,54 @@ html.ios-viewport-v250 :is(
   app-home .alert.flex-column
 ) {
   height: var(--app-height) !important;
+}
+
+/*
+ * iOS desplaza el visualViewport al enfocar un campo. Solo las pantallas con
+ * formulario siguen ese rectángulo visible; la raíz permanece estable para
+ * que el resto de la interfaz no se estire ni deje una franja inferior.
+ */
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root :is(
+  app-login-user,
+  app-cambiarpassword,
+  app-recuperar-password,
+  app-registrar-user
+).bebote-keyboard-open {
+  top: var(--ios-visual-offset-top, 0px) !important;
+  bottom: auto !important;
+  height: var(--ios-interactive-height) !important;
+  min-height: 0 !important;
+  max-height: var(--ios-interactive-height) !important;
+  transform: none !important;
+}
+
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root :is(
+  app-login-user .bebote-login-screen,
+  app-cambiarpassword .auth-screen,
+  app-recuperar-password .auth-screen,
+  app-registrar-user .auth-screen
+) {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow-y: auto !important;
+  scroll-padding-top: 16px !important;
+  scroll-padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-cuenta.setup-keyboard-open .setup-overlay {
+  top: var(--ios-visual-offset-top, 0px) !important;
+  bottom: auto !important;
+  height: var(--ios-interactive-height) !important;
+  min-height: 0 !important;
+  max-height: var(--ios-interactive-height) !important;
+  transform: none !important;
+}
+
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-cuenta.setup-keyboard-open .setup-sheet {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow-y: auto !important;
+  scroll-padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)) !important;
 }

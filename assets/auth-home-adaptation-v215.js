@@ -62,11 +62,16 @@
     var host = target.closest(hostSelector);
     if (!host) return;
 
-    [90, 240].forEach(function (delay) {
+    var iosKeyboard = typeof window.__iosViewportMetricsV250 === "function";
+    (iosKeyboard ? [180, 360] : [90, 240]).forEach(function (delay) {
       setTimeout(function () {
         if (!target.isConnected || document.activeElement !== target) return;
         try {
-          target.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+          target.scrollIntoView({
+            block: "center",
+            inline: "nearest",
+            behavior: iosKeyboard ? "auto" : "smooth"
+          });
         } catch (_) {
           target.scrollIntoView(false);
         }

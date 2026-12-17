@@ -18,6 +18,14 @@
 
   root.classList.add("ios-viewport-v250");
 
+  function keyboardFieldFocused() {
+    var field = document.activeElement;
+    if (!field || !field.matches || field.disabled || field.readOnly) return false;
+    if (field.matches("textarea, select, [contenteditable='true']")) return true;
+    if (!field.matches("input")) return false;
+    return !/^(button|checkbox|color|file|hidden|image|radio|range|reset|submit)$/i.test(field.type || "text");
+  }
+
   function metrics() {
     var viewport = window.visualViewport;
     var innerHeight = Math.max(1, Math.round(window.innerHeight || 0));
@@ -31,13 +39,17 @@
      * se usa cuando realmente se abrió el teclado.
      */
     var layoutHeight = Math.max(innerHeight, clientHeight, visualHeight + visualTop);
-    var keyboardOpen = !!viewport && visualHeight < layoutHeight * 0.78;
+    var keyboardReduced = !!viewport && visualHeight < layoutHeight * 0.78;
+    var keyboardOpen = keyboardReduced && (
+      keyboardFieldFocused() || root.classList.contains("ios-keyboard-open-v250")
+    );
 
     return {
       layoutHeight: layoutHeight,
       interactiveHeight: keyboardOpen ? visualHeight : layoutHeight,
       visualHeight: visualHeight,
       visualTop: visualTop,
+      keyboardHeight: keyboardOpen ? Math.max(0, layoutHeight - visualHeight) : 0,
       keyboardOpen: keyboardOpen
     };
   }
@@ -56,6 +68,7 @@
     }
 
     root.style.setProperty("--ios-visual-offset-top", current.visualTop + "px");
+    root.style.setProperty("--ios-keyboard-height", current.keyboardHeight + "px");
     root.classList.toggle("ios-keyboard-open-v250", current.keyboardOpen);
   }
 
