@@ -18,6 +18,9 @@
   }
 
   function viewportHeight() {
+    if (typeof window.__iosViewportMetricsV250 === "function") {
+      return window.__iosViewportMetricsV250().interactiveHeight;
+    }
     var viewport = window.visualViewport;
     var height = viewport && viewport.height
       ? viewport.height
@@ -42,7 +45,10 @@
 
     var viewport = window.visualViewport;
     var layoutHeight = Math.max(1, window.innerHeight || document.documentElement.clientHeight || height);
-    var keyboardOpen = !!viewport && height < layoutHeight * 0.78;
+    var iosMetrics = typeof window.__iosViewportMetricsV250 === "function"
+      ? window.__iosViewportMetricsV250()
+      : null;
+    var keyboardOpen = iosMetrics ? iosMetrics.keyboardOpen : (!!viewport && height < layoutHeight * 0.78);
     host.classList.toggle("bebote-keyboard-open", keyboardOpen);
   }
 

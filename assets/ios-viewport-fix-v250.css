@@ -1,0 +1,39 @@
+/* V250: altura estable y área segura para Safari/PWA en iPhone y iPad. */
+html.ios-viewport-v250,
+html.ios-viewport-v250 body,
+html.ios-viewport-v250 app-root {
+  width: 100% !important;
+  height: var(--app-height) !important;
+  min-height: var(--app-height) !important;
+  max-height: var(--app-height) !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+html.ios-viewport-v250 body {
+  position: fixed !important;
+  inset: 0 !important;
+}
+
+html.ios-viewport-v250 app-root {
+  position: relative !important;
+  display: block !important;
+}
+
+html.ios-viewport-v250 app-root > router-outlet + * {
+  width: 100% !important;
+  height: var(--app-height) !important;
+  min-height: 0 !important;
+  max-height: var(--app-height) !important;
+  overflow-x: hidden !important;
+}
+
+/* Los contenedores fijos llegan hasta el área del indicador de inicio. */
+html.ios-viewport-v250 :is(
+  app-preload,
+  app-preload .entrance,
+  app-preload .father,
+  app-home .alert.flex-column
+) {
+  height: var(--app-height) !important;
+}

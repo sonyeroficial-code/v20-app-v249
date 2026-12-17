@@ -14,8 +14,13 @@
 
   function viewportSize() {
     var viewport = window.visualViewport;
+    var iosMetrics = typeof window.__iosViewportMetricsV250 === "function"
+      ? window.__iosViewportMetricsV250()
+      : null;
     return {
-      height: Math.max(1, Math.round(viewport && viewport.height || window.innerHeight || document.documentElement.clientHeight || 1)),
+      height: iosMetrics
+        ? iosMetrics.layoutHeight
+        : Math.max(1, Math.round(viewport && viewport.height || window.innerHeight || document.documentElement.clientHeight || 1)),
       width: Math.max(1, Math.round(viewport && viewport.width || window.innerWidth || document.documentElement.clientWidth || 1))
     };
   }

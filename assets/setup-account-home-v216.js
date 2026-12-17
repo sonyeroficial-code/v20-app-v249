@@ -13,6 +13,9 @@
   }
 
   function viewportHeight() {
+    if (typeof window.__iosViewportMetricsV250 === "function") {
+      return window.__iosViewportMetricsV250().interactiveHeight;
+    }
     var viewport = window.visualViewport;
     return Math.max(1, Math.round(viewport && viewport.height
       ? viewport.height
@@ -35,8 +38,12 @@
     }
 
     var layoutHeight = Math.max(1, window.innerHeight || document.documentElement.clientHeight || height);
-    currentHost.classList.toggle("setup-keyboard-open",
-      !!window.visualViewport && height < layoutHeight * .78);
+    var iosMetrics = typeof window.__iosViewportMetricsV250 === "function"
+      ? window.__iosViewportMetricsV250()
+      : null;
+    currentHost.classList.toggle("setup-keyboard-open", iosMetrics
+      ? iosMetrics.keyboardOpen
+      : (!!window.visualViewport && height < layoutHeight * .78));
   }
 
   function schedule() {
