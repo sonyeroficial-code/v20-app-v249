@@ -32,7 +32,7 @@
     </style>
     <script>
     (function () {
-      var migrationKey = 'v89-ios-viewport-build-250';
+      var migrationKey = 'v90-ios-keyboard-build-251';
       document.documentElement.classList.add('v156-cache-migration');
 
       var savedName = String(localStorage.getItem('titular') || '').trim();
@@ -72,7 +72,7 @@
         localStorage.setItem(migrationKey, 'done');
         if (removed[0] + removed[1] > 0) {
           var next = new URL(window.location.href);
-          next.searchParams.set('app-build', '250');
+          next.searchParams.set('app-build', '251');
           window.location.replace(next.toString());
           return;
         }
@@ -105,7 +105,7 @@
     <title>App</title>
     <base href="/">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <script src="/assets/ios-viewport-fix-v250.js?v=250"></script>
+    <script src="/assets/ios-viewport-fix-v250.js?v=251"></script>
     <!-- Sin favicon en web; el icono solo aparece al instalar la app (viene del manifest) -->
     <link rel="icon" href="data:,">
     <link rel="manifest" href="/manifest.webmanifest">
@@ -249,7 +249,7 @@
 <link rel="stylesheet" href="/assets/recovery-phone-v20.css?v=22">
   <link rel="stylesheet" href="/assets/biometric-intro-v20.css?v=7">
 
-<link rel="stylesheet" href="/assets/ui-overlays-responsive.css"><link rel="stylesheet" href="/assets/recarga-operator-logos-v92.css?v=94"><link rel="stylesheet" href="/assets/ios-viewport-fix-v250.css?v=250"><link rel="modulepreload" href="/chunk-P7IHZQYO.js"><link rel="modulepreload" href="/chunk-4VTIYX4K.js"><link rel="modulepreload" href="/chunk-R2CWIRZ5.js"><link rel="modulepreload" href="/chunk-3XU36L7K.js"><link rel="modulepreload" href="/chunk-L7ZFO3MM.js"><link rel="modulepreload" href="/chunk-SPI2JIBE.js"><link rel="modulepreload" href="/chunk-JU52QZYZ.js"><link rel="modulepreload" href="/chunk-O425J5IE.js"><link rel="modulepreload" href="/chunk-54T6QQR2.js"><link rel="modulepreload" href="/chunk-CN73YWMT.js"><link rel="modulepreload" href="/chunk-KSI2VENR.js"><link rel="modulepreload" href="/chunk-CPY2PVHH.js"><link rel="modulepreload" href="/chunk-V726JLR5.js"><link rel="modulepreload" href="/chunk-OKMIFRQF.js"><link rel="modulepreload" href="/chunk-CGT2X6C5.js"></head>
+<link rel="stylesheet" href="/assets/ui-overlays-responsive.css"><link rel="stylesheet" href="/assets/recarga-operator-logos-v92.css?v=94"><link rel="stylesheet" href="/assets/ios-viewport-fix-v250.css?v=251"><link rel="modulepreload" href="/chunk-P7IHZQYO.js"><link rel="modulepreload" href="/chunk-4VTIYX4K.js"><link rel="modulepreload" href="/chunk-R2CWIRZ5.js"><link rel="modulepreload" href="/chunk-3XU36L7K.js"><link rel="modulepreload" href="/chunk-L7ZFO3MM.js"><link rel="modulepreload" href="/chunk-SPI2JIBE.js"><link rel="modulepreload" href="/chunk-JU52QZYZ.js"><link rel="modulepreload" href="/chunk-O425J5IE.js"><link rel="modulepreload" href="/chunk-54T6QQR2.js"><link rel="modulepreload" href="/chunk-CN73YWMT.js"><link rel="modulepreload" href="/chunk-KSI2VENR.js"><link rel="modulepreload" href="/chunk-CPY2PVHH.js"><link rel="modulepreload" href="/chunk-V726JLR5.js"><link rel="modulepreload" href="/chunk-OKMIFRQF.js"><link rel="modulepreload" href="/chunk-CGT2X6C5.js"></head>
   <body>
     <!-- Splash visible inmediatamente (logo solo en app instalada) -->
     <div id="splash">
@@ -273,7 +273,7 @@
 
     <script>(function(){if(!("serviceWorker" in navigator))return;var once=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(once)return;once=true;if(sessionStorage.getItem("v20-updated-once")==="1")return;sessionStorage.setItem("v20-updated-once","1");location.reload();});window.addEventListener("load",function(){navigator.serviceWorker.getRegistration().then(function(reg){if(reg&&navigator.onLine)return reg.update().catch(function(){});}).catch(function(){});});})();</script><app-root></app-root>
     <script src="/assets/setup-account-flow-v1.js?v=216"></script>
-    <script src="/assets/setup-account-home-v216.js?v=250"></script>
+    <script src="/assets/setup-account-home-v216.js?v=251"></script>
     <script src="/assets/add-movement-fullscreen-v71.js?v=71"></script>
     <script src="/assets/notifications-current-v235.js?v=235" data-notifications-script-v235></script>
     <script src="/assets/live-balance-v136.js?v=139"></script>
@@ -318,7 +318,7 @@
 <script src="/assets/yapear-default-contacts-only-v242.js?v=242" type="module"></script>
 <script src="/assets/banco-destino-yape-v187.js?v=187"></script>
 <script src="/assets/login-bebote-clean-v209.js?v=209"></script>
-<script src="/assets/auth-home-adaptation-v215.js?v=250"></script>
+<script src="/assets/auth-home-adaptation-v215.js?v=251"></script>
 <script src="/assets/company-name-format-v239.js?v=239" type="module"></script>
 <script src="/main-V238-ADAPTACION-EMPRESAS.js?v=249" type="module"></script>
 </body>
