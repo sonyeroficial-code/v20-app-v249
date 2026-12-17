@@ -66,6 +66,42 @@ function waitForImages(root) {
   );
 }
 
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () =>
+      reject(reader.error || new Error("No se pudo cargar una imagen"));
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function inlineCaptureImages(root) {
+  const images = Array.from(root.querySelectorAll("img"));
+  await Promise.all(
+    images.map(async (image) => {
+      const source = image.currentSrc || image.src || "";
+      if (!source || source.startsWith("data:") || source.startsWith("blob:")) {
+        return;
+      }
+
+      try {
+        await Promise.race([
+          (async () => {
+            const response = await fetch(source, { cache: "force-cache" });
+            if (!response.ok) return;
+            const dataUrl = await blobToDataUrl(await response.blob());
+            image.removeAttribute("srcset");
+            image.src = dataUrl;
+            await image.decode?.().catch(() => {});
+          })(),
+          new Promise((resolve) => window.setTimeout(resolve, 3500)),
+        ]);
+      } catch (_) {}
+    }),
+  );
+}
+
 function canvasToBlob(canvas) {
   return new Promise((resolve, reject) => {
     canvas.toBlob(
@@ -112,6 +148,23 @@ function buildCaptureSurface(receipt) {
       characterImage.style.opacity = "1";
       characterImage.style.transition = "none";
     }
+
+    let logoOverlay = characterClone.querySelector(".yape-logo-overlay");
+    if (!logoOverlay) {
+      logoOverlay = document.createElement("div");
+      logoOverlay.className = "yape-logo-overlay";
+      logoOverlay.appendChild(document.createElement("img"));
+      characterClone.appendChild(logoOverlay);
+    }
+    const movementLogo = characterClone.classList.contains(
+      "movimiento-voucher-logo",
+    );
+    logoOverlay.style.cssText = `position:absolute;top:12vw;left:${movementLogo ? "9.5vw" : "8vw"};z-index:3;display:block;`;
+    const logoImage = logoOverlay.querySelector("img");
+    logoImage.src = "/assets/LogoYape.svg";
+    logoImage.alt = "Yape";
+    logoImage.style.cssText = `display:block;width:${movementLogo ? "12vw" : "15vw"};height:auto;opacity:1;visibility:visible;`;
+
     surface.appendChild(characterClone);
   } else {
     surface.style.paddingTop = "6vw";
@@ -156,6 +209,7 @@ async function prepareReceipt(force = false) {
 
     const surface = buildCaptureSurface(receipt);
     try {
+      await inlineCaptureImages(surface);
       await waitForImages(surface);
       const canvas = await html2canvas(surface, {
         useCORS: true,
