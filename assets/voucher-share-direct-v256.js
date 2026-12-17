@@ -4,6 +4,7 @@ const html2canvas = loadHtml2Canvas();
 window.__voucherShareDirectV256Installed = true;
 const SHARE_SELECTOR =
   "#recibo-padre .compartir, app-yapeo .compartir, app-yapeo-editado .compartir";
+const CAPTURE_LOGO_DATA_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACiCAMAAAC+hDXEAAADAFBMVEVMaXH///8Az7T////////////////////d//////8A05b///////////////////////////////////////////////////////////////////////////////////////////////////////8Ax8f///8A0LT///////////////////8Az7T///////////////////8Az7P///////////////////////////////////////////////////////////////////////////////////////////8A0LP///8Az7QA0bX///////////8A0LQAz7T///////8A0LQAz7QA0LP///////////////////////////////8A0LT///////////8A0bUAzLEAz7P///////////////////8A0LT///////////8A0LT///////8A0LMA07b///////////////////////////8A0bf///////////8A0LT///8A27j///8Az7T///////8A0LT///////////////////////////////////8A0LQA0bT///8Az7QAz7b///////////8A1KoA0LQAzrT///8A0LL///////////////8AzrUA0LMA0LT///////8Az7T///8A0LQA0LT///////8AzbD///////8Az7QA0LT///////8A0LUAzrQA0LMA0LQAz7QA0LP///8A0LMA0LQAz7QA0rAA0LMA0LP///////////////////8A0rT///////8A0bT///8A0LP///8A0LT///////8A0LT///8A0LX///8A0LQA0LT///8A0LQAz7QAz68Az7QAzLsA0bX///8A0LT///8A0LMA0LQA0LQAz7QA0LQA0LMA0LQA0LQAz7QAz7QA0LMAz7MAzrQAz7MAz7QAz7f///////8Az7MA0LQA0LMA0rMA0LT///8A0LQA0LMAz7QAz7QAz7QA0LT///8flMG8AAAA/nRSTlMA/f5ECAT7/gEKAl74/ITbIa2cBQPdcQwPBxQCGmL0+d8Wb+ErBA729/Dyp2j06JOYOO34geVL55HQTnvNo9V3QDTj9e4TmbvOxL3XN1ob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";
 
 let prepared = null;
 let preparing = null;
@@ -62,42 +63,6 @@ function waitForImages(root) {
             }),
         new Promise((resolve) => window.setTimeout(resolve, 2500)),
       ]);
-    }),
-  );
-}
-
-function blobToDataUrl(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result || ""));
-    reader.onerror = () =>
-      reject(reader.error || new Error("No se pudo cargar una imagen"));
-    reader.readAsDataURL(blob);
-  });
-}
-
-async function inlineCaptureImages(root) {
-  const images = Array.from(root.querySelectorAll("img"));
-  await Promise.all(
-    images.map(async (image) => {
-      const source = image.currentSrc || image.src || "";
-      if (!source || source.startsWith("data:") || source.startsWith("blob:")) {
-        return;
-      }
-
-      try {
-        await Promise.race([
-          (async () => {
-            const response = await fetch(source, { cache: "force-cache" });
-            if (!response.ok) return;
-            const dataUrl = await blobToDataUrl(await response.blob());
-            image.removeAttribute("srcset");
-            image.src = dataUrl;
-            await image.decode?.().catch(() => {});
-          })(),
-          new Promise((resolve) => window.setTimeout(resolve, 3500)),
-        ]);
-      } catch (_) {}
     }),
   );
 }
@@ -161,7 +126,7 @@ function buildCaptureSurface(receipt) {
     );
     logoOverlay.style.cssText = `position:absolute;top:12vw;left:${movementLogo ? "9.5vw" : "8vw"};z-index:3;display:block;`;
     const logoImage = logoOverlay.querySelector("img");
-    logoImage.src = "/assets/LogoYape.svg";
+    logoImage.src = CAPTURE_LOGO_DATA_URL;
     logoImage.alt = "Yape";
     logoImage.style.cssText = `display:block;width:${movementLogo ? "12vw" : "15vw"};height:auto;opacity:1;visibility:visible;`;
 
@@ -171,7 +136,7 @@ function buildCaptureSurface(receipt) {
     const logoBox = document.createElement("div");
     logoBox.style.cssText = "width:90%;padding-bottom:8vw;";
     const logo = document.createElement("img");
-    logo.src = "/assets/LogoYape.svg";
+    logo.src = CAPTURE_LOGO_DATA_URL;
     logo.alt = "";
     logo.style.cssText = "width:15vw;height:auto;display:block;";
     logoBox.appendChild(logo);
@@ -209,7 +174,6 @@ async function prepareReceipt(force = false) {
 
     const surface = buildCaptureSurface(receipt);
     try {
-      await inlineCaptureImages(surface);
       await waitForImages(surface);
       const canvas = await html2canvas(surface, {
         useCORS: true,
