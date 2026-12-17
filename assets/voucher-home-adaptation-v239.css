@@ -35,6 +35,18 @@ app-yapeo.voucher-ios #recibo-padre.father{
   padding-bottom:max(env(safe-area-inset-bottom,0px),14px)!important;
 }
 
+/* En iPhone la X debe quedar debajo del reloj/isla dinámica. */
+app-yapeo.voucher-ios #recibo-padre > .inicioCom,
+app-yapeo.voucher-ios #recibo-padre > #inicioCom-btn,
+html.ios-viewport-v250 app-yapeo #recibo-padre > .inicioCom,
+html.ios-viewport-v250 app-yapeo #recibo-padre > #inicioCom-btn,
+html.ios-viewport-v250 app-yapeo-editado #recibo-padre > .inicioCom,
+html.ios-viewport-v250 app-yapeo-editado #recibo-padre > #inicioCom-btn{
+  top:max(env(safe-area-inset-top,0px),5.5vw)!important;
+  right:max(env(safe-area-inset-right,0px),0px)!important;
+  z-index:10!important;
+}
+
 app-yapeo.voucher-short .personaje-banner{
   min-height:48vw!important;
 }
