@@ -1,0 +1,29 @@
+V20 — DATOS DE MI CUENTA VISIBLE 3.29 (BUILD 249)
+
+INSTALACIÓN
+1. Extrae el archivo ZIP completo.
+2. Abre la carpeta V20-APP-V249 en Acode.
+3. Ejecuta index.html desde el servidor de Acode.
+
+ESTRUCTURA
+- index.html: inicio de la aplicación.
+- manifest.webmanifest: configuración de instalación.
+- assets/pantallas/: anuncios y recursos separados por cada pantalla.
+- assets/: estilos, iconos compartidos y lógica adicional.
+- chunk-*.js: módulos internos necesarios para las pantallas.
+- main-V238-ADAPTACION-EMPRESAS.js: archivo principal activo.
+- notification-sw-v151.js: notificaciones de la aplicación.
+
+IMPORTANTE
+- No cambies los nombres ni muevas los archivos chunk-*.js.
+- No abras index.html directamente como file://; usa el servidor de Acode.
+- Las versiones antiguas que ya no utilizaba la app fueron eliminadas.
+- Revisa GUIA-CARPETAS.txt para ubicar rápidamente cada anuncio.
+
+CAMBIOS CONSERVADOS
+- Contactos guardados con Supabase y respaldo local.
+- Nombres empresariales completos en el voucher.
+- Contactos originales en “Yapear a”; los guardados no aparecen allí.
+- Pantalla de contactos con la misma lógica responsive del Home.
+- Los iconos animados del Home conservan su tamaño al volver desde otra app.
+- “Datos de mi cuenta” abre correctamente sin quedarse en una pantalla morada.

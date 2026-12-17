@@ -1,0 +1,896 @@
+/*
+ * Mi cuenta V198
+ * Usa la misma logica de viewport del Home: ocupa el ancho real del
+ * dispositivo, respeta las areas seguras y conserva el scroll interno.
+ */
+body app-root app-cuenta {
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: var(--app-height, 100dvh) !important;
+  overflow: hidden !important;
+  background: #f7f4f8 !important;
+}
+
+body app-root app-cuenta .cuenta-root,
+body app-root app-cuenta .cuenta-root.theme-dark {
+  --purple: #7c168e !important;
+  --purple-bright: #9820a8 !important;
+  --mint: #2fd3c0 !important;
+  --ink: #231b25 !important;
+  --ink-soft: #766d79 !important;
+  --ink-faint: #a299a5 !important;
+  --line: #e7dfe9 !important;
+  --surface: #ffffff !important;
+  --surface-soft: #f4eff5 !important;
+  --danger: #d94e5c !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  height: var(--app-height, 100dvh) !important;
+  transform: none !important;
+  overflow: hidden !important;
+  container-type: inline-size;
+  color: var(--ink) !important;
+  background:
+    radial-gradient(circle at 88% 3%, rgba(146, 31, 165, .11), transparent 26%),
+    linear-gradient(180deg, #fbf9fc 0%, #f7f4f8 100%) !important;
+  color-scheme: light !important;
+}
+
+body app-root app-cuenta .cuenta-scroll {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 3.8cqw)
+    4.7cqw
+    calc(env(safe-area-inset-bottom, 0px) + 29cqw) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain !important;
+  scroll-behavior: smooth;
+  scrollbar-width: none !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+body app-root app-cuenta .cuenta-scroll::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Encabezado */
+body app-root app-cuenta .account-topbar {
+  min-height: 19cqw !important;
+  height: auto !important;
+  margin: 0 0 3.2cqw !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: 11cqw minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 3.2cqw !important;
+  animation: none !important;
+}
+
+body app-root app-cuenta .account-topbar .icon-button {
+  width: 11cqw !important;
+  height: 11cqw !important;
+  padding: 0 !important;
+  border: 1px solid rgba(54, 31, 59, .08) !important;
+  border-radius: 4cqw !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #201b22 !important;
+  background: rgba(255, 255, 255, .96) !important;
+  box-shadow: 0 2.2cqw 5cqw rgba(65, 34, 72, .08) !important;
+}
+
+body app-root app-cuenta .account-topbar .icon-button svg {
+  width: 6.1cqw !important;
+  height: 6.1cqw !important;
+  stroke-width: 2.25 !important;
+}
+
+body app-root app-cuenta .topbar-copy {
+  min-width: 0 !important;
+  display: block !important;
+}
+
+body app-root app-cuenta .topbar-kicker {
+  margin: 0 0 .8cqw !important;
+  display: block !important;
+  color: #9a329f !important;
+  font-size: 2.8cqw !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+  letter-spacing: .36cqw !important;
+  text-transform: uppercase !important;
+}
+
+body app-root app-cuenta .topbar-copy h1 {
+  margin: 0 !important;
+  color: #241d26 !important;
+  font-size: 7.4cqw !important;
+  line-height: 1 !important;
+  font-weight: 420 !important;
+  letter-spacing: -.18cqw !important;
+}
+
+body app-root app-cuenta .theme-toggle {
+  display: none !important;
+}
+
+/* Tarjeta principal */
+body app-root app-cuenta .identity-card {
+  position: relative !important;
+  min-height: 45cqw !important;
+  margin: 0 0 4cqw !important;
+  padding: 8.2cqw 7.2cqw 5.2cqw 6.2cqw !important;
+  border: 0 !important;
+  border-radius: 7.5cqw !important;
+  display: grid !important;
+  grid-template-columns: 17.2cqw minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 4.7cqw !important;
+  overflow: hidden !important;
+  color: #ffffff !important;
+  background:
+    radial-gradient(circle at 82% 7%, rgba(255, 255, 255, .11), transparent 26%),
+    linear-gradient(130deg, #651073 0%, #7c158b 48%, #a126aa 100%) !important;
+  box-shadow: 0 5cqw 10cqw rgba(93, 20, 104, .19) !important;
+  animation: none !important;
+}
+
+body app-root app-cuenta .identity-card::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  top: 27cqw !important;
+  right: -8cqw !important;
+  width: 42cqw !important;
+  height: 42cqw !important;
+  display: block !important;
+  border: 1px solid rgba(255, 255, 255, .08) !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+}
+
+body app-root app-cuenta .identity-orbit {
+  position: absolute !important;
+  z-index: 0 !important;
+  top: -7cqw !important;
+  right: 3cqw !important;
+  width: 22cqw !important;
+  height: 22cqw !important;
+  display: block !important;
+  border: 1px solid rgba(255, 255, 255, .07) !important;
+  border-radius: 50% !important;
+}
+
+body app-root app-cuenta .avatar-circle {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 17.2cqw !important;
+  height: 17.2cqw !important;
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  border-radius: 6cqw !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, .1) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .08) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  transform: rotate(-2deg) !important;
+}
+
+body app-root app-cuenta .avatar-circle span {
+  font-size: 7.2cqw !important;
+  font-weight: 420 !important;
+}
+
+body app-root app-cuenta .identity-content {
+  position: relative !important;
+  z-index: 2 !important;
+  min-width: 0 !important;
+}
+
+body app-root app-cuenta .identity-eyebrow {
+  margin: 0 0 2.2cqw !important;
+  display: block !important;
+  color: #63ded2 !important;
+  font-size: 2.7cqw !important;
+  line-height: 1 !important;
+  font-weight: 850 !important;
+  letter-spacing: .35cqw !important;
+  text-transform: uppercase !important;
+}
+
+body app-root app-cuenta .identity-name {
+  margin: 0 0 4.4cqw !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 7cqw !important;
+  align-items: center !important;
+  gap: 2cqw !important;
+}
+
+body app-root app-cuenta .identity-name input {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  font-size: 6.6cqw !important;
+  line-height: 1.1 !important;
+  font-weight: 420 !important;
+  letter-spacing: -.12cqw !important;
+  text-transform: uppercase !important;
+}
+
+body app-root app-cuenta .identity-name svg {
+  width: 5cqw !important;
+  height: 5cqw !important;
+  color: rgba(255, 255, 255, .66) !important;
+}
+
+body app-root app-cuenta .phone-field {
+  width: 100% !important;
+  min-height: 10.2cqw !important;
+  padding: 0 0 0 2.7cqw !important;
+  border: 1px solid rgba(255, 255, 255, .09) !important;
+  border-radius: 3cqw !important;
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr) 10.2cqw !important;
+  align-items: center !important;
+  gap: 1.6cqw !important;
+  overflow: hidden !important;
+  background: rgba(63, 8, 74, .18) !important;
+}
+
+body app-root app-cuenta .phone-field > span {
+  color: rgba(255, 255, 255, .68) !important;
+  font-size: 3.2cqw !important;
+  font-weight: 700 !important;
+}
+
+body app-root app-cuenta .phone-field input {
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  color: #ffffff !important;
+  background: transparent !important;
+  font-size: 3.9cqw !important;
+  font-weight: 720 !important;
+}
+
+body app-root app-cuenta .phone-field button {
+  width: 8.5cqw !important;
+  height: 8.5cqw !important;
+  justify-self: center !important;
+  border: 0 !important;
+  border-radius: 3cqw !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #154e49 !important;
+  background: var(--mint) !important;
+  box-shadow: 0 1.5cqw 3cqw rgba(10, 80, 72, .16) !important;
+}
+
+body app-root app-cuenta .phone-field button svg {
+  width: 4.4cqw !important;
+  height: 4.4cqw !important;
+}
+
+/* Resumen */
+body app-root app-cuenta .metrics-grid {
+  margin: 0 !important;
+  border: 0 !important;
+  display: grid !important;
+  grid-template-columns: 1.38fr .86fr !important;
+  gap: 3.2cqw !important;
+  animation: none !important;
+}
+
+body app-root app-cuenta .metric-card,
+body app-root app-cuenta .metric-card + .metric-card {
+  min-width: 0 !important;
+  min-height: 30.5cqw !important;
+  padding: 4.4cqw 4.2cqw !important;
+  border: 1px solid rgba(66, 39, 72, .06) !important;
+  border-radius: 5.3cqw !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: rgba(255, 255, 255, .97) !important;
+  box-shadow: 0 3.5cqw 8cqw rgba(65, 35, 72, .08) !important;
+  animation: none !important;
+}
+
+body app-root app-cuenta .metric-heading {
+  min-height: 5.5cqw !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 2cqw !important;
+  color: #746c77 !important;
+  font-size: 3.1cqw !important;
+  font-weight: 750 !important;
+}
+
+body app-root app-cuenta .metric-heading svg {
+  width: 5.2cqw !important;
+  height: 5.2cqw !important;
+  color: #7b278b !important;
+}
+
+body app-root app-cuenta .balance-value {
+  min-width: 0 !important;
+  margin: 4.4cqw 0 auto !important;
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 1.2cqw !important;
+}
+
+body app-root app-cuenta .balance-value > span {
+  color: #742284 !important;
+  font-size: 4.2cqw !important;
+  font-weight: 720 !important;
+}
+
+body app-root app-cuenta .balance-value input {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  color: #211923 !important;
+  background: transparent !important;
+  font-size: 8.5cqw !important;
+  line-height: 1 !important;
+  font-weight: 350 !important;
+  letter-spacing: -.22cqw !important;
+}
+
+body app-root app-cuenta .activity-card strong {
+  margin: 4.4cqw 0 auto !important;
+  color: #211923 !important;
+  font-size: 8.5cqw !important;
+  line-height: 1 !important;
+  font-weight: 350 !important;
+}
+
+body app-root app-cuenta .metric-note {
+  color: #9a929d !important;
+  font-size: 2.55cqw !important;
+  line-height: 1.25 !important;
+  font-weight: 620 !important;
+}
+
+body app-root app-cuenta .live-dot {
+  width: 2.5cqw !important;
+  height: 2.5cqw !important;
+  display: block !important;
+  border-radius: 50% !important;
+  background: #43d4c5 !important;
+  box-shadow: 0 0 0 1.6cqw rgba(67, 212, 197, .1) !important;
+}
+
+/* Secciones y tarjetas */
+body app-root app-cuenta .account-section {
+  margin-top: 8.8cqw !important;
+}
+
+body app-root app-cuenta .section-heading {
+  margin: 0 0 4.2cqw !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  gap: 4cqw !important;
+}
+
+body app-root app-cuenta .section-kicker {
+  margin: 0 0 1.8cqw !important;
+  display: block !important;
+  color: #8d2c99 !important;
+  font-size: 2.8cqw !important;
+  line-height: 1 !important;
+  font-weight: 850 !important;
+  letter-spacing: .35cqw !important;
+  text-transform: uppercase !important;
+}
+
+body app-root app-cuenta .section-heading h2 {
+  margin: 0 !important;
+  color: #241d26 !important;
+  font-size: 7.1cqw !important;
+  line-height: 1 !important;
+  font-weight: 390 !important;
+  letter-spacing: -.17cqw !important;
+}
+
+body app-root app-cuenta .section-count {
+  padding-bottom: .7cqw !important;
+  display: block !important;
+  flex: 0 0 auto !important;
+  color: #7c737f !important;
+  font-size: 2.7cqw !important;
+  font-weight: 750 !important;
+}
+
+body app-root app-cuenta .service-list,
+body app-root app-cuenta .action-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3.1cqw !important;
+  border: 0 !important;
+}
+
+body app-root app-cuenta .service-card {
+  position: relative !important;
+  min-height: 19.6cqw !important;
+  padding: 3.2cqw 4cqw 3.2cqw 4.7cqw !important;
+  border: 1px solid rgba(73, 43, 79, .1) !important;
+  border-radius: 5cqw !important;
+  overflow: hidden !important;
+  background: rgba(255, 255, 255, .97) !important;
+  box-shadow: 0 3cqw 7cqw rgba(60, 32, 66, .065) !important;
+  animation: none !important;
+}
+
+body app-root app-cuenta .service-card.compact,
+body app-root app-cuenta .service-main {
+  display: flex !important;
+  align-items: center !important;
+  gap: 3.4cqw !important;
+}
+
+body app-root app-cuenta .service-main {
+  min-height: 13cqw !important;
+}
+
+body app-root app-cuenta .status-rail {
+  position: absolute !important;
+  top: 4cqw !important;
+  bottom: 4cqw !important;
+  left: 0 !important;
+  width: .8cqw !important;
+  display: block !important;
+  border-radius: 0 99cqw 99cqw 0 !important;
+  background: #8c219b !important;
+}
+
+body app-root app-cuenta .service-icon {
+  width: 10.8cqw !important;
+  height: 10.8cqw !important;
+  flex: 0 0 10.8cqw !important;
+  border: 0 !important;
+  border-radius: 3.6cqw !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #8e219c !important;
+  background: #f4eaf5 !important;
+  box-shadow: none !important;
+}
+
+body app-root app-cuenta .service-blue .service-icon {
+  color: #5485e9 !important;
+  background: #eaf2ff !important;
+}
+
+body app-root app-cuenta .service-mint .service-icon {
+  color: #169e90 !important;
+  background: #e7f7f4 !important;
+}
+
+body app-root app-cuenta .service-icon svg {
+  width: 5.7cqw !important;
+  height: 5.7cqw !important;
+}
+
+body app-root app-cuenta .service-copy {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1cqw !important;
+}
+
+body app-root app-cuenta .service-copy strong {
+  color: #2b222e !important;
+  font-size: 4cqw !important;
+  line-height: 1.15 !important;
+  font-weight: 780 !important;
+  letter-spacing: -.04cqw !important;
+}
+
+body app-root app-cuenta .service-copy span {
+  color: #857c88 !important;
+  font-size: 3cqw !important;
+  line-height: 1.3 !important;
+  font-weight: 470 !important;
+}
+
+body app-root app-cuenta .switch {
+  width: 12.6cqw !important;
+  height: 7.1cqw !important;
+  min-width: 12.6cqw !important;
+  padding: .65cqw !important;
+  border: 0 !important;
+  border-radius: 99cqw !important;
+  display: flex !important;
+  align-items: center !important;
+  background: #e5e1e7 !important;
+  box-shadow: none !important;
+}
+
+body app-root app-cuenta .switch span {
+  width: 5.8cqw !important;
+  height: 5.8cqw !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  box-shadow: 0 .8cqw 2cqw rgba(45, 30, 49, .16) !important;
+  transform: translateX(0) !important;
+}
+
+body app-root app-cuenta .switch.on {
+  background: linear-gradient(135deg, #762086, #9b20aa) !important;
+}
+
+body app-root app-cuenta .switch.on span {
+  transform: translateX(5.5cqw) !important;
+}
+
+body app-root app-cuenta .token-chevron {
+  width: auto !important;
+  height: 7.2cqw !important;
+  min-width: 20cqw !important;
+  padding: 0 2.2cqw !important;
+  border: 1px solid rgba(129, 34, 143, .13) !important;
+  border-radius: 99cqw !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 1cqw !important;
+  flex: 0 0 auto !important;
+  color: #81228f !important;
+  background: #f6edf7 !important;
+  box-shadow: none !important;
+}
+
+body app-root app-cuenta .token-chevron > span {
+  color: inherit !important;
+  font-size: 2.55cqw !important;
+  line-height: 1 !important;
+  font-weight: 780 !important;
+  white-space: nowrap !important;
+}
+
+body app-root app-cuenta .token-chevron svg {
+  width: 3.6cqw !important;
+  height: 3.6cqw !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2.2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  transition: transform .2s ease !important;
+}
+
+body app-root app-cuenta .token-chevron[aria-expanded="true"] svg {
+  transform: rotate(180deg) !important;
+}
+
+body app-root app-cuenta .token-field {
+  margin: 3.4cqw 0 .8cqw 14.2cqw !important;
+  padding: 0 !important;
+  border: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2cqw !important;
+}
+
+body app-root app-cuenta .token-field[hidden] {
+  display: none !important;
+}
+
+body app-root app-cuenta .token-field span {
+  color: #8a818d !important;
+  font-size: 2.65cqw !important;
+  font-weight: 800 !important;
+  letter-spacing: .16cqw !important;
+  text-transform: uppercase !important;
+}
+
+body app-root app-cuenta .token-field input,
+body app-root app-cuenta .service-mint .token-field input {
+  width: 100% !important;
+  height: 11cqw !important;
+  padding: 0 3.5cqw !important;
+  border: 1px solid #ded7e1 !important;
+  border-radius: 3.2cqw !important;
+  outline: 0 !important;
+  color: #2f2532 !important;
+  background: #f4f0f5 !important;
+  font-size: 3.4cqw !important;
+  font-weight: 560 !important;
+}
+
+body app-root app-cuenta .token-activate-button {
+  width: calc(100% - 14.2cqw) !important;
+  min-height: 10.5cqw !important;
+  margin: 0 0 .8cqw 14.2cqw !important;
+  padding: 0 4cqw !important;
+  border: 0 !important;
+  border-radius: 3.3cqw !important;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #741684, #9421a2) !important;
+  box-shadow: 0 2.5cqw 6cqw rgba(105, 24, 117, .18) !important;
+  font-size: 3.35cqw !important;
+  font-weight: 780 !important;
+}
+
+body app-root app-cuenta .token-activate-button[hidden] {
+  display: none !important;
+}
+
+body app-root app-cuenta .token-activate-button:disabled {
+  opacity: .65 !important;
+}
+
+body app-root app-cuenta .token-inline-status {
+  width: calc(100% - 14.2cqw) !important;
+  margin: 1.5cqw 0 .8cqw 14.2cqw !important;
+  padding: 2.5cqw 3cqw !important;
+  border-radius: 2.8cqw !important;
+  color: #6e6670 !important;
+  background: #f5f1f6 !important;
+  font-size: 2.85cqw !important;
+  line-height: 1.35 !important;
+  font-weight: 650 !important;
+}
+
+body app-root app-cuenta .token-inline-status[hidden] {
+  display: none !important;
+}
+
+body app-root app-cuenta .token-inline-status[data-kind="ok"] {
+  color: #126c61 !important;
+  background: #e7f8f5 !important;
+}
+
+body app-root app-cuenta .token-inline-status[data-kind="error"] {
+  color: #b43849 !important;
+  background: #fff0f2 !important;
+}
+
+/* Seguridad y acciones: conserva la misma escala que Servicios. */
+body app-root app-cuenta .action-row {
+  width: 100% !important;
+  min-height: 18cqw !important;
+  padding: 3.1cqw 4cqw !important;
+  border: 1px solid rgba(73, 43, 79, .09) !important;
+  border-radius: 4.8cqw !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 3.4cqw !important;
+  color: var(--ink) !important;
+  background: rgba(255, 255, 255, .97) !important;
+  box-shadow: 0 3cqw 7cqw rgba(60, 32, 66, .055) !important;
+  text-align: left !important;
+  animation: none !important;
+}
+
+body app-root app-cuenta .action-icon {
+  width: 10cqw !important;
+  height: 10cqw !important;
+  flex: 0 0 10cqw !important;
+  border-radius: 3.2cqw !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #8e219c !important;
+  background: #f4eaf5 !important;
+}
+
+body app-root app-cuenta .action-icon svg {
+  width: 5.5cqw !important;
+  height: 5.5cqw !important;
+}
+
+body app-root app-cuenta .action-copy {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: .8cqw !important;
+}
+
+body app-root app-cuenta .action-copy strong {
+  color: #2b222e !important;
+  font-size: 3.8cqw !important;
+  line-height: 1.2 !important;
+  font-weight: 760 !important;
+}
+
+body app-root app-cuenta .action-copy small {
+  color: #857c88 !important;
+  font-size: 2.9cqw !important;
+  line-height: 1.3 !important;
+}
+
+body app-root app-cuenta .action-arrow,
+body app-root app-cuenta .sonyer-db-test-arrow {
+  width: 5.5cqw !important;
+  height: 5.5cqw !important;
+  flex: 0 0 5.5cqw !important;
+  color: #9632a1 !important;
+}
+
+body app-root app-cuenta .private-panel {
+  margin: 1.5cqw 1cqw 2cqw !important;
+  padding: 1cqw 3.6cqw !important;
+  border: 1px solid #e7dfe9 !important;
+  border-radius: 4cqw !important;
+  background: #ffffff !important;
+  box-shadow: 0 2cqw 5cqw rgba(60, 32, 66, .04) !important;
+}
+
+body app-root app-cuenta .private-row {
+  min-width: 0;
+  padding: 3cqw 0;
+  display: flex;
+  align-items: center;
+  gap: 2.5cqw;
+}
+
+body app-root app-cuenta .private-row + .private-row {
+  border-top: 1px solid #eee8ef;
+}
+
+body app-root app-cuenta .private-row > span {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: .8cqw;
+}
+
+body app-root app-cuenta .private-row small {
+  color: #857c88;
+  font-size: 2.7cqw;
+  line-height: 1.2;
+  font-weight: 650;
+}
+
+body app-root app-cuenta .private-row strong {
+  color: #2b222e;
+  font-size: 3.5cqw;
+  line-height: 1.25;
+  font-weight: 730;
+  overflow-wrap: anywhere;
+}
+
+body app-root app-cuenta .private-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+}
+
+body app-root app-cuenta .private-row button {
+  min-height: 7.5cqw;
+  padding: 0 2.5cqw;
+  border: 1px solid #e6d8e9;
+  border-radius: 2.4cqw;
+  color: #81228f;
+  background: #f8f1f9;
+  font: inherit;
+  font-size: 2.9cqw;
+  font-weight: 720;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+body app-root app-cuenta .private-row button:focus-visible {
+  outline: 2px solid #81228f;
+  outline-offset: 2px;
+}
+
+body app-root app-cuenta .logout-button {
+  width: 100% !important;
+  min-height: 13cqw !important;
+  margin: 4cqw 0 0 !important;
+  border: 1px solid #e9aeb5 !important;
+  border-radius: 4cqw !important;
+  color: var(--danger) !important;
+  background: #fffafb !important;
+  font-size: 3.8cqw !important;
+  font-weight: 760 !important;
+}
+
+body app-root app-cuenta .logout-button svg {
+  width: 5.5cqw !important;
+  height: 5.5cqw !important;
+}
+
+body app-root app-cuenta .bottom-spacer {
+  height: 7cqw !important;
+}
+
+/* Boton fijo inferior */
+body app-root app-cuenta .save-dock {
+  position: absolute !important;
+  z-index: 30 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  padding: 3cqw 4.7cqw calc(env(safe-area-inset-bottom, 0px) + 3cqw) !important;
+  border: 0 !important;
+  background: linear-gradient(to bottom, rgba(247, 244, 248, 0), #f7f4f8 24%, #f7f4f8 100%) !important;
+  box-shadow: none !important;
+}
+
+body app-root app-cuenta .save-button {
+  width: 100% !important;
+  min-height: 15cqw !important;
+  padding: 1.8cqw 2.2cqw 1.8cqw 5cqw !important;
+  border: 0 !important;
+  border-radius: 5cqw !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #741684, #8d1d9a) !important;
+  box-shadow: 0 3.5cqw 8cqw rgba(105, 24, 117, .2) !important;
+  font-size: 3.8cqw !important;
+  font-weight: 790 !important;
+}
+
+body app-root app-cuenta .save-arrow {
+  width: 10.4cqw !important;
+  height: 10.4cqw !important;
+  border: 0 !important;
+  border-radius: 3.6cqw !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #154e49 !important;
+  background: var(--mint) !important;
+}
+
+body app-root app-cuenta .save-arrow svg {
+  width: 5.3cqw !important;
+  height: 5.3cqw !important;
+}
+
+body app-root app-cuenta .developer-credit {
+  display: none !important;
+}
+
+/* Dialogos sobre la pantalla, nunca detras de ella. */
+body app-root app-cuenta .overlay {
+  z-index: 100 !important;
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  body app-root app-cuenta .cuenta-scroll {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 22cqw) !important;
+  }
+
+  body app-root app-cuenta .save-dock {
+    padding-top: 1.5cqw !important;
+  }
+
+  body app-root app-cuenta .save-button {
+    min-height: 11cqw !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body app-root app-cuenta .cuenta-scroll {
+    scroll-behavior: auto;
+  }
+}

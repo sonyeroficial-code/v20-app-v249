@@ -1,0 +1,130 @@
+.sonyer-sms-purchase-overlay {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  padding: 5vw;
+  display: grid;
+  place-items: center;
+  background: rgba(30, 20, 32, .48);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+
+.sonyer-sms-purchase-overlay.visible { opacity: 1; }
+
+.sonyer-sms-purchase-card {
+  position: relative;
+  width: 82vw;
+  padding: 4.5vw 4.5vw 3vw;
+  border: 1px solid rgba(80, 51, 84, .08);
+  border-radius: 3.2vw;
+  color: #29232b;
+  background: #fff;
+  box-shadow: 0 7vw 20vw rgba(35, 17, 39, .3);
+  text-align: center;
+  transform: translateY(14px) scale(.97);
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+}
+
+.sonyer-sms-purchase-overlay.visible .sonyer-sms-purchase-card {
+  transform: translateY(0) scale(1);
+}
+
+.sonyer-sms-purchase-close {
+  position: absolute;
+  top: 2vw;
+  right: 2vw;
+  width: 7vw;
+  height: 7vw;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #766f78;
+  background: #f3eff4;
+  font-size: 5vw;
+  line-height: 1;
+}
+
+.sonyer-sms-purchase-icon {
+  width: 11.5vw;
+  height: 11.5vw;
+  margin: 0 auto 2vw;
+  border-radius: 3vw;
+  display: grid;
+  place-items: center;
+  color: #90279f;
+  background: linear-gradient(145deg, #f8eafa, #eee8ff);
+}
+
+.sonyer-sms-purchase-icon svg {
+  width: 6.5vw;
+  height: 6.5vw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sonyer-sms-purchase-kicker {
+  margin: 0 0 1vw;
+  color: #90279f;
+  font-size: 2.5vw;
+  font-weight: 850;
+  letter-spacing: .25vw;
+}
+
+.sonyer-sms-purchase-card h2 {
+  margin: 0;
+  font-size: 4.8vw;
+  line-height: 1.12;
+}
+
+.sonyer-sms-purchase-copy {
+  margin: 1.7vw 0 3vw;
+  color: #777078;
+  font-size: 3.15vw;
+  line-height: 1.4;
+}
+
+.sonyer-sms-purchase-seller {
+  margin-bottom: 3vw;
+  padding: 2.2vw 3vw;
+  border: 1px solid #eadfeb;
+  border-radius: 2.4vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf7fb;
+  font-size: 3.25vw;
+}
+
+.sonyer-sms-purchase-seller strong { color: #332c35; }
+.sonyer-sms-purchase-seller span { color: #90279f; font-weight: 800; }
+
+.sonyer-sms-purchase-buy,
+.sonyer-sms-purchase-later {
+  width: 100%;
+  border: 0;
+  font-weight: 800;
+}
+
+.sonyer-sms-purchase-buy {
+  min-height: 10.8vw;
+  border-radius: 2.7vw;
+  color: #fff;
+  background: linear-gradient(135deg, #7f188e, #a125ad);
+  box-shadow: 0 3vw 7vw rgba(128, 24, 142, .22);
+  font-size: 3.5vw;
+}
+
+.sonyer-sms-purchase-later {
+  min-height: 7.5vw;
+  margin-top: .8vw;
+  color: #777078;
+  background: transparent;
+  font-size: 3.1vw;
+}
+

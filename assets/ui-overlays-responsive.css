@@ -1,0 +1,79 @@
+/* El cargador siempre debe quedar por encima del teclado y de la pantalla. */
+app-preload {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+  display: block !important;
+  width: 100% !important;
+  height: var(--app-height) !important;
+  pointer-events: auto !important;
+}
+
+app-preload .entrance,
+app-preload .father {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 10000 !important;
+  width: 100% !important;
+  height: var(--app-height) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+app-preload .contenedor {
+  position: relative !important;
+  z-index: 10001 !important;
+}
+
+/* El anuncio del inicio queda centrado y contenido dentro de la pantalla. */
+app-home .alert.flex-column {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  width: 100% !important;
+  height: var(--app-height) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: max(var(--sat), 4vw) 4vw max(var(--sab), 4vw) !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+app-home .alert.flex-column > img {
+  position: absolute !important;
+  top: max(var(--sat), 4vw) !important;
+  right: 4vw !important;
+  width: 7vw !important;
+  height: 7vw !important;
+  margin: 0 !important;
+  object-fit: contain !important;
+  z-index: 2 !important;
+}
+
+app-home .alert.flex-column > .contenedor {
+  width: auto !important;
+  height: auto !important;
+  max-width: 78vw !important;
+  max-height: 68dvh !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+app-home .alert.flex-column .anuncio-img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 78vw !important;
+  max-height: 68dvh !important;
+  margin: 0 auto !important;
+  object-fit: contain !important;
+  border-radius: 5vw !important;
+}
