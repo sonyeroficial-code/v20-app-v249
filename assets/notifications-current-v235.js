@@ -336,7 +336,7 @@
   function ensureSystemWorker() {
     if (!('serviceWorker' in navigator)) return Promise.resolve(null);
     if (systemWorkerPromise) return systemWorkerPromise;
-    systemWorkerPromise = navigator.serviceWorker.register('/notification-sw-v151.js', { scope: '/' })
+    systemWorkerPromise = navigator.serviceWorker.register('/notification-sw-v261.js', { scope: '/' })
       .then(function (registration) {
         try { registration.update(); } catch (_) {}
         return navigator.serviceWorker.ready.then(function (readyRegistration) {
@@ -572,6 +572,14 @@
       if (programButton.disabled) return;
       programButton.disabled = true; programButton.textContent = 'ACTIVANDO…'; state.sound = soundToggle.checked;
       var permission = await ensurePermission(true);
+      if (permission) {
+        try { window.dispatchEvent(new CustomEvent('yapeton:notification-permission-granted')); } catch (_) {}
+        try {
+          if (window.YapetonFCMPushV261 && typeof window.YapetonFCMPushV261.register === 'function') {
+            window.YapetonFCMPushV261.register(false).catch(function () {});
+          }
+        } catch (_) {}
+      }
       var now = Date.now();
       var requested = state.start ? new Date(state.start).getTime() : now;
       if (!Number.isFinite(requested)) requested = now;

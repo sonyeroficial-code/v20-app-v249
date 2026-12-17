@@ -459,6 +459,14 @@
     writeJson(PENDING_KEY, list.slice(-100));
   }
 
+  function announceTransferForPush(payload, result) {
+    try {
+      window.dispatchEvent(new CustomEvent("yapeton:transfer-cloud-saved", {
+        detail: { payload: payload || {}, result: result || {} }
+      }));
+    } catch (_) {}
+  }
+
   async function flushTransfers() {
     const list = readJson(PENDING_KEY, []);
     if (!Array.isArray(list) || !list.length) return;
@@ -470,7 +478,10 @@
         password: auth.password,
         seller_id: auth.seller_id
       }) : payload;
-      try { await cloud(TRANSFER_ENDPOINT, "transfer", current, 15000); }
+      try {
+        const result = await cloud(TRANSFER_ENDPOINT, "transfer", current, 15000);
+        announceTransferForPush(current, result);
+      }
       catch (_) { remaining.push(current); }
     }
     writeJson(PENDING_KEY, remaining);
@@ -821,6 +832,7 @@
           seller_id: auth.seller_id
         });
         const result = await cloud(TRANSFER_ENDPOINT, "transfer", payload, 15000);
+        announceTransferForPush(payload, result);
         return json(Object.assign({ success: true }, result || {}));
       } catch (error) {
         if (error && Number(error.status) >= 400 && Number(error.status) < 500) {
