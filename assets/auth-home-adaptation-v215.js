@@ -19,7 +19,7 @@
 
   function viewportHeight() {
     if (typeof window.__iosViewportMetricsV250 === "function") {
-      return window.__iosViewportMetricsV250().interactiveHeight;
+      return window.__iosViewportMetricsV250().layoutHeight;
     }
     var viewport = window.visualViewport;
     var height = viewport && viewport.height
@@ -62,16 +62,17 @@
     var host = target.closest(hostSelector);
     if (!host) return;
 
-    var iosKeyboard = typeof window.__iosViewportMetricsV250 === "function";
-    (iosKeyboard ? [180, 360] : [90, 240]).forEach(function (delay) {
+    var iosReveal = window.__iosRevealFieldV252;
+    var scroller = host.querySelector(".bebote-login-screen, .auth-screen");
+    (typeof iosReveal === "function" ? [120, 260, 440] : [90, 240]).forEach(function (delay) {
       setTimeout(function () {
         if (!target.isConnected || document.activeElement !== target) return;
+        if (typeof iosReveal === "function") {
+          iosReveal(target, scroller);
+          return;
+        }
         try {
-          target.scrollIntoView({
-            block: "center",
-            inline: "nearest",
-            behavior: iosKeyboard ? "auto" : "smooth"
-          });
+          target.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
         } catch (_) {
           target.scrollIntoView(false);
         }

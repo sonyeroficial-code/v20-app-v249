@@ -1,4 +1,4 @@
-/* V251: altura estable, área segura y teclado sin saltos en iPhone/iPad. */
+/* V252: altura PWA estable y teclado iOS sin recalcular la pantalla completa. */
 html.ios-viewport-v250,
 html.ios-viewport-v250 body,
 html.ios-viewport-v250 app-root {
@@ -39,24 +39,9 @@ html.ios-viewport-v250 :is(
 }
 
 /*
- * iOS desplaza el visualViewport al enfocar un campo. Solo las pantallas con
- * formulario siguen ese rectángulo visible; la raíz permanece estable para
- * que el resto de la interfaz no se estire ni deje una franja inferior.
+ * El teclado no reduce el host ni cambia la escala del diseño. Solo agrega
+ * espacio desplazable dentro del formulario para mantener visible el campo.
  */
-html.ios-viewport-v250.ios-keyboard-open-v250 body app-root :is(
-  app-login-user,
-  app-cambiarpassword,
-  app-recuperar-password,
-  app-registrar-user
-).bebote-keyboard-open {
-  top: var(--ios-visual-offset-top, 0px) !important;
-  bottom: auto !important;
-  height: var(--ios-interactive-height) !important;
-  min-height: 0 !important;
-  max-height: var(--ios-interactive-height) !important;
-  transform: none !important;
-}
-
 html.ios-viewport-v250.ios-keyboard-open-v250 body app-root :is(
   app-login-user .bebote-login-screen,
   app-cambiarpassword .auth-screen,
@@ -68,16 +53,24 @@ html.ios-viewport-v250.ios-keyboard-open-v250 body app-root :is(
   max-height: 100% !important;
   overflow-y: auto !important;
   scroll-padding-top: 16px !important;
-  scroll-padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)) !important;
+  scroll-padding-bottom: calc(var(--ios-keyboard-height, 0px) + 24px) !important;
+}
+
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-login-user .bebote-login-main,
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root :is(
+  app-cambiarpassword,
+  app-recuperar-password,
+  app-registrar-user
+) .auth-card {
+  padding-bottom: calc(
+    var(--ios-keyboard-height, 0px) + env(safe-area-inset-bottom, 0px) + 24px
+  ) !important;
 }
 
 html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-cuenta.setup-keyboard-open .setup-overlay {
-  top: var(--ios-visual-offset-top, 0px) !important;
-  bottom: auto !important;
-  height: var(--ios-interactive-height) !important;
+  height: var(--app-height) !important;
   min-height: 0 !important;
-  max-height: var(--ios-interactive-height) !important;
-  transform: none !important;
+  max-height: var(--app-height) !important;
 }
 
 html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-cuenta.setup-keyboard-open .setup-sheet {
@@ -85,5 +78,8 @@ html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-cuenta.setup-key
   min-height: 0 !important;
   max-height: 100% !important;
   overflow-y: auto !important;
-  scroll-padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)) !important;
+  scroll-padding-bottom: calc(var(--ios-keyboard-height, 0px) + 24px) !important;
+  padding-bottom: calc(
+    var(--ios-keyboard-height, 0px) + env(safe-area-inset-bottom, 0px) + 5cqw
+  ) !important;
 }
