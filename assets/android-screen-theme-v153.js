@@ -13,6 +13,13 @@
 
   var lastColor = '';
   var timers = [];
+  var purpleTopRoutes = {
+    '/yapear': true,
+    '/monto': true,
+    '/bancos': true,
+    '/recargar': true,
+    '/recmonto': true
+  };
   var routeColors = {
     '/': '#9000aa',
     '/home': '#9000aa',
@@ -24,12 +31,12 @@
     '/qrcode': '#000000',
     '/dox': '#120019',
     '/servicestg': '#09090f',
-    '/monto': '#ffffff',
-    '/yapear': '#ffffff',
-    '/bancos': '#ffffff',
+    '/monto': '#742284',
+    '/yapear': '#742284',
+    '/bancos': '#742284',
     '/bancos-pago': '#ffffff',
-    '/recargar': '#ffffff',
-    '/recmonto': '#ffffff',
+    '/recargar': '#742284',
+    '/recmonto': '#742284',
     '/recargado': '#ffffff',
     '/contactos': '#f4eef6',
     '/editable': '#f6f7fb',
@@ -92,6 +99,7 @@
   }
 
   function detectedScreenColor() {
+    if (purpleTopRoutes[location.pathname]) return '#742284';
     var width = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 1);
     var height = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 1);
     var y = Math.min(2, height - 1);
