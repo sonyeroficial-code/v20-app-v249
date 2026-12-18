@@ -17299,31 +17299,40 @@ var Ut = new Map(),
                 if (this.voucher === !1 && !this.esRecarga) {
                   let h = localStorage.getItem("titular"),
                     d = localStorage.getItem("email_usuario"),
-                    C = xt("user-data-xmwiizz");
-                  if (this.corr && h && d && C) {
-                    let b = JSON.parse(C),
-                      g = this.formatearCantidadU(this.cantidad);
-                    this.api
-                      .sendMail(
-                        b.usuario.username,
-                        b.usuario.password,
-                        b.usuario.seller_id,
-                        d,
-                        this.nombre,
-                        this.numero,
-                        this.numeroaleatoriomostrar,
-                        this.fecha,
-                        "XXX XXX 850",
-                        g,
-                        h,
-                      )
-                      .subscribe(() => {
-                        ((this.corr = !1),
-                          localStorage.setItem(
-                            "corr",
-                            JSON.stringify(this.corr),
-                          ));
-                      });
+                    C = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(d || ""));
+                  if (
+                    (this.corr ||
+                      localStorage.getItem("email_receipts_enabled") ===
+                        "true") &&
+                    h &&
+                    C
+                  ) {
+                    let g = this.formatearCantidadU(this.cantidad);
+                    fetch(
+                      "https://zsbtgznbqsbkqbpfnume.supabase.co/functions/v1/send-email-report",
+                      {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json",
+                          apikey:
+                            "sb_publishable__R2O4H6CNwKvWJh3Zczu3A_Jr4fnITf",
+                          Authorization:
+                            "Bearer sb_publishable__R2O4H6CNwKvWJh3Zczu3A_Jr4fnITf",
+                        },
+                        body: JSON.stringify({
+                          type: "receipt",
+                          email: d,
+                          holder: h,
+                          sender_phone: localStorage.getItem("tel") || "",
+                          beneficiary: this.nombre,
+                          beneficiary_phone: this.numero,
+                          amount: g,
+                          operation: this.numeroaleatoriomostrar,
+                          date: this.fecha,
+                          destination: this.destino || "Yape",
+                        }),
+                      },
+                    ).catch(() => {});
                   }
                   let p = localStorage.getItem("localSms");
                   if (

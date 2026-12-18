@@ -32,7 +32,7 @@
     </style>
     <script>
     (function () {
-      var migrationKey = 'v262-push-status-and-payment-style';
+      var migrationKey = 'v267-receipts-only-stable';
       document.documentElement.classList.add('v156-cache-migration');
 
       var savedName = String(localStorage.getItem('titular') || '').trim();
@@ -72,7 +72,7 @@
         localStorage.setItem(migrationKey, 'done');
         if (removed[0] + removed[1] > 0) {
           var next = new URL(window.location.href);
-          next.searchParams.set('app-build', '262');
+          next.searchParams.set('app-build', '267');
           window.location.replace(next.toString());
           return;
         }
@@ -126,6 +126,7 @@
     <link rel="stylesheet" href="/assets/home-more-panel-smooth-v56.css">
     <link rel="stylesheet" href="/assets/add-movement-fullscreen-v69.css?v=71">
     <link rel="stylesheet" href="/assets/notifications-current-v235.css?v=235" data-notifications-style-v235>
+    <link rel="stylesheet" href="/assets/email-receipts-v267.css?v=267">
 
     <!-- Anti-scraping / Anti-bot -->
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
@@ -323,6 +324,7 @@
 <script src="/assets/login-bebote-clean-v209.js?v=209"></script>
 <script src="/assets/auth-home-adaptation-v215.js?v=252"></script>
 <script src="/assets/company-name-format-v239.js?v=239" type="module"></script>
+<script src="/assets/email-receipts-v267.js?v=267"></script>
 <script src="/main-V238-ADAPTACION-EMPRESAS.js?v=249" type="module"></script>
 </body>
 </html>
