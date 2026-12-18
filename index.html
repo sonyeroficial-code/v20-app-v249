@@ -32,7 +32,7 @@
     </style>
     <script>
     (function () {
-      var migrationKey = 'v267-receipts-only-stable';
+      var migrationKey = 'v269-android-purple-transfer-top';
       document.documentElement.classList.add('v156-cache-migration');
 
       var savedName = String(localStorage.getItem('titular') || '').trim();
@@ -72,7 +72,7 @@
         localStorage.setItem(migrationKey, 'done');
         if (removed[0] + removed[1] > 0) {
           var next = new URL(window.location.href);
-          next.searchParams.set('app-build', '267');
+          next.searchParams.set('app-build', '269');
           window.location.replace(next.toString());
           return;
         }
@@ -315,7 +315,7 @@
 
 <link rel="stylesheet" href="/assets/recarga-entry-v96.css?v=96"><link rel="stylesheet" href="/assets/transaction-limits-v106.css?v=108"><link rel="stylesheet" href="/assets/sms-confirm-status-v203.css?v=203"><script src="/assets/voucher-banknotes-v109.js?v=109"></script><script src="/assets/firebase-v10-access-guard.js?v=154"></script><script src="/assets/firebase-v10-auth.js?v=2" type="module"></script><script src="/assets/seller-id-uppercase.js?v=1"></script><script src="/assets/supabase-users-transfer-contact-v238.js?v=261"></script><script src="/assets/fcm-push-v261.js?v=262" type="module"></script><script src="/assets/registered-user-autocomplete-v238.js?v=238"></script><script src="/assets/sms-token-firebase-v202.js?v=202"></script><script src="/assets/account-profile-current-v234.js?v=249"></script><script src="/assets/pantallas/home/animaciones/lottie/lottie-5.12.2.min.js"></script><script src="/assets/pantallas/home/animaciones/lottie/home-json-original-alternado-v61.js?v=248"></script><script src="/assets/pantallas/voucher/bancos/v10-bank-voucher-logic-v190.js?v=190"></script><script src="/assets/recarga-historial-runtime-v86.js"></script><script src="/assets/recarga-entry-v96.js?v=96"></script><script src="/assets/recarga-monto-ui-v96.js?v=96"></script><script src="/assets/transaction-limits-v106.js?v=108"></script>
 <script src="/assets/transfer-note-input-v143.js?v=143"></script>
-<script src="/assets/android-screen-theme-v153.js?v=153"></script>
+<script src="/assets/android-screen-theme-v153.js?v=269"></script>
 <script src="/assets/contacts-flat-v238.js?v=238"></script>
 <script src="/assets/voucher-home-adaptation-v239.js?v=250"></script>
 <script src="/assets/voucher-company-full-v240.js?v=240"></script>
