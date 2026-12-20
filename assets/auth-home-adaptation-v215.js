@@ -12,6 +12,8 @@
   ].join(",");
   var frame = 0;
   var lastHeight = 0;
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   function activeHost() {
     return document.querySelector(hostSelector);
@@ -69,6 +71,9 @@
         if (!target.isConnected || document.activeElement !== target) return;
         if (typeof iosReveal === "function") {
           iosReveal(target, scroller);
+          if (isIOS && target.closest("app-login-user") && scroller) {
+            target.__beboteIOSLoginScrollTop = scroller.scrollTop;
+          }
           return;
         }
         try {
@@ -79,6 +84,48 @@
       }, delay);
     });
   }
+
+  /*
+   * En iPhone, el primer carácter de una contraseña puede cambiar la barra
+   * auxiliar del teclado. WebKit intenta volver a desplazar el contenedor y
+   * termina enviando el formulario hasta el final. Conservamos exactamente la
+   * posición que el usuario tenía antes de escribir y la restauramos mientras
+   * se estabiliza el teclado. Solo aplica al inicio de sesión en iOS.
+   */
+  function iosLoginField(target) {
+    return isIOS && target && target.matches &&
+      target.matches("app-login-user input:not([type='checkbox']):not([type='button']):not([type='submit'])");
+  }
+
+  function loginScroller(target) {
+    var host = target && target.closest ? target.closest("app-login-user") : null;
+    return host ? host.querySelector(".bebote-login-screen") : null;
+  }
+
+  function restoreLoginScroll(target) {
+    if (!iosLoginField(target)) return;
+    var scroller = loginScroller(target);
+    var savedTop = Number(target.__beboteIOSLoginScrollTop);
+    if (!scroller || !Number.isFinite(savedTop)) return;
+
+    [0, 40, 120, 260, 520].forEach(function (delay) {
+      setTimeout(function () {
+        if (!target.isConnected || document.activeElement !== target) return;
+        scroller.scrollTop = Math.max(0, savedTop);
+        if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+      }, delay);
+    });
+  }
+
+  document.addEventListener("beforeinput", function (event) {
+    if (!iosLoginField(event.target)) return;
+    var scroller = loginScroller(event.target);
+    if (scroller) event.target.__beboteIOSLoginScrollTop = scroller.scrollTop;
+  }, true);
+
+  document.addEventListener("input", function (event) {
+    restoreLoginScroll(event.target);
+  }, true);
 
   document.addEventListener("focusin", function (event) {
     scheduleViewport();
@@ -99,6 +146,9 @@
   if (window.visualViewport) {
     window.visualViewport.addEventListener("resize", scheduleViewport, { passive: true });
     window.visualViewport.addEventListener("scroll", scheduleViewport, { passive: true });
+    window.visualViewport.addEventListener("resize", function () {
+      restoreLoginScroll(document.activeElement);
+    }, { passive: true });
   }
 
   try {

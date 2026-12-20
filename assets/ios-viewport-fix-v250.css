@@ -67,6 +67,16 @@ html.ios-viewport-v250.ios-keyboard-open-v250 body app-root :is(
   ) !important;
 }
 
+/* V269: evita que WebKit mande el login al final al escribir la contraseña. */
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-login-user .bebote-login-screen {
+  overflow-anchor: none !important;
+}
+
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-login-user .field input {
+  scroll-margin-top: 16px !important;
+  scroll-margin-bottom: 24px !important;
+}
+
 html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-cuenta.setup-keyboard-open .setup-overlay {
   height: var(--app-height) !important;
   min-height: 0 !important;
