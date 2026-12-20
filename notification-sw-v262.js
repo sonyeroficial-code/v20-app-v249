@@ -1,11 +1,122 @@
 'use strict';
 
-self.addEventListener('install', function () {
-  self.skipWaiting();
+var OFFLINE_VERSION = 'v269';
+var OFFLINE_CACHE = 'yapeton-offline-' + OFFLINE_VERSION;
+var OFFLINE_PREFIX = 'yapeton-offline-';
+var OFFLINE_MANIFEST = '/offline-assets.json';
+var APP_FALLBACKS = ['/', '/index.html'];
+var CORE_ASSETS = [
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/offline-assets.json',
+  '/styles-5GJI7OO5.css',
+  '/polyfills-FFHMD2TL.js',
+  '/main-V238-ADAPTACION-EMPRESAS.js',
+  '/assets/icons/Icon.png',
+  '/assets/icons/icon-192x192.png',
+  '/assets/icons/icon-96x96.png'
+];
+
+function canStore(response) {
+  return response && (response.ok || response.type === 'opaque');
+}
+
+async function storeOne(cache, url) {
+  try {
+    var request = new Request(url, { cache: 'reload', credentials: 'same-origin' });
+    var response = await fetch(request);
+    if (canStore(response)) await cache.put(request, response.clone());
+  } catch (_) {}
+}
+
+async function storeInBatches(cache, urls) {
+  var unique = Array.from(new Set(urls));
+  for (var index = 0; index < unique.length; index += 8) {
+    await Promise.all(unique.slice(index, index + 8).map(function (url) {
+      return storeOne(cache, url);
+    }));
+  }
+}
+
+self.addEventListener('install', function (event) {
+  event.waitUntil((async function () {
+    var cache = await caches.open(OFFLINE_CACHE);
+    var assets = CORE_ASSETS.slice();
+    try {
+      var response = await fetch(OFFLINE_MANIFEST, { cache: 'no-store' });
+      var manifest = await response.json();
+      if (manifest && Array.isArray(manifest.assets)) assets = assets.concat(manifest.assets);
+    } catch (_) {}
+    await storeInBatches(cache, assets);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', function (event) {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil((async function () {
+    var names = await caches.keys();
+    await Promise.all(names.map(function (name) {
+      if (name.indexOf(OFFLINE_PREFIX) === 0 && name !== OFFLINE_CACHE) return caches.delete(name);
+      return Promise.resolve(false);
+    }));
+    await self.clients.claim();
+  })());
+});
+
+function isRemoteService(url) {
+  return /(?:supabase\.co|googleapis\.com|firebaseio\.com|api\.infobip\.com|resend\.com)$/i.test(url.hostname);
+}
+
+function isStaticRequest(request, url) {
+  return request.destination === 'script' || request.destination === 'style' ||
+    request.destination === 'image' || request.destination === 'font' ||
+    request.destination === 'audio' || request.destination === 'manifest' ||
+    /\.(?:js|css|svg|png|webp|jpe?g|gif|dat|json|mp3|woff2|webmanifest)$/i.test(url.pathname);
+}
+
+async function navigationResponse(request) {
+  var cache = await caches.open(OFFLINE_CACHE);
+  try {
+    var response = await fetch(request);
+    if (response && response.ok) await cache.put('/index.html', response.clone());
+    return response;
+  } catch (_) {
+    for (var index = 0; index < APP_FALLBACKS.length; index += 1) {
+      var cached = await cache.match(APP_FALLBACKS[index], { ignoreSearch: true });
+      if (cached) return cached;
+    }
+    return new Response('Sin conexión', {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+    });
+  }
+}
+
+async function staticResponse(request) {
+  var cache = await caches.open(OFFLINE_CACHE);
+  var cached = await cache.match(request, { ignoreSearch: true });
+  if (cached) {
+    fetch(request).then(function (response) {
+      if (canStore(response)) cache.put(request, response.clone()).catch(function () {});
+    }).catch(function () {});
+    return cached;
+  }
+  var response = await fetch(request);
+  if (canStore(response)) await cache.put(request, response.clone());
+  return response;
+}
+
+self.addEventListener('fetch', function (event) {
+  var request = event.request;
+  if (request.method !== 'GET' || request.headers.has('range')) return;
+  var url = new URL(request.url);
+  if (isRemoteService(url)) return;
+  if (request.mode === 'navigate') {
+    event.respondWith(navigationResponse(request));
+    return;
+  }
+  if (isStaticRequest(request, url)) event.respondWith(staticResponse(request));
 });
 
 function dataFrom(payload) {
