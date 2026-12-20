@@ -45,13 +45,13 @@
       }
       localStorage.removeItem('v20-device-profile-ready');
 
-      /* V270: conserva el trabajador y su caché para que la app pueda abrir sin internet. */
+      /* V271: conserva el trabajador y su caché para que la app pueda abrir sin internet. */
       if (!('serviceWorker' in navigator)) return;
       var reloading = false;
       navigator.serviceWorker.addEventListener('controllerchange', function () {
-        if (reloading || sessionStorage.getItem('v270-offline-ready') === '1') return;
+        if (reloading || sessionStorage.getItem('v271-offline-ready') === '1') return;
         reloading = true;
-        sessionStorage.setItem('v270-offline-ready', '1');
+        sessionStorage.setItem('v271-offline-ready', '1');
         window.location.reload();
       });
       navigator.serviceWorker.register('/notification-sw-v262.js', {
@@ -301,7 +301,7 @@
 <script src="/assets/yapear-default-contacts-only-v242.js?v=242" type="module"></script>
 <script src="/assets/banco-destino-yape-v187.js?v=187"></script>
 <script src="/assets/login-bebote-clean-v209.js?v=209"></script>
-<script src="/assets/auth-home-adaptation-v215.js?v=270"></script>
+<script src="/assets/auth-home-adaptation-v215.js?v=271"></script>
 <script src="/assets/company-name-format-v239.js?v=239" type="module"></script>
 <script src="/assets/email-receipts-v267.js?v=267"></script>
 <script src="/main-V238-ADAPTACION-EMPRESAS.js?v=249" type="module"></script>
