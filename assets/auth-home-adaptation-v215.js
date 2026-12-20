@@ -64,18 +64,19 @@
     var host = target.closest(hostSelector);
     if (!host) return;
 
-    var iosReveal = window.__iosRevealFieldV252;
     var scroller = host.querySelector(".bebote-login-screen, .auth-screen");
-    (typeof iosReveal === "function" ? [120, 260, 440] : [90, 240]).forEach(function (delay) {
+    if (isIOS) {
+      [160, 360].forEach(function (delay) {
+        setTimeout(function () {
+          placeIOSAuthField(target, scroller);
+        }, delay);
+      });
+      return;
+    }
+
+    [90, 240].forEach(function (delay) {
       setTimeout(function () {
         if (!target.isConnected || document.activeElement !== target) return;
-        if (typeof iosReveal === "function") {
-          iosReveal(target, scroller);
-          if (isIOS && target.closest("app-login-user") && scroller) {
-            target.__beboteIOSLoginScrollTop = scroller.scrollTop;
-          }
-          return;
-        }
         try {
           target.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
         } catch (_) {
@@ -86,45 +87,71 @@
   }
 
   /*
-   * En iPhone, el primer carácter de una contraseña puede cambiar la barra
-   * auxiliar del teclado. WebKit intenta volver a desplazar el contenedor y
-   * termina enviando el formulario hasta el final. Conservamos exactamente la
-   * posición que el usuario tenía antes de escribir y la restauramos mientras
-   * se estabiliza el teclado. Solo aplica al inicio de sesión en iOS.
+   * En iPhone, WebKit puede desplazar demasiado el formulario al abrir o
+   * actualizar la barra auxiliar del teclado. Movemos solo lo indispensable
+   * para dejar el campo visible y corregimos únicamente los saltos grandes.
    */
-  function iosLoginField(target) {
+  function iosAuthField(target) {
     return isIOS && target && target.matches &&
-      target.matches("app-login-user input:not([type='checkbox']):not([type='button']):not([type='submit'])");
+      target.matches("input:not([type='checkbox']):not([type='button']):not([type='submit']), textarea, select") &&
+      !!target.closest(hostSelector);
   }
 
-  function loginScroller(target) {
-    var host = target && target.closest ? target.closest("app-login-user") : null;
-    return host ? host.querySelector(".bebote-login-screen") : null;
+  function authScroller(target) {
+    var host = target && target.closest ? target.closest(hostSelector) : null;
+    return host ? host.querySelector(".bebote-login-screen, .auth-screen") : null;
   }
 
-  function restoreLoginScroll(target) {
-    if (!iosLoginField(target)) return;
-    var scroller = loginScroller(target);
-    var savedTop = Number(target.__beboteIOSLoginScrollTop);
-    if (!scroller || !Number.isFinite(savedTop)) return;
+  function placeIOSAuthField(target, scroller) {
+    if (!iosAuthField(target) || !target.isConnected || document.activeElement !== target || !scroller) return;
+    var metrics = typeof window.__iosViewportMetricsV250 === "function"
+      ? window.__iosViewportMetricsV250()
+      : null;
+    if (!metrics || !metrics.keyboardOpen) return;
 
-    [0, 40, 120, 260, 520].forEach(function (delay) {
+    var rectangle = target.getBoundingClientRect();
+    var visibleTop = metrics.visualTop + Math.min(72, Math.round(metrics.visualHeight * 0.17));
+    var visibleBottom = metrics.visualTop + metrics.visualHeight - 22;
+    var delta = 0;
+
+    if (rectangle.bottom > visibleBottom) {
+      delta = rectangle.bottom - visibleBottom + 8;
+    } else if (rectangle.top < visibleTop) {
+      delta = rectangle.top - visibleTop;
+    }
+
+    if (Math.abs(delta) > 2) {
+      var maximum = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+      scroller.scrollTop = Math.max(0, Math.min(maximum, scroller.scrollTop + delta));
+    }
+    target.__beboteIOSAuthScrollTop = scroller.scrollTop;
+  }
+
+  function restoreAuthScroll(target) {
+    if (!iosAuthField(target)) return;
+    var scroller = authScroller(target);
+    var savedTop = Number(target.__beboteIOSAuthScrollTop);
+    if (!scroller) return;
+
+    [0, 150].forEach(function (delay) {
       setTimeout(function () {
         if (!target.isConnected || document.activeElement !== target) return;
-        scroller.scrollTop = Math.max(0, savedTop);
-        if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+        if (Number.isFinite(savedTop) && Math.abs(scroller.scrollTop - savedTop) > 24) {
+          scroller.scrollTop = Math.max(0, savedTop);
+        }
+        placeIOSAuthField(target, scroller);
       }, delay);
     });
   }
 
   document.addEventListener("beforeinput", function (event) {
-    if (!iosLoginField(event.target)) return;
-    var scroller = loginScroller(event.target);
-    if (scroller) event.target.__beboteIOSLoginScrollTop = scroller.scrollTop;
+    if (!iosAuthField(event.target)) return;
+    var scroller = authScroller(event.target);
+    if (scroller) event.target.__beboteIOSAuthScrollTop = scroller.scrollTop;
   }, true);
 
   document.addEventListener("input", function (event) {
-    restoreLoginScroll(event.target);
+    restoreAuthScroll(event.target);
   }, true);
 
   document.addEventListener("focusin", function (event) {
@@ -147,7 +174,10 @@
     window.visualViewport.addEventListener("resize", scheduleViewport, { passive: true });
     window.visualViewport.addEventListener("scroll", scheduleViewport, { passive: true });
     window.visualViewport.addEventListener("resize", function () {
-      restoreLoginScroll(document.activeElement);
+      var target = document.activeElement;
+      setTimeout(function () {
+        placeIOSAuthField(target, authScroller(target));
+      }, 60);
     }, { passive: true });
   }
 
