@@ -45,13 +45,13 @@
       }
       localStorage.removeItem('v20-device-profile-ready');
 
-      /* V268: conserva el trabajador y su caché para que la app pueda abrir sin internet. */
+      /* V270: conserva el trabajador y su caché para que la app pueda abrir sin internet. */
       if (!('serviceWorker' in navigator)) return;
       var reloading = false;
       navigator.serviceWorker.addEventListener('controllerchange', function () {
-        if (reloading || sessionStorage.getItem('v268-offline-ready') === '1') return;
+        if (reloading || sessionStorage.getItem('v270-offline-ready') === '1') return;
         reloading = true;
-        sessionStorage.setItem('v268-offline-ready', '1');
+        sessionStorage.setItem('v270-offline-ready', '1');
         window.location.reload();
       });
       navigator.serviceWorker.register('/notification-sw-v262.js', {
@@ -83,7 +83,7 @@
     <title>App</title>
     <base href="/">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <script src="/assets/ios-viewport-fix-v250.js?v=269"></script>
+    <script src="/assets/ios-viewport-fix-v250.js?v=270"></script>
     <script src="/assets/voucher-share-fix-v255.js?v=255"></script>
     <script src="/assets/voucher-share-direct-v256.js?v=259" type="module"></script>
     <!-- Sin favicon en web; el icono solo aparece al instalar la app (viene del manifest) -->
@@ -232,7 +232,7 @@
 <link rel="stylesheet" href="/assets/recovery-phone-v20.css?v=22">
   <link rel="stylesheet" href="/assets/biometric-intro-v20.css?v=7">
 
-<link rel="stylesheet" href="/assets/ui-overlays-responsive.css"><link rel="stylesheet" href="/assets/recarga-operator-logos-v92.css?v=94"><link rel="stylesheet" href="/assets/ios-viewport-fix-v250.css?v=269"><link rel="modulepreload" href="/chunk-P7IHZQYO.js"><link rel="modulepreload" href="/chunk-4VTIYX4K.js"><link rel="modulepreload" href="/chunk-R2CWIRZ5.js"><link rel="modulepreload" href="/chunk-3XU36L7K.js"><link rel="modulepreload" href="/chunk-L7ZFO3MM.js"><link rel="modulepreload" href="/chunk-SPI2JIBE.js"><link rel="modulepreload" href="/chunk-JU52QZYZ.js"><link rel="modulepreload" href="/chunk-O425J5IE.js"><link rel="modulepreload" href="/chunk-54T6QQR2.js"><link rel="modulepreload" href="/chunk-CN73YWMT.js"><link rel="modulepreload" href="/chunk-KSI2VENR.js"><link rel="modulepreload" href="/chunk-CPY2PVHH.js"><link rel="modulepreload" href="/chunk-V726JLR5.js"><link rel="modulepreload" href="/chunk-OKMIFRQF.js"><link rel="modulepreload" href="/chunk-CGT2X6C5.js"></head>
+<link rel="stylesheet" href="/assets/ui-overlays-responsive.css"><link rel="stylesheet" href="/assets/recarga-operator-logos-v92.css?v=94"><link rel="stylesheet" href="/assets/ios-viewport-fix-v250.css?v=270"><link rel="modulepreload" href="/chunk-P7IHZQYO.js"><link rel="modulepreload" href="/chunk-4VTIYX4K.js"><link rel="modulepreload" href="/chunk-R2CWIRZ5.js"><link rel="modulepreload" href="/chunk-3XU36L7K.js"><link rel="modulepreload" href="/chunk-L7ZFO3MM.js"><link rel="modulepreload" href="/chunk-SPI2JIBE.js"><link rel="modulepreload" href="/chunk-JU52QZYZ.js"><link rel="modulepreload" href="/chunk-O425J5IE.js"><link rel="modulepreload" href="/chunk-54T6QQR2.js"><link rel="modulepreload" href="/chunk-CN73YWMT.js"><link rel="modulepreload" href="/chunk-KSI2VENR.js"><link rel="modulepreload" href="/chunk-CPY2PVHH.js"><link rel="modulepreload" href="/chunk-V726JLR5.js"><link rel="modulepreload" href="/chunk-OKMIFRQF.js"><link rel="modulepreload" href="/chunk-CGT2X6C5.js"></head>
   <body>
     <!-- Splash visible inmediatamente (logo solo en app instalada) -->
     <div id="splash">
@@ -301,7 +301,7 @@
 <script src="/assets/yapear-default-contacts-only-v242.js?v=242" type="module"></script>
 <script src="/assets/banco-destino-yape-v187.js?v=187"></script>
 <script src="/assets/login-bebote-clean-v209.js?v=209"></script>
-<script src="/assets/auth-home-adaptation-v215.js?v=269"></script>
+<script src="/assets/auth-home-adaptation-v215.js?v=270"></script>
 <script src="/assets/company-name-format-v239.js?v=239" type="module"></script>
 <script src="/assets/email-receipts-v267.js?v=267"></script>
 <script src="/main-V238-ADAPTACION-EMPRESAS.js?v=249" type="module"></script>

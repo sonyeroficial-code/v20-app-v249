@@ -1,6 +1,6 @@
 'use strict';
 
-var OFFLINE_VERSION = 'v269';
+var OFFLINE_VERSION = 'v270';
 var OFFLINE_CACHE = 'yapeton-offline-' + OFFLINE_VERSION;
 var OFFLINE_PREFIX = 'yapeton-offline-';
 var OFFLINE_MANIFEST = '/offline-assets.json';
