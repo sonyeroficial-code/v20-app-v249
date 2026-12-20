@@ -12,6 +12,8 @@
   ].join(",");
   var frame = 0;
   var lastHeight = 0;
+  var authHoldFrame = 0;
+  var authHoldTarget = null;
   var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
@@ -127,31 +129,63 @@
     target.__beboteIOSAuthScrollTop = scroller.scrollTop;
   }
 
-  function restoreAuthScroll(target) {
+  function stopAuthScrollHold() {
+    if (authHoldFrame) cancelAnimationFrame(authHoldFrame);
+    authHoldFrame = 0;
+    authHoldTarget = null;
+  }
+
+  function holdAuthScroll(target, duration) {
     if (!iosAuthField(target)) return;
     var scroller = authScroller(target);
     var savedTop = Number(target.__beboteIOSAuthScrollTop);
-    if (!scroller) return;
+    if (!scroller || !Number.isFinite(savedTop)) return;
 
-    [0, 150].forEach(function (delay) {
-      setTimeout(function () {
-        if (!target.isConnected || document.activeElement !== target) return;
-        if (Number.isFinite(savedTop) && Math.abs(scroller.scrollTop - savedTop) > 24) {
-          scroller.scrollTop = Math.max(0, savedTop);
-        }
-        placeIOSAuthField(target, scroller);
-      }, delay);
-    });
+    target.__beboteIOSAuthHoldUntil = Math.max(
+      Number(target.__beboteIOSAuthHoldUntil) || 0,
+      Date.now() + (duration || 420)
+    );
+
+    if (authHoldTarget !== target) stopAuthScrollHold();
+    authHoldTarget = target;
+    if (authHoldFrame) return;
+
+    function keepPosition() {
+      authHoldFrame = 0;
+      if (!target.isConnected || document.activeElement !== target) {
+        stopAuthScrollHold();
+        return;
+      }
+      var top = Number(target.__beboteIOSAuthScrollTop);
+      if (Number.isFinite(top) && Math.abs(scroller.scrollTop - top) > 1) {
+        scroller.scrollTop = Math.max(0, top);
+      }
+      if (Date.now() < Number(target.__beboteIOSAuthHoldUntil || 0)) {
+        authHoldFrame = requestAnimationFrame(keepPosition);
+      } else {
+        authHoldTarget = null;
+      }
+    }
+
+    keepPosition();
   }
 
   document.addEventListener("beforeinput", function (event) {
     if (!iosAuthField(event.target)) return;
     var scroller = authScroller(event.target);
     if (scroller) event.target.__beboteIOSAuthScrollTop = scroller.scrollTop;
+    holdAuthScroll(event.target, 460);
   }, true);
 
   document.addEventListener("input", function (event) {
-    restoreAuthScroll(event.target);
+    holdAuthScroll(event.target, 460);
+  }, true);
+
+  document.addEventListener("keydown", function (event) {
+    if (!iosAuthField(event.target)) return;
+    var scroller = authScroller(event.target);
+    if (scroller) event.target.__beboteIOSAuthScrollTop = scroller.scrollTop;
+    holdAuthScroll(event.target, 460);
   }, true);
 
   document.addEventListener("focusin", function (event) {
@@ -160,6 +194,7 @@
   }, true);
 
   document.addEventListener("focusout", function () {
+    stopAuthScrollHold();
     setTimeout(scheduleViewport, 80);
   }, true);
 
@@ -175,6 +210,10 @@
     window.visualViewport.addEventListener("scroll", scheduleViewport, { passive: true });
     window.visualViewport.addEventListener("resize", function () {
       var target = document.activeElement;
+      if (iosAuthField(target) && Date.now() < Number(target.__beboteIOSAuthHoldUntil || 0)) {
+        holdAuthScroll(target, 180);
+        return;
+      }
       setTimeout(function () {
         placeIOSAuthField(target, authScroller(target));
       }, 60);
