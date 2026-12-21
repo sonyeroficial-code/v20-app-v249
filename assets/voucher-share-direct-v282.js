@@ -38,7 +38,9 @@ function currentReceipt() {
 function receiptSignature(receipt) {
   if (!receipt) return "";
   const images = Array.from(receipt.querySelectorAll("img"))
-    .map((image) => image.currentSrc || image.src || "")
+    .map((image) =>
+      `${image.currentSrc || image.src || ""}@${image.naturalWidth || 0}x${image.naturalHeight || 0}`,
+    )
     .join("|");
   const character = document.querySelector(
     "#recibo-padre .personaje-banner .personaje-img",
@@ -46,25 +48,109 @@ function receiptSignature(receipt) {
   return [
     receipt.textContent || "",
     images,
-    character?.currentSrc || character?.src || "",
+    character
+      ? `${character.currentSrc || character.src || ""}@${character.naturalWidth || 0}x${character.naturalHeight || 0}`
+      : "",
     document.documentElement.clientWidth,
   ].join("::");
 }
 
+function waitForOneImage(image, timeout = 4000) {
+  if (image.complete && image.naturalWidth > 0) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      image.removeEventListener("load", finish);
+      image.removeEventListener("error", finish);
+      resolve(image.complete && image.naturalWidth > 0);
+    };
+    const timer = window.setTimeout(finish, timeout);
+    image.addEventListener("load", finish, { once: true });
+    image.addEventListener("error", finish, { once: true });
+    if (typeof image.decode === "function") image.decode().then(finish).catch(() => {});
+  });
+}
+
 function waitForImages(root) {
   const images = Array.from(root.querySelectorAll("img"));
-  return Promise.all(
-    images.map((image) => {
-      if (image.complete && image.naturalWidth > 0) return Promise.resolve();
-      return Promise.race([
-        typeof image.decode === "function"
-          ? image.decode().catch(() => {})
-          : new Promise((resolve) => {
-              image.addEventListener("load", resolve, { once: true });
-              image.addEventListener("error", resolve, { once: true });
-            }),
-        new Promise((resolve) => window.setTimeout(resolve, 2500)),
-      ]);
+  return Promise.all(images.map((image) => waitForOneImage(image)));
+}
+
+function blobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(reader.error || new Error("No se pudo leer la imagen"));
+    reader.readAsDataURL(blob);
+  });
+}
+
+function absoluteImageUrl(value) {
+  try {
+    return new URL(String(value || ""), location.href).href;
+  } catch (_) {
+    return String(value || "");
+  }
+}
+
+async function cachedImageResponse(source) {
+  const absolute = absoluteImageUrl(source);
+  if (!absolute) return null;
+  if ("caches" in window) {
+    let response = await caches.match(absolute, { ignoreSearch: true });
+    if (!response) {
+      const path = new URL(absolute).pathname;
+      response = await caches.match(path, { ignoreSearch: true });
+    }
+    if (response && (response.ok || response.type === "opaque")) return response;
+  }
+  const response = await fetch(absolute, { cache: "force-cache" });
+  return response && (response.ok || response.type === "opaque") ? response : null;
+}
+
+function dataUrlFromVisibleImage(source) {
+  const absolute = absoluteImageUrl(source);
+  const live = Array.from(document.images).find(
+    (image) =>
+      image.complete &&
+      image.naturalWidth > 0 &&
+      absoluteImageUrl(image.currentSrc || image.src) === absolute,
+  );
+  if (!live) return "";
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = live.naturalWidth;
+    canvas.height = live.naturalHeight;
+    canvas.getContext("2d")?.drawImage(live, 0, 0);
+    return canvas.toDataURL("image/png");
+  } catch (_) {
+    return "";
+  }
+}
+
+async function inlineImages(root) {
+  const images = Array.from(root.querySelectorAll("img"));
+  await Promise.all(
+    images.map(async (image) => {
+      const source = image.currentSrc || image.src || image.getAttribute("src") || "";
+      if (!source || source.startsWith("data:") || source.startsWith("blob:")) {
+        await waitForOneImage(image);
+        return;
+      }
+      let dataUrl = "";
+      try {
+        const response = await cachedImageResponse(source);
+        if (response) dataUrl = await blobToDataUrl(await response.blob());
+      } catch (_) {}
+      if (!dataUrl) dataUrl = dataUrlFromVisibleImage(source);
+      if (!dataUrl) return;
+      image.removeAttribute("srcset");
+      image.loading = "eager";
+      image.src = dataUrl;
+      await waitForOneImage(image);
     }),
   );
 }
@@ -194,7 +280,12 @@ async function prepareReceipt(force = false) {
 
     const surface = buildCaptureSurface(receipt);
     try {
+      await inlineImages(surface);
       await waitForImages(surface);
+      const banknote = surface.querySelector(".personaje-banner .personaje-img");
+      if (banknote && (!banknote.complete || banknote.naturalWidth < 1)) {
+        throw new Error("El billete todavía no está listo para compartir");
+      }
       const canvas = await html2canvas(surface, {
         useCORS: true,
         allowTaint: false,
