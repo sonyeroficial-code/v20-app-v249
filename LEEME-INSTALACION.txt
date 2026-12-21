@@ -1,4 +1,4 @@
-V39 — OFFLINE RÁPIDO Y SIN AVISO AUTOMÁTICO (BUILD 328, BASE V327)
+V40 — OFFLINE CON SESIÓN ESTABLE (BUILD 329, BASE V327)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,12 +18,16 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 328 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 329 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Los 311 recursos web quedan incluidos en la precarga para que la interfaz
   completa esté disponible desde el primer inicio sin conexión.
 - Las pantallas y recursos guardados se sirven primero desde el caché para
   abrir rápido, incluso cuando no hay internet.
+- Al apagar internet o volver desde segundo plano, la sesión local se conserva;
+  una lectura incompleta de Firebase ya no borra los datos ni expulsa al usuario.
+- La comprobación periódica de sesión queda pausada mientras el teléfono está
+  sin conexión y se reanuda cuando vuelve la red.
 - El aviso automático de actualización está desactivado. La comprobación
   manual continúa disponible desde la aplicación.
 - Los trabajadores y módulos antiguos que ya no utiliza la app no vienen en

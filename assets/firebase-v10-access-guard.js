@@ -31,8 +31,16 @@
       cleanUser(session.username) === cleanUser(credentials.username);
   }
 
+  function hasOfflineSession() {
+    try {
+      return navigator.onLine === false && !!localStorage.getItem(ANGULAR_SESSION_KEY);
+    } catch (_) {
+      return false;
+    }
+  }
+
   function enforceLogin() {
-    if (hasValidFirebaseLogin()) return true;
+    if (hasValidFirebaseLogin() || hasOfflineSession()) return true;
     localStorage.removeItem(ANGULAR_SESSION_KEY);
     return false;
   }
@@ -42,11 +50,13 @@
     localStorage.removeItem(LEGACY_LOCAL_MODE_KEY);
     localStorage.removeItem(LEGACY_LOCAL_LOCK_KEY);
     localStorage.removeItem("ypfks-local-needs-unlock");
-    if (wasLocal) localStorage.removeItem(ANGULAR_SESSION_KEY);
+    if (wasLocal && navigator.onLine !== false && !hasValidFirebaseLogin()) {
+      localStorage.removeItem(ANGULAR_SESSION_KEY);
+    }
   }
 
   function openKeyboardAtStartup() {
-    if (!hasValidFirebaseLogin()) return false;
+    if (!hasValidFirebaseLogin() && !hasOfflineSession()) return false;
     if (window.location.pathname !== "/") {
       history.replaceState(null, "", "/?inicio=teclado&v=8");
     }
@@ -55,7 +65,7 @@
   }
 
   function validateSessionOnResume() {
-    if (hasValidFirebaseLogin()) return true;
+    if (hasValidFirebaseLogin() || hasOfflineSession()) return true;
     enforceLogin();
     if (window.location.pathname !== "/user") {
       window.location.replace("/user");
@@ -64,6 +74,7 @@
   }
 
   window.__SONYER_HAS_V10_LOGIN__ = hasValidFirebaseLogin;
+  window.__SONYER_HAS_OFFLINE_SESSION__ = hasOfflineSession;
   window.__SONYER_ENFORCE_V10_LOGIN__ = enforceLogin;
   removeLegacyLocalMode();
   enforceLogin();

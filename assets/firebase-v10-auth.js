@@ -172,6 +172,11 @@ function startRemoteSessionWatcher() {
   if (!session || session.ok !== true || !session.uid) return;
 
   onSnapshot(doc(db, "users", String(session.uid)), snapshot => {
+    const fromCache = !!(snapshot.metadata && snapshot.metadata.fromCache);
+    if (fromCache || navigator.onLine === false) {
+      // Una lectura local incompleta no debe cerrar una sesión que ya fue validada.
+      return;
+    }
     if (!snapshot.exists()) {
       clearV10Session();
       sessionStorage.setItem("ypfks-logout-reason", JSON.stringify({
@@ -206,6 +211,10 @@ async function validateCurrentSession() {
 
   try {
     const snapshot = await getDoc(doc(db, "users", String(session.uid)));
+    if ((snapshot.metadata && snapshot.metadata.fromCache) || navigator.onLine === false) {
+      // Sin red no se revoca la sesión por datos ausentes o antiguos de Firestore.
+      return null;
+    }
     if (!snapshot.exists()) {
       clearV10Session();
       return false;

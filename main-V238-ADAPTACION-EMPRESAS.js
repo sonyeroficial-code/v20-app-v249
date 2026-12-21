@@ -1233,7 +1233,12 @@ var kt = (() => {
     }
     validateCurrentSession() {
       return I(this, null, function* () {
-        if (this.sessionHeartbeatInFlight || this.demoActive) return;
+        if (
+          navigator.onLine === false ||
+          this.sessionHeartbeatInFlight ||
+          this.demoActive
+        )
+          return;
         let t = N("user-data-xmwiizz");
         if (!t) return;
         let n = "";
