@@ -2,7 +2,7 @@
   'use strict';
 
   var CURRENT_VERSION = 'V10';
-  var CURRENT_BUILD = 317;
+  var CURRENT_BUILD = 328;
   var VERSION_URL = '/assets/app-version.json';
   var checking = false;
   var overlay = null;
@@ -188,13 +188,6 @@
     currentBuild: CURRENT_BUILD
   };
 
+  // V328: sin avisos automáticos. La comprobación manual continúa disponible.
   window.dispatchEvent(new CustomEvent('app-web-updater-ready'));
-  window.addEventListener('load', function () {
-    setTimeout(function () {
-      if (navigator.onLine !== false) check({ manual: false });
-    }, 2200);
-  }, { once: true });
-  window.addEventListener('online', function () {
-    setTimeout(function () { check({ manual: false }); }, 500);
-  });
 })();

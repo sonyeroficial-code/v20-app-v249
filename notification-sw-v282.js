@@ -1,6 +1,6 @@
 'use strict';
 
-var OFFLINE_VERSION = 'v327';
+var OFFLINE_VERSION = 'v328';
 var OFFLINE_CACHE = 'yapeton-offline-' + OFFLINE_VERSION;
 var OFFLINE_MANIFEST = '/offline-assets.json';
 var APP_FALLBACKS = ['/', '/index.html'];
@@ -82,15 +82,15 @@ function isStaticRequest(request, url) {
 
 async function navigationResponse(request) {
   var cache = await caches.open(OFFLINE_CACHE);
+  for (var index = 0; index < APP_FALLBACKS.length; index += 1) {
+    var cached = await cache.match(APP_FALLBACKS[index], { ignoreSearch: true });
+    if (cached) return cached;
+  }
   try {
     var response = await fetch(request, { cache: 'no-store' });
     if (response && response.ok) await cache.put('/index.html', response.clone());
     return response;
   } catch (_) {
-    for (var index = 0; index < APP_FALLBACKS.length; index += 1) {
-      var cached = await cache.match(APP_FALLBACKS[index], { ignoreSearch: true });
-      if (cached) return cached;
-    }
     return new Response('Sin conexión', {
       status: 503,
       headers: { 'Content-Type': 'text/plain; charset=utf-8' }
@@ -100,13 +100,13 @@ async function navigationResponse(request) {
 
 async function staticResponse(request) {
   var cache = await caches.open(OFFLINE_CACHE);
+  var cached = await cache.match(request, { ignoreSearch: true });
+  if (cached) return cached;
   try {
     var response = await fetch(request, { cache: 'no-store' });
     if (canStore(response)) await cache.put(request, response.clone());
     return response;
   } catch (_) {
-    var cached = await cache.match(request, { ignoreSearch: true });
-    if (cached) return cached;
     throw _;
   }
 }
@@ -120,6 +120,7 @@ self.addEventListener('fetch', function (event) {
     event.respondWith(navigationResponse(request));
     return;
   }
+  if (url.pathname === '/assets/app-version.json') return;
   if (isStaticRequest(request, url)) event.respondWith(staticResponse(request));
 });
 

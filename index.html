@@ -3,8 +3,8 @@
   <head>
     <!-- V156: pantalla Herramientas limpia, sin la estructura antigua oculta. -->
     <link rel="stylesheet" href="/assets/tools-clean-v158.css?v=303">
-    <link rel="stylesheet" href="/assets/app-update-v303.css?v=317">
-    <script src="/assets/app-update-v303.js?v=317" defer></script>
+    <link rel="stylesheet" href="/assets/app-update-v303.css?v=328">
+    <script src="/assets/app-update-v303.js?v=328" defer></script>
     <link rel="stylesheet" href="/assets/home-movement-ellipsis-v161.css?v=163">
     <link rel="stylesheet" href="/assets/qr-scanner-clean-v172.css?v=192">
     <link rel="modulepreload" href="/chunk-QRCODE-YAPE-DIRECTO-V175.js">
@@ -56,12 +56,10 @@
       }
       localStorage.removeItem('v20-device-profile-ready');
 
-      /* V282: inicio estable y visual del voucher restaurado. */
-        var appBuild = '327';
+      /* V328: el trabajador cambia de caché solo después de precargar la versión nueva. */
+      var appBuild = '328';
       try {
-        if ('caches' in window && localStorage.getItem('bebote-app-build') !== appBuild) {
-          var oldCacheNames = await caches.keys();
-          await Promise.all(oldCacheNames.map(function (name) { return caches.delete(name); }));
+        if (localStorage.getItem('bebote-app-build') !== appBuild) {
           localStorage.setItem('bebote-app-build', appBuild);
         }
       } catch (_) {}
