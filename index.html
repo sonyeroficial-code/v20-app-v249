@@ -40,7 +40,7 @@
       html.v156-cache-migration app-root { visibility: hidden !important; }
     </style>
     <script>
-    (async function () {
+    (function () {
       var savedName = String(localStorage.getItem('titular') || '').trim();
       var savedPhone = String(localStorage.getItem('tel') || '').replace(/\D/g, '');
       var savedAmount = String(localStorage.getItem('monto') == null ? '' : localStorage.getItem('monto')).trim();
@@ -55,22 +55,17 @@
       localStorage.removeItem('v20-device-profile-ready');
 
       /* V282: inicio estable y visual del voucher restaurado. */
-        var appBuild = '328';
-      try {
-        if ('caches' in window && localStorage.getItem('bebote-app-build') !== appBuild) {
-          var oldCacheNames = await caches.keys();
-          await Promise.all(oldCacheNames.map(function (name) { return caches.delete(name); }));
-          localStorage.setItem('bebote-app-build', appBuild);
-        }
-      } catch (_) {}
+      var appBuild = '329';
+      try { localStorage.setItem('bebote-app-build', appBuild); } catch (_) {}
 
       if (!('serviceWorker' in navigator)) return;
-      try {
-        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js', {
+      var registerOfflineWorker = function () {
+        navigator.serviceWorker.register('/notification-sw-v282.js', {
           scope: '/',
           updateViaCache: 'none'
-        });
-      } catch (_) {}
+        }).catch(function () {});
+      };
+      setTimeout(registerOfflineWorker, 1800);
     })();
     </script>
     <link rel="preload" href="/assets/qrcode-nuevo.svg" as="image" type="image/svg+xml" fetchpriority="high">
@@ -169,6 +164,7 @@
 
   <style>@charset "UTF-8";:root{--theme-color: #742284;--sb-color: #742284;--sat: env(safe-area-inset-top, 0px);--sar: env(safe-area-inset-right, 0px);--sab: env(safe-area-inset-bottom, 0px);--sal: env(safe-area-inset-left, 0px);--app-height: 100vh}@supports (height: 100dvh){:root{--app-height: 100dvh}}*{margin:0;padding:0;font-family:Roboto,sans-serif;box-sizing:border-box;touch-action:manipulation}html{background-color:#742284;width:100%;height:var(--app-height);min-height:100%;overflow:hidden;touch-action:pan-x pan-y}body{width:100%;height:var(--app-height);min-height:100%;overflow:hidden;background-color:#742284;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y}app-root{display:block;width:100%;height:var(--app-height);min-width:100%;overflow:hidden}img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </style><link rel="stylesheet" href="/styles-5GJI7OO5.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/styles-5GJI7OO5.css"></noscript>
+<link rel="modulepreload" href="/main-V238-ADAPTACION-EMPRESAS.js?v=329" fetchpriority="high">
 <link rel="stylesheet" href="/assets/recovery-phone-v20.css?v=22">
   <link rel="stylesheet" href="/assets/biometric-intro-v20.css?v=7">
 
@@ -211,13 +207,13 @@
         var root=document.querySelector('app-root');
         if(root&&root.children.length>0){
           s.classList.add('hide');
-          setTimeout(function(){s.remove();},500);
+          setTimeout(function(){s.remove();},120);
           obs.disconnect();
         }
       });
       obs.observe(document.querySelector('app-root'),{childList:true,subtree:true});
-      // Fallback: quitar splash después de 8s máximo
-      setTimeout(function(){if(s.parentNode){s.classList.add('hide');setTimeout(function(){s.remove();},500);}},8000);
+      // Fallback visual: nunca retener la entrada por una conexión lenta.
+      setTimeout(function(){if(s.parentNode){s.classList.add('hide');setTimeout(function(){s.remove();},120);}},4000);
     })();
     </script>
   

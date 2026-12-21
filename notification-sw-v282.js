@@ -1,6 +1,6 @@
 'use strict';
 
-var OFFLINE_VERSION = 'v328';
+var OFFLINE_VERSION = 'v329';
 var OFFLINE_CACHE = 'yapeton-offline-' + OFFLINE_VERSION;
 var OFFLINE_MANIFEST = '/offline-assets.json';
 var APP_FALLBACKS = ['/', '/index.html'];
@@ -84,12 +84,7 @@ async function navigationResponse(request) {
   var cache = await caches.open(OFFLINE_CACHE);
   for (var index = 0; index < APP_FALLBACKS.length; index += 1) {
     var cached = await cache.match(APP_FALLBACKS[index], { ignoreSearch: true });
-    if (cached) {
-      fetch(request, { cache: 'no-store' }).then(async function (response) {
-        if (response && response.ok) await cache.put('/index.html', response.clone());
-      }).catch(function () {});
-      return cached;
-    }
+    if (cached) return cached;
   }
   try {
     var response = await fetch(request, { cache: 'no-store' });
@@ -106,12 +101,7 @@ async function navigationResponse(request) {
 async function staticResponse(request) {
   var cache = await caches.open(OFFLINE_CACHE);
   var cached = await cache.match(request, { ignoreSearch: true });
-  if (cached) {
-    fetch(request, { cache: 'no-store' }).then(async function (response) {
-      if (canStore(response)) await cache.put(request, response.clone());
-    }).catch(function () {});
-    return cached;
-  }
+  if (cached) return cached;
   try {
     var response = await fetch(request, { cache: 'no-store' });
     if (canStore(response)) await cache.put(request, response.clone());
