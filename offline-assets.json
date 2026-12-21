@@ -1,5 +1,5 @@
 {
-  "version": 326,
+  "version": 328,
   "assets": [
     "/assets/LogoYape.svg",
     "/assets/LogoYapeCuadrado.svg",
@@ -12,8 +12,6 @@
     "/assets/add-movement-fullscreen-v71.js",
     "/assets/android-screen-theme-v274.js",
     "/assets/app-version.json",
-    "/assets/app-update-v303.css",
-    "/assets/app-update-v303.js",
     "/assets/aprende-yape-icon.svg",
     "/assets/atras-blanco.svg",
     "/assets/atras-icon.svg",
