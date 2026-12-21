@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Roboto";
+  src: url("/assets/Roboto-Local-Regular-v330.woff") format("woff");
+  font-style: normal;
+  font-weight: 300 499;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("/assets/Roboto-Local-Bold-v330.woff") format("woff");
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+}
+
+html,
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "Roboto", Arial, sans-serif;
+  font-synthesis: weight;
+}

@@ -165,13 +165,20 @@ function clearV10Session() {
   localStorage.removeItem("user-data-xmwiizz");
 }
 
+let remoteSessionWatcherStarted = false;
+
 function startRemoteSessionWatcher() {
+  if (!navigator.onLine || remoteSessionWatcherStarted) return;
   let session = null;
   try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
   catch (_) {}
   if (!session || session.ok !== true || !session.uid) return;
+  remoteSessionWatcherStarted = true;
 
-  onSnapshot(doc(db, "users", String(session.uid)), snapshot => {
+  onSnapshot(doc(db, "users", String(session.uid)), { includeMetadataChanges: true }, snapshot => {
+    // Firestore puede entregar primero una respuesta incompleta de su caché.
+    // Nunca se usa esa respuesta para cerrar sesión.
+    if (snapshot.metadata && snapshot.metadata.fromCache) return;
     if (!snapshot.exists()) {
       clearV10Session();
       sessionStorage.setItem("ypfks-logout-reason", JSON.stringify({
@@ -195,6 +202,7 @@ function startRemoteSessionWatcher() {
     if (location.pathname !== "/user") location.replace("/user");
   }, () => {
     // Si la conexión falla, la sesión local se conserva hasta poder validar de nuevo.
+    remoteSessionWatcherStarted = false;
   });
 }
 
@@ -203,9 +211,11 @@ async function validateCurrentSession() {
   try { session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
   catch (_) {}
   if (!session || session.ok !== true || !session.uid) return false;
+  if (!navigator.onLine) return true;
 
   try {
     const snapshot = await getDoc(doc(db, "users", String(session.uid)));
+    if (snapshot.metadata && snapshot.metadata.fromCache) return true;
     if (!snapshot.exists()) {
       clearV10Session();
       return false;
@@ -450,8 +460,13 @@ window.SONYER_FIREBASE_V10 = {
 window.dispatchEvent(new CustomEvent("sonyer:firebase-v10-ready"));
 
 if (localStorage.getItem(SESSION_KEY)) {
-  startRemoteSessionWatcher();
-  validateCurrentSession().then(valid => {
-    if (valid === false && location.pathname !== "/user") location.replace("/user");
-  });
+  const validateSavedSessionOnline = () => {
+    if (!navigator.onLine) return;
+    startRemoteSessionWatcher();
+    validateCurrentSession().then(valid => {
+      if (valid === false && location.pathname !== "/user") location.replace("/user");
+    });
+  };
+  validateSavedSessionOnline();
+  window.addEventListener("online", validateSavedSessionOnline);
 }

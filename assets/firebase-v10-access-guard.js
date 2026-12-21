@@ -31,10 +31,21 @@
       cleanUser(session.username) === cleanUser(credentials.username);
   }
 
+  function hasValidAngularLogin() {
+    var angularSession = readJson(ANGULAR_SESSION_KEY);
+    var user = angularSession && angularSession.usuario;
+    return !!(user && user.username && (user.seller_id || user.id_vendedor) && user.autorizado !== false);
+  }
+
+  function hasTrustedLocalLogin() {
+    return hasValidFirebaseLogin() || hasValidAngularLogin();
+  }
+
   function enforceLogin() {
-    if (hasValidFirebaseLogin()) return true;
-    localStorage.removeItem(ANGULAR_SESSION_KEY);
-    return false;
+    // La ausencia o lentitud de red nunca debe destruir una sesión válida guardada.
+    // firebase-v10-auth.js es el único encargado de cerrarla cuando el servidor
+    // confirma que la cuenta fue desactivada o la sesión fue revocada.
+    return hasTrustedLocalLogin();
   }
 
   function removeLegacyLocalMode() {
@@ -42,11 +53,12 @@
     localStorage.removeItem(LEGACY_LOCAL_MODE_KEY);
     localStorage.removeItem(LEGACY_LOCAL_LOCK_KEY);
     localStorage.removeItem("ypfks-local-needs-unlock");
-    if (wasLocal) localStorage.removeItem(ANGULAR_SESSION_KEY);
+    // Solo se eliminan las banderas antiguas. La sesión real se conserva.
+    void wasLocal;
   }
 
   function openKeyboardAtStartup() {
-    if (!hasValidFirebaseLogin()) return false;
+    if (!hasTrustedLocalLogin()) return false;
     if (window.location.pathname !== "/") {
       history.replaceState(null, "", "/?inicio=teclado&v=8");
     }
@@ -55,15 +67,14 @@
   }
 
   function validateSessionOnResume() {
-    if (hasValidFirebaseLogin()) return true;
-    enforceLogin();
+    if (hasTrustedLocalLogin()) return true;
     if (window.location.pathname !== "/user") {
       window.location.replace("/user");
     }
     return false;
   }
 
-  window.__SONYER_HAS_V10_LOGIN__ = hasValidFirebaseLogin;
+  window.__SONYER_HAS_V10_LOGIN__ = hasTrustedLocalLogin;
   window.__SONYER_ENFORCE_V10_LOGIN__ = enforceLogin;
   removeLegacyLocalMode();
   enforceLogin();
