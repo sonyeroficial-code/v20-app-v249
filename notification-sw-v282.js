@@ -1,8 +1,7 @@
 'use strict';
 
-var OFFLINE_VERSION = 'v271';
+var OFFLINE_VERSION = 'v326';
 var OFFLINE_CACHE = 'yapeton-offline-' + OFFLINE_VERSION;
-var OFFLINE_PREFIX = 'yapeton-offline-';
 var OFFLINE_MANIFEST = '/offline-assets.json';
 var APP_FALLBACKS = ['/', '/index.html'];
 var CORE_ASSETS = [
@@ -24,9 +23,15 @@ function canStore(response) {
 
 async function storeOne(cache, url) {
   try {
-    var request = new Request(url, { cache: 'reload', credentials: 'same-origin' });
-    var response = await fetch(request);
-    if (canStore(response)) await cache.put(request, response.clone());
+    var canonicalRequest = new Request(url, { credentials: 'same-origin' });
+    var networkUrl = new URL(url, self.location.origin);
+    networkUrl.searchParams.set('__app_build', OFFLINE_VERSION);
+    var networkRequest = new Request(networkUrl.href, {
+      cache: 'no-store',
+      credentials: 'same-origin'
+    });
+    var response = await fetch(networkRequest);
+    if (canStore(response)) await cache.put(canonicalRequest, response.clone());
   } catch (_) {}
 }
 
@@ -57,7 +62,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil((async function () {
     var names = await caches.keys();
     await Promise.all(names.map(function (name) {
-      if (name.indexOf(OFFLINE_PREFIX) === 0 && name !== OFFLINE_CACHE) return caches.delete(name);
+      if (name !== OFFLINE_CACHE) return caches.delete(name);
       return Promise.resolve(false);
     }));
     await self.clients.claim();
@@ -78,7 +83,7 @@ function isStaticRequest(request, url) {
 async function navigationResponse(request) {
   var cache = await caches.open(OFFLINE_CACHE);
   try {
-    var response = await fetch(request);
+    var response = await fetch(request, { cache: 'no-store' });
     if (response && response.ok) await cache.put('/index.html', response.clone());
     return response;
   } catch (_) {
@@ -95,16 +100,15 @@ async function navigationResponse(request) {
 
 async function staticResponse(request) {
   var cache = await caches.open(OFFLINE_CACHE);
-  var cached = await cache.match(request, { ignoreSearch: true });
-  if (cached) {
-    fetch(request).then(function (response) {
-      if (canStore(response)) cache.put(request, response.clone()).catch(function () {});
-    }).catch(function () {});
-    return cached;
+  try {
+    var response = await fetch(request, { cache: 'no-store' });
+    if (canStore(response)) await cache.put(request, response.clone());
+    return response;
+  } catch (_) {
+    var cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    throw _;
   }
-  var response = await fetch(request);
-  if (canStore(response)) await cache.put(request, response.clone());
-  return response;
 }
 
 self.addEventListener('fetch', function (event) {

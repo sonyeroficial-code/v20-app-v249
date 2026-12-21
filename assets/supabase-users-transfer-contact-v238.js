@@ -48,6 +48,14 @@
     } catch (_) {}
   }
 
+  function qrSaveStage(stage, detail) {
+    try {
+      window.dispatchEvent(new CustomEvent("sonyer:qr-save-stage", {
+        detail: Object.assign({ stage }, detail || {})
+      }));
+    } catch (_) {}
+  }
+
   function wait(milliseconds) {
     return new Promise(resolve => setTimeout(resolve, milliseconds));
   }
@@ -186,14 +194,28 @@
   }
 
   function normalizeQrValue(value) {
-    return String(value == null ? "" : value).replace(/\u0000/g, "").trim();
+    let normalized = String(value == null ? "" : value);
+    try { normalized = normalized.normalize("NFKC"); } catch (_) {}
+    return normalized
+      .replace(/[\u0000-\u001f\u007f\u200b-\u200d\u2060\ufeff]/g, "")
+      .trim();
+  }
+
+  function qrMatchKey(value) {
+    let normalized = normalizeQrValue(value);
+    if (!normalized) return "";
+    try {
+      const decoded = decodeURIComponent(normalized);
+      if (decoded && decoded !== normalized) normalized = normalizeQrValue(decoded);
+    } catch (_) {}
+    return normalized.replace(/\s+/g, "");
   }
 
   function qrValuesMatch(left, right) {
-    left = normalizeQrValue(left);
-    right = normalizeQrValue(right);
+    left = qrMatchKey(left);
+    right = qrMatchKey(right);
     if (!left || !right) return false;
-    return left === right || left.replace(/\s+/g, "") === right.replace(/\s+/g, "");
+    return left === right;
   }
 
   function saveQrLocal(value) {
@@ -204,7 +226,7 @@
     if (!qr || !name) throw new Error("QR inválido");
     const list = localQrs();
     const index = list.findIndex(item => item && qrValuesMatch(item.qr, qr));
-    const stored = { qr, number: phone || "NA", name, app };
+    const stored = { qr, qr_key: qrMatchKey(qr), number: phone || "NA", phone: phone || "", name, nombre: name, app, destino: app };
     if (index >= 0) list[index] = Object.assign({}, list[index], stored);
     else list.push(stored);
     writeJson(QR_KEY, list);
@@ -214,7 +236,11 @@
 
   function findQrLocal(qr) {
     qr = normalizeQrValue(qr);
-    const item = localQrs().find(value => value && qrValuesMatch(value.qr, qr));
+    const item = localQrs().find(value => value && (
+      qrValuesMatch(value.qr, qr) ||
+      (value.qr_key && value.qr_key === qrMatchKey(qr)) ||
+      qrValuesMatch(value.codigo || value.qr_data || value.value, qr)
+    ));
     if (!item) return null;
     return {
       qr,
@@ -793,11 +819,42 @@
     }
     if (op.kind === "save-qr") {
       const qr = saveQrLocal(op.data);
+      qrSaveStage("local-saved", { qr });
+      await wait(520);
+      qrSaveStage("supabase-saving", { qr });
+      const supabaseStartedAt = Date.now();
       try {
         const firebaseId = await qrCloudId(qr.qr);
-        await cloud(GLOBAL_ENDPOINT, "save-qr", Object.assign({ firebase_id: firebaseId }, qr), 15000);
-      } catch (_) {}
-      return json({ ok: true, success: true });
+        const cloudResult = await cloud(GLOBAL_ENDPOINT, "save-qr", {
+          firebase_id: firebaseId,
+          qr: qr.qr,
+          qr_key: qrMatchKey(qr.qr),
+          phone: qr.phone || "",
+          number: qr.phone || "NA",
+          name: qr.name,
+          nombre: qr.name,
+          app: qr.app,
+          destino: qr.app
+        }, 15000);
+        await wait(Math.max(0, 480 - (Date.now() - supabaseStartedAt)));
+        qrSaveStage("supabase-saved", { qr });
+        return json({ ok: true, success: true, status: true, supabase: true, qr, result: cloudResult || null });
+      } catch (error) {
+        await wait(Math.max(0, 480 - (Date.now() - supabaseStartedAt)));
+        qrSaveStage("supabase-pending", {
+          qr,
+          error: String(error && error.message || "Supabase no respondió")
+        });
+        return json({
+          ok: true,
+          success: true,
+          status: false,
+          supabase: false,
+          pending: true,
+          qr,
+          error: String(error && error.message || "Supabase no respondió")
+        });
+      }
     }
     if (op.kind === "register-phone") {
       let profile = ownProfile(op.data);

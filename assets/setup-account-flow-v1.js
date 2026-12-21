@@ -60,6 +60,12 @@
     var title = sheet.querySelector(".setup-copy h2");
     if (title) title.innerHTML = "Crea tu<br>espacio";
 
+    var mascot = sheet.querySelector(".setup-mascot-stage img");
+    if (mascot) {
+      mascot.src = "/assets/setup-meliodas-v256.svg";
+      mascot.classList.add("setup-meliodas-art-v256");
+    }
+
     if (!form.querySelector(".setup-form-intro")) {
       form.insertBefore(createProgressHeader(), fields);
     }

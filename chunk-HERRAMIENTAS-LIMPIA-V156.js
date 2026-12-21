@@ -2,6 +2,7 @@ import { e as Router } from "./chunk-CPY2PVHH.js";
 import { a as MovementService } from "./chunk-6WAYBS5T.js";
 import {
   Ea as inject,
+  Ia as NgZone,
   Wa as elementStart,
   Xa as elementEnd,
   ca as defineComponent,
@@ -26,6 +27,7 @@ const ATTRS = {
   arrow: ["aria-hidden", "true", 1, "clean-tool-arrow"],
   version: [1, "clean-tools-version"],
   iconSupport: [1, "clean-tool-icon", "icon-support"],
+  iconUpdate: [1, "clean-tool-icon", "icon-update"],
 };
 
 const CONSTS = [
@@ -44,6 +46,7 @@ const CONSTS = [
   ATTRS.arrow,
   ATTRS.version,
   ATTRS.iconSupport,
+  ATTRS.iconUpdate,
 ];
 
 function addRow(index, context, label, route, iconAttrs, action) {
@@ -51,9 +54,11 @@ function addRow(index, context, label, route, iconAttrs, action) {
   listener("click", function () {
     return action === "support"
       ? context.openSupport()
-      : action
-        ? context.openMovement()
-        : context.go(route);
+      : action === "update"
+        ? context.checkUpdates()
+        : action
+          ? context.openMovement()
+          : context.go(route);
   });
   elementStart(index + 1, "span", iconAttrs);
   elementEnd();
@@ -100,9 +105,10 @@ function template(renderFlags, context) {
     addRow(60, context, "Editar voucher", "/editable", 8, false);
     addRow(66, context, "Programaciones", "/notificaciones", 9, false);
     addRow(72, context, "Soporte · @bebote19", "", 14, "support");
+    addRow(78, context, "Buscar actualizaciones", "", 15, "update");
 
-    elementStart(78, "footer", 13);
-    text(79, "Versión 2.4");
+    elementStart(84, "footer", 13);
+    text(85, "Versión V10");
     elementEnd();
     elementEnd();
     elementEnd();
@@ -110,9 +116,10 @@ function template(renderFlags, context) {
 }
 
 class CleanToolsComponent {
-  constructor(router, movementService) {
+  constructor(router, movementService, zone) {
     this.router = router;
     this.movementService = movementService;
+    this.zone = zone;
     this.movementOverlay = null;
   }
 
@@ -126,6 +133,17 @@ class CleanToolsComponent {
 
   openSupport() {
     window.location.href = "https://t.me/bebote19";
+  }
+
+  checkUpdates() {
+    if (window.AppWebUpdater && typeof window.AppWebUpdater.check === "function") {
+      return window.AppWebUpdater.check();
+    }
+    window.addEventListener("app-web-updater-ready", () => {
+      if (window.AppWebUpdater && typeof window.AppWebUpdater.check === "function") {
+        window.AppWebUpdater.check();
+      }
+    }, { once: true });
   }
 
   openMovement() {
@@ -241,7 +259,7 @@ class CleanToolsComponent {
         await this.movementService.guardarMovimiento(movement);
         window.dispatchEvent(new CustomEvent("sonyer:movimientos-updated", { detail: movement }));
         close();
-        this.router.navigate(["/home"], { queryParams: { movimientos: "1" } });
+        await this.zone.run(() => this.router.navigate(["/home"]));
       } catch (_) {
         error.textContent = "No se pudo guardar el movimiento.";
         error.hidden = false;
@@ -276,7 +294,7 @@ class CleanToolsComponent {
 
   static {
     this.ɵfac = function (target) {
-      return new (target || CleanToolsComponent)(inject(Router), inject(MovementService));
+      return new (target || CleanToolsComponent)(inject(Router), inject(MovementService), inject(NgZone));
     };
   }
 
@@ -286,7 +304,7 @@ class CleanToolsComponent {
       selectors: [["app-multiple"]],
       standalone: true,
       features: [StandaloneFeature],
-      decls: 80,
+      decls: 86,
       vars: 0,
       consts: CONSTS,
       template,

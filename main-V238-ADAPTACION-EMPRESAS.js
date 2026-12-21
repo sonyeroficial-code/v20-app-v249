@@ -1774,13 +1774,13 @@ var It = [
     pathMatch: "full",
     canActivate: [l],
     loadComponent: () =>
-      import("./chunk-LOGIN-NATIVO-SVG-V155.js").then((e) => e.LoginComponent),
+      import("./chunk-LOGIN-NATIVO-SVG-V155.js?v=301").then((e) => e.LoginComponent),
   },
   {
     path: "home",
     canActivate: [l],
     loadComponent: () =>
-      import("./chunk-HOME-MARIA-PARADO-V231.js?v=231").then(
+      import("./chunk-HOME-MARIA-PARADO-V231.js?v=302").then(
         (e) => e.HomeComponent,
       ),
   },
@@ -1907,18 +1907,6 @@ var It = [
       import("./chunk-MOVIMIENTOS-DOS-GAMING-V224.js").then(
         (e) => e.MovimientosComponent,
       ),
-  },
-  {
-    path: "tienda-redes",
-    canActivate: [l],
-    loadComponent: () =>
-      import("./chunk-RUPN74TI.js").then((e) => e.TiendaRedesComponent),
-  },
-  {
-    path: "tienda-redes-admin",
-    data: { preload: !1 },
-    loadComponent: () =>
-      import("./chunk-H5NRH5XQ.js").then((e) => e.TiendaRedesAdminComponent),
   },
   {
     path: "limpiar",
@@ -2126,12 +2114,7 @@ st(kt, Dt)
         window.addEventListener("online", t),
         c.versionUpdates.subscribe((n) => {
           n.type === "VERSION_READY" &&
-            c
-              .activateUpdate()
-              .then(() => window.location.reload())
-              .catch(() =>
-                window.dispatchEvent(new CustomEvent("app-update-ready")),
-              );
+            window.dispatchEvent(new CustomEvent("app-update-ready"));
         }));
     }
   })

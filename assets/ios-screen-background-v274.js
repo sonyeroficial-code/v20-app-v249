@@ -1,14 +1,14 @@
 (function () {
   "use strict";
 
-  if (window.__iosScreenBackgroundV253) return;
+  if (window.__iosScreenBackgroundV274) return;
 
   var userAgent = navigator.userAgent || "";
   var isIOS = /iPhone|iPad|iPod/i.test(userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (!isIOS) return;
 
-  window.__iosScreenBackgroundV253 = true;
+  window.__iosScreenBackgroundV274 = true;
 
   var routeColors = {
     "/": "#8200a3",
@@ -17,9 +17,9 @@
     "/change-password": "#ffffff",
     "/recuperar": "#ffffff",
     "/home": "#9000aa",
-    "/yapeo": "#4a1972",
-    "/yapeo-editado": "#4a1972",
-    "/cargando": "#4a1972",
+    "/yapeo": "#660185",
+    "/yapeo-editado": "#660185",
+    "/cargando": "#660185",
     "/multiple": "#0d0120",
     "/cuenta": "#0a0020",
     "/gestionar-email": "#f4eef6",
@@ -27,7 +27,6 @@
     "/dox": "#120019",
     "/servicestg": "#09090f",
     "/servicios": "#9000aa",
-    "/tienda-redes": "#9000aa",
     "/monto": "#ffffff",
     "/yapear": "#ffffff",
     "/bancos": "#ffffff",
@@ -50,7 +49,7 @@
     "app-registrar-user": "#ffffff",
     "app-cambiarpassword": "#ffffff",
     "app-recuperar-password": "#ffffff",
-    "app-yapeo": "#4a1972",
+    "app-yapeo": "#660185",
     "app-qrcode": "#000000"
   };
 

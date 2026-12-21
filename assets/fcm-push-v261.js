@@ -59,8 +59,10 @@ function currentName() {
 
 async function serviceWorkerRegistration() {
   if (!("serviceWorker" in navigator)) return null;
-  const registration = await navigator.serviceWorker.register("/notification-sw-v262.js", { scope: "/" });
-  try { await registration.update(); } catch (_) {}
+  const registration = await navigator.serviceWorker.register("/notification-sw-v282.js", {
+    scope: "/",
+    updateViaCache: "none"
+  });
   return navigator.serviceWorker.ready;
 }
 

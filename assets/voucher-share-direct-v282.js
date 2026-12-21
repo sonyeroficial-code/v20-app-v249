@@ -98,11 +98,11 @@ function drawNormalYapeLogo(canvas, surface) {
   if (!context || surfaceWidth < 1) return;
 
   const scale = canvas.width / surfaceWidth;
-  const logoWidth = surfaceWidth * 0.15;
+  const logoWidth = surfaceWidth * 0.11;
   const logoHeight = logoWidth * (captureLogoImage.naturalHeight / captureLogoImage.naturalWidth);
   context.drawImage(
     captureLogoImage,
-    surfaceWidth * 0.08 * scale,
+    surfaceWidth * 0.10 * scale,
     surfaceWidth * 0.12 * scale,
     logoWidth * scale,
     logoHeight * scale,
@@ -115,13 +115,13 @@ function buildCaptureSurface(receipt) {
     Math.round(document.documentElement.clientWidth || window.innerWidth),
   );
   const surface = document.createElement("div");
-  surface.dataset.voucherShareCapture = "v256";
+  surface.dataset.voucherShareCapture = "v282";
   surface.style.cssText = [
     "position:fixed",
     "left:-200vw",
     "top:0",
     `width:${viewportWidth}px`,
-    "background:linear-gradient(#4a1972 0%,#4a1972 30%,#752285 100%)",
+    "background:#660185",
     "padding:0 0 35vw 0",
     "display:flex",
     "flex-direction:column",
@@ -142,6 +142,10 @@ function buildCaptureSurface(receipt) {
       characterImage.style.opacity = "1";
       characterImage.style.transition = "none";
     }
+    const logoOverlay = characterClone.querySelector(".yape-logo-overlay");
+    const logoImage = logoOverlay?.querySelector("img");
+    if (logoOverlay) logoOverlay.style.left = "10vw";
+    if (logoImage) logoImage.style.width = "11vw";
 
     surface.appendChild(characterClone);
   } else {
@@ -151,13 +155,16 @@ function buildCaptureSurface(receipt) {
     const logo = document.createElement("img");
     logo.src = "/assets/LogoYape.svg";
     logo.alt = "";
-    logo.style.cssText = "width:15vw;height:auto;display:block;";
+    logo.style.cssText = "width:11vw;height:auto;display:block;";
     logoBox.appendChild(logo);
     surface.appendChild(logoBox);
   }
 
   const receiptClone = receipt.cloneNode(true);
   receiptClone.removeAttribute("id");
+  receiptClone.querySelectorAll(".yapeaste").forEach((node) => {
+    node.style.color = "#884a92";
+  });
   receiptClone.querySelectorAll(".compartir").forEach((node) => node.remove());
   receiptClone.querySelectorAll(".codP1 img").forEach((node) => node.remove());
   surface.appendChild(receiptClone);

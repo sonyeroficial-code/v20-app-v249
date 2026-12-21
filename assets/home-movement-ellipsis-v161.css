@@ -50,3 +50,27 @@
   min-width: 0;
   max-width: 100%;
 }
+
+/* Carga breve antes de revelar el saldo. */
+.heNewSaldo.saldo-cargando {
+  color: transparent !important;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.heNewSaldo.saldo-cargando::after {
+  content: "";
+  box-sizing: border-box;
+  width: 4.2vw;
+  height: 4.2vw;
+  margin-right: 1.8vw;
+  border: 0.42vw solid #d9d9d9;
+  border-right-color: #686868;
+  border-radius: 50%;
+  animation: home-saldo-spin 0.72s linear infinite;
+}
+
+@keyframes home-saldo-spin {
+  to { transform: rotate(360deg); }
+}

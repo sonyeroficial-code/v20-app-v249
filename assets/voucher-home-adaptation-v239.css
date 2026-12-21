@@ -1,19 +1,23 @@
-app-yapeo{
+app-yapeo,
+app-yapeo-editado{
   display:block!important;
-  width:var(--voucher-home-width,100vw)!important;
-  height:var(--voucher-home-height,var(--app-height,100dvh))!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
   min-height:0!important;
   overflow:hidden!important;
   background:#4a1972!important;
 }
 
-app-yapeo #recibo-padre.father{
+app-yapeo #recibo-padre.father,
+app-yapeo-editado #recibo-padre.father{
   width:100%!important;
-  height:var(--voucher-home-height,var(--app-height,100dvh))!important;
+  height:100vh!important;
+  height:var(--app-height,100dvh)!important;
   min-height:0!important;
   overflow-x:hidden!important;
   overflow-y:auto!important;
-  overscroll-behavior-y:contain!important;
+  overscroll-behavior:none!important;
   -webkit-overflow-scrolling:touch!important;
   scroll-behavior:smooth!important;
   padding-top:env(safe-area-inset-top,0px)!important;
@@ -22,7 +26,8 @@ app-yapeo #recibo-padre.father{
   padding-left:env(safe-area-inset-left,0px)!important;
 }
 
-app-yapeo .nombre{
+app-yapeo .nombre,
+app-yapeo-editado .nombre{
   width:100%!important;
   min-width:0!important;
   white-space:normal!important;
@@ -31,7 +36,8 @@ app-yapeo .nombre{
   line-height:1.12!important;
 }
 
-app-yapeo.voucher-ios #recibo-padre.father{
+app-yapeo.voucher-ios #recibo-padre.father,
+app-yapeo-editado.voucher-ios #recibo-padre.father{
   padding-bottom:max(env(safe-area-inset-bottom,0px),14px)!important;
 }
 
@@ -47,34 +53,28 @@ html.ios-viewport-v250 app-yapeo-editado #recibo-padre > #inicioCom-btn{
   z-index:10!important;
 }
 
-app-yapeo.voucher-short .personaje-banner{
+app-yapeo.voucher-short .personaje-banner,
+app-yapeo-editado.voucher-short .personaje-banner{
   min-height:48vw!important;
 }
 
-app-yapeo.voucher-short .yapeaste-sup{
+app-yapeo.voucher-short .yapeaste-sup,
+app-yapeo-editado.voucher-short .yapeaste-sup{
   margin-bottom:2vw!important;
 }
 
-app-yapeo.voucher-short .paraFecha{
+app-yapeo.voucher-short .paraFecha,
+app-yapeo-editado.voucher-short .paraFecha{
   padding-top:2vw!important;
   padding-bottom:3vw!important;
 }
 
-app-yapeo.voucher-narrow .nombre{
+app-yapeo.voucher-narrow .nombre,
+app-yapeo-editado.voucher-narrow .nombre{
   font-size:5.2vw!important;
 }
 
-app-yapeo.voucher-wide #recibo-padre.father{
-  max-width:560px!important;
-  margin:0 auto!important;
-  box-shadow:0 0 40px rgba(34,7,45,.28)!important;
-}
-
-app-yapeo.voucher-landscape #recibo-padre.father{
-  max-width:min(560px,92vw)!important;
-  margin:0 auto!important;
-}
-
 @media (prefers-reduced-motion:reduce){
-  app-yapeo #recibo-padre.father{scroll-behavior:auto!important}
+  app-yapeo #recibo-padre.father,
+  app-yapeo-editado #recibo-padre.father{scroll-behavior:auto!important}
 }

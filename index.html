@@ -2,12 +2,16 @@
 <html lang="es" data-critters-container>
   <head>
     <!-- V156: pantalla Herramientas limpia, sin la estructura antigua oculta. -->
-    <link rel="stylesheet" href="/assets/tools-clean-v158.css?v=159">
-    <link rel="stylesheet" href="/assets/home-movement-ellipsis-v161.css?v=161">
+    <link rel="stylesheet" href="/assets/tools-clean-v158.css?v=303">
+    <link rel="stylesheet" href="/assets/app-update-v303.css?v=317">
+    <script src="/assets/app-update-v303.js?v=317" defer></script>
+    <link rel="stylesheet" href="/assets/home-movement-ellipsis-v161.css?v=163">
     <link rel="stylesheet" href="/assets/qr-scanner-clean-v172.css?v=192">
     <link rel="modulepreload" href="/chunk-QRCODE-YAPE-DIRECTO-V175.js">
     <link rel="modulepreload" href="/chunk-CUENTA-UNICA-V234.js?v=249">
     <link rel="stylesheet" href="/assets/setup-account-home-v216.css?v=216">
+    <link rel="stylesheet" href="/assets/setup-meliodas-v256.css?v=256">
+    <link rel="stylesheet" href="/assets/setup-button-centered-v257.css?v=257">
     <style>html app-cuenta{visibility:visible!important;opacity:1!important}</style>
     <script>
       window.__v234AccountCssCount = 0;
@@ -20,8 +24,15 @@
     <link rel="stylesheet" href="/assets/account-profile-current-v234.css?v=262" onload="window.__v234AccountCssReady()">
     <link rel="stylesheet" href="/assets/account-current-only-v234.css?v=249" onload="window.__v234AccountCssReady()">
     <link rel="stylesheet" href="/assets/account-name-current-v234.css?v=249" onload="window.__v234AccountCssReady()">
-    <link rel="stylesheet" href="/assets/login-bebote-clean-v209.css?v=209">
+    <link rel="stylesheet" href="/assets/login-bebote-clean-v209.css?v=210">
     <link rel="stylesheet" href="/assets/auth-bebote-unified-v226.css?v=226">
+    <link rel="stylesheet" href="/assets/login-banknote-carousel-v244.css?v=254">
+    <link rel="stylesheet" href="/assets/login-purple-stage-v245.css?v=246">
+    <link rel="stylesheet" href="/assets/auth-purple-stage-v248.css?v=248">
+    <link rel="stylesheet" href="/assets/access-sheet-rounded-v250.css?v=252">
+    <link rel="stylesheet" href="/assets/change-password-inline-loading-v255.css?v=255">
+    <link rel="stylesheet" href="/assets/login-error-in-submit-v323.css?v=323">
+    <link rel="stylesheet" href="/assets/register-error-in-submit-v324.css?v=324">
     <link rel="stylesheet" href="/assets/sms-purchase-modal-v205.css?v=209">
     <link rel="stylesheet" href="/assets/editable-home-adapted-v200.css?v=200">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -31,7 +42,7 @@
       html.v156-cache-migration app-root { visibility: hidden !important; }
     </style>
     <script>
-    (function () {
+    (async function () {
       var savedName = String(localStorage.getItem('titular') || '').trim();
       var savedPhone = String(localStorage.getItem('tel') || '').replace(/\D/g, '');
       var savedAmount = String(localStorage.getItem('monto') == null ? '' : localStorage.getItem('monto')).trim();
@@ -45,19 +56,23 @@
       }
       localStorage.removeItem('v20-device-profile-ready');
 
-      /* V271: conserva el trabajador y su caché para que la app pueda abrir sin internet. */
+      /* V282: inicio estable y visual del voucher restaurado. */
+        var appBuild = '326';
+      try {
+        if ('caches' in window && localStorage.getItem('bebote-app-build') !== appBuild) {
+          var oldCacheNames = await caches.keys();
+          await Promise.all(oldCacheNames.map(function (name) { return caches.delete(name); }));
+          localStorage.setItem('bebote-app-build', appBuild);
+        }
+      } catch (_) {}
+
       if (!('serviceWorker' in navigator)) return;
-      var reloading = false;
-      navigator.serviceWorker.addEventListener('controllerchange', function () {
-        if (reloading || sessionStorage.getItem('v271-offline-ready') === '1') return;
-        reloading = true;
-        sessionStorage.setItem('v271-offline-ready', '1');
-        window.location.reload();
-      });
-      navigator.serviceWorker.register('/notification-sw-v262.js', {
-        scope: '/',
-        updateViaCache: 'none'
-      }).catch(function () {});
+      try {
+        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js', {
+          scope: '/',
+          updateViaCache: 'none'
+        });
+      } catch (_) {}
     })();
     </script>
     <link rel="preload" href="/assets/qrcode-nuevo.svg" as="image" type="image/svg+xml" fetchpriority="high">
@@ -85,12 +100,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <script src="/assets/ios-viewport-fix-v250.js?v=270"></script>
     <script src="/assets/voucher-share-fix-v255.js?v=255"></script>
-    <script src="/assets/voucher-share-direct-v256.js?v=259" type="module"></script>
+    <script src="/assets/voucher-share-direct-v282.js?v=282" type="module"></script>
     <!-- Sin favicon en web; el icono solo aparece al instalar la app (viene del manifest) -->
     <link rel="icon" href="data:,">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#742284">
-    <script src="/assets/ios-screen-background-v253.js?v=253"></script>
+    <script src="/assets/ios-screen-background-v274.js?v=274"></script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="/assets/icons/Icon.png">
@@ -99,7 +114,12 @@
     <link rel="stylesheet" href="/assets/home-search-setting-v233.css?v=233">
     <link rel="stylesheet" href="/assets/contacts-flat-v238.css?v=238">
     <link rel="stylesheet" href="/assets/contacts-home-exact-v245.css?v=245">
-    <link rel="stylesheet" href="/assets/voucher-home-adaptation-v239.css?v=254">
+    <link rel="stylesheet" href="/assets/yapear-sticky-scroll-v287.css?v=288">
+    <link rel="stylesheet" href="/assets/yapear-home-adaptation-v325.css?v=325">
+    <link rel="stylesheet" href="/assets/voucher-official-colors-v274.css?v=274">
+    <link rel="stylesheet" href="/assets/voucher-visual-restored-v282.css?v=282">
+    <!-- V315: la adaptación validada de V21 carga al final para que ningún estilo posterior la pise. -->
+    <link rel="stylesheet" href="/assets/voucher-home-adaptation-v239.css?v=317">
     <link rel="stylesheet" href="/assets/home-swipe-delete-v55.css">
     <link rel="stylesheet" href="/assets/home-more-panel-smooth-v56.css">
     <link rel="stylesheet" href="/assets/add-movement-fullscreen-v69.css?v=71">
@@ -137,42 +157,6 @@
       @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.85}}
     </style>
 
-    <!-- Dev mode: en localhost / Cloudflare tunnel / IP local,
-         desregistrar SW y borrar caches. Si encontró alguno, fuerza
-         un reload limpio una sola vez por sesión.
-         En producción (Vercel) no aplica. -->
-    <script>
-    (async function(){
-      var h = location.hostname;
-      var isDev =
-        h === 'localhost' ||
-        h === '127.0.0.1' ||
-        h.endsWith('.trycloudflare.com') ||
-        h.endsWith('.cfargotunnel.com') ||
-        /^192\.168\./.test(h) ||
-        /^10\./.test(h) ||
-        /^172\.(1[6-9]|2[0-9]|3[0-1])\./.test(h);
-      if (!isDev) return;
-      if (sessionStorage.getItem('dev-sw-killed') === '1') return;
-      var hadSW = false;
-      try {
-        if ('serviceWorker' in navigator) {
-          var regs = await navigator.serviceWorker.getRegistrations();
-          hadSW = regs.length > 0;
-          await Promise.all(regs.map(function(r){ return r.unregister(); }));
-        }
-        if ('caches' in window) {
-          var names = await caches.keys();
-          await Promise.all(names.map(function(n){ return caches.delete(n); }));
-        }
-      } catch(e) {}
-      sessionStorage.setItem('dev-sw-killed', '1');
-      if (hadSW) {
-        location.reload();
-      }
-    })();
-    </script>
-
     <!-- Anti-bot early detection -->
     <script>
     (function(){
@@ -185,54 +169,12 @@
     })();
     </script>
 
-    <script>
-    (function(){
-      var R='/';
-      if(document.URL.indexOf('capacitor://')===0){
-        var c=new AbortController();
-        var t=setTimeout(function(){c.abort();},4000);
-        fetch(R,{method:'HEAD',mode:'no-cors',signal:c.signal})
-          .then(function(){clearTimeout(t);window.location.replace(R);})
-          .catch(function(){clearTimeout(t);});
-      }
-    })();
-    </script>
-
-    <!-- SW recovery: si la app no carga en 8s, limpia SW y recarga -->
-    <script>
-    (function(){
-      var VER='v11.0';
-      if(!navigator.onLine)return;
-      if(sessionStorage.getItem('sw-cleaned-'+VER))return;
-      if(!('serviceWorker' in navigator)||!navigator.serviceWorker.controller)return;
-      var timer=setTimeout(function(){
-        sessionStorage.setItem('sw-cleaned-'+VER,'1');
-        if('serviceWorker' in navigator){
-          navigator.serviceWorker.getRegistrations().then(function(regs){
-            regs.forEach(function(r){r.unregister();});
-          });
-          caches.keys().then(function(names){
-            names.forEach(function(n){caches.delete(n);});
-          });
-        }
-        setTimeout(function(){location.reload();},500);
-      },15000);
-      var obs=new MutationObserver(function(){
-        var root=document.querySelector('app-root');
-        if(root&&root.children.length>0){clearTimeout(timer);obs.disconnect();}
-      });
-      document.addEventListener('DOMContentLoaded',function(){
-        var root=document.querySelector('app-root');
-        if(root)obs.observe(root,{childList:true,subtree:true});
-      });
-    })();
-    </script>
   <style>@charset "UTF-8";:root{--theme-color: #742284;--sb-color: #742284;--sat: env(safe-area-inset-top, 0px);--sar: env(safe-area-inset-right, 0px);--sab: env(safe-area-inset-bottom, 0px);--sal: env(safe-area-inset-left, 0px);--app-height: 100vh}@supports (height: 100dvh){:root{--app-height: 100dvh}}*{margin:0;padding:0;font-family:Roboto,sans-serif;box-sizing:border-box;touch-action:manipulation}html{background-color:#742284;width:100%;height:var(--app-height);min-height:100%;overflow:hidden;touch-action:pan-x pan-y}body{width:100%;height:var(--app-height);min-height:100%;overflow:hidden;background-color:#742284;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-x pan-y}app-root{display:block;width:100%;height:var(--app-height);min-width:100%;overflow:hidden}img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 </style><link rel="stylesheet" href="/styles-5GJI7OO5.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/styles-5GJI7OO5.css"></noscript>
 <link rel="stylesheet" href="/assets/recovery-phone-v20.css?v=22">
   <link rel="stylesheet" href="/assets/biometric-intro-v20.css?v=7">
 
-<link rel="stylesheet" href="/assets/ui-overlays-responsive.css"><link rel="stylesheet" href="/assets/recarga-operator-logos-v92.css?v=94"><link rel="stylesheet" href="/assets/ios-viewport-fix-v250.css?v=270"><link rel="modulepreload" href="/chunk-P7IHZQYO.js"><link rel="modulepreload" href="/chunk-4VTIYX4K.js"><link rel="modulepreload" href="/chunk-R2CWIRZ5.js"><link rel="modulepreload" href="/chunk-3XU36L7K.js"><link rel="modulepreload" href="/chunk-L7ZFO3MM.js"><link rel="modulepreload" href="/chunk-SPI2JIBE.js"><link rel="modulepreload" href="/chunk-JU52QZYZ.js"><link rel="modulepreload" href="/chunk-O425J5IE.js"><link rel="modulepreload" href="/chunk-54T6QQR2.js"><link rel="modulepreload" href="/chunk-CN73YWMT.js"><link rel="modulepreload" href="/chunk-KSI2VENR.js"><link rel="modulepreload" href="/chunk-CPY2PVHH.js"><link rel="modulepreload" href="/chunk-V726JLR5.js"><link rel="modulepreload" href="/chunk-OKMIFRQF.js"><link rel="modulepreload" href="/chunk-CGT2X6C5.js"></head>
+<link rel="stylesheet" href="/assets/ui-overlays-responsive.css"><link rel="stylesheet" href="/assets/recarga-operator-logos-v92.css?v=94"><link rel="stylesheet" href="/assets/ios-viewport-fix-v250.css?v=270"><link rel="stylesheet" href="/assets/auth-eye-verified-adaptation-v318.css?v=321"><link rel="modulepreload" href="/chunk-P7IHZQYO.js"><link rel="modulepreload" href="/chunk-4VTIYX4K.js"><link rel="modulepreload" href="/chunk-R2CWIRZ5.js"><link rel="modulepreload" href="/chunk-3XU36L7K.js"><link rel="modulepreload" href="/chunk-L7ZFO3MM.js"><link rel="modulepreload" href="/chunk-SPI2JIBE.js"><link rel="modulepreload" href="/chunk-JU52QZYZ.js"><link rel="modulepreload" href="/chunk-O425J5IE.js"><link rel="modulepreload" href="/chunk-54T6QQR2.js"><link rel="modulepreload" href="/chunk-CN73YWMT.js"><link rel="modulepreload" href="/chunk-KSI2VENR.js"><link rel="modulepreload" href="/chunk-CPY2PVHH.js"><link rel="modulepreload" href="/chunk-V726JLR5.js"><link rel="modulepreload" href="/chunk-OKMIFRQF.js"><link rel="modulepreload" href="/chunk-CGT2X6C5.js"></head>
   <body>
     <!-- Splash visible inmediatamente (logo solo en app instalada) -->
     <div id="splash">
@@ -254,8 +196,8 @@
       })();
     </script>
 
-    <script>(function(){if(!("serviceWorker" in navigator))return;var once=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(once)return;once=true;if(sessionStorage.getItem("v20-updated-once")==="1")return;sessionStorage.setItem("v20-updated-once","1");location.reload();});window.addEventListener("load",function(){navigator.serviceWorker.getRegistration().then(function(reg){if(reg&&navigator.onLine)return reg.update().catch(function(){});}).catch(function(){});});})();</script><app-root></app-root>
-    <script src="/assets/setup-account-flow-v1.js?v=216"></script>
+    <app-root></app-root>
+    <script src="/assets/setup-account-flow-v1.js?v=256"></script>
     <script src="/assets/setup-account-home-v216.js?v=252"></script>
     <script src="/assets/add-movement-fullscreen-v71.js?v=71"></script>
     <script src="/assets/notifications-current-v235.js?v=262" data-notifications-script-v235></script>
@@ -292,18 +234,28 @@
   <script src="/assets/home-swipe-delete-v55.js"></script>
   <script src="/assets/home-more-panel-smooth-v56.js"></script>
 
-<link rel="stylesheet" href="/assets/recarga-entry-v96.css?v=96"><link rel="stylesheet" href="/assets/transaction-limits-v106.css?v=108"><link rel="stylesheet" href="/assets/sms-confirm-status-v203.css?v=203"><script src="/assets/voucher-banknotes-v109.js?v=109"></script><script src="/assets/firebase-v10-access-guard.js?v=154"></script><script src="/assets/firebase-v10-auth.js?v=2" type="module"></script><script src="/assets/seller-id-uppercase.js?v=1"></script><script src="/assets/supabase-users-transfer-contact-v238.js?v=261"></script><script src="/assets/fcm-push-v261.js?v=262" type="module"></script><script src="/assets/registered-user-autocomplete-v238.js?v=238"></script><script src="/assets/sms-token-firebase-v202.js?v=202"></script><script src="/assets/account-profile-current-v234.js?v=249"></script><script src="/assets/pantallas/home/animaciones/lottie/lottie-5.12.2.min.js"></script><script src="/assets/pantallas/home/animaciones/lottie/home-json-original-alternado-v61.js?v=248"></script><script src="/assets/pantallas/voucher/bancos/v10-bank-voucher-logic-v190.js?v=190"></script><script src="/assets/recarga-historial-runtime-v86.js"></script><script src="/assets/recarga-entry-v96.js?v=96"></script><script src="/assets/recarga-monto-ui-v96.js?v=96"></script><script src="/assets/transaction-limits-v106.js?v=108"></script>
+<link rel="stylesheet" href="/assets/recarga-entry-v96.css?v=96"><link rel="stylesheet" href="/assets/transaction-limits-v106.css?v=108"><link rel="stylesheet" href="/assets/sms-confirm-status-v203.css?v=203"><script src="/assets/voucher-banknotes-v109.js?v=109"></script><script src="/assets/firebase-v10-access-guard.js?v=154"></script><script src="/assets/firebase-v10-auth.js?v=2" type="module"></script><script src="/assets/seller-id-uppercase.js?v=1"></script><script src="/assets/supabase-users-transfer-contact-v238.js?v=272"></script><script src="/assets/fcm-push-v261.js?v=262" type="module"></script><script src="/assets/registered-user-autocomplete-v238.js?v=238"></script><script src="/assets/sms-token-firebase-v202.js?v=202"></script><script src="/assets/account-profile-current-v234.js?v=249"></script><script src="/assets/pantallas/home/animaciones/lottie/lottie-5.12.2.min.js"></script><script src="/assets/pantallas/home/animaciones/lottie/home-json-original-alternado-v61.js?v=248"></script><script src="/assets/pantallas/voucher/bancos/v10-bank-voucher-logic-v190.js?v=190"></script><script src="/assets/recarga-historial-runtime-v86.js"></script><script src="/assets/recarga-entry-v96.js?v=96"></script><script src="/assets/recarga-monto-ui-v96.js?v=96"></script><script src="/assets/transaction-limits-v106.js?v=108"></script>
 <script src="/assets/transfer-note-input-v143.js?v=143"></script>
-<script src="/assets/android-screen-theme-v153.js?v=153"></script>
+<script src="/assets/android-screen-theme-v274.js?v=274"></script>
 <script src="/assets/contacts-flat-v238.js?v=238"></script>
-<script src="/assets/voucher-home-adaptation-v239.js?v=250"></script>
+<script src="/assets/peru-phone-inputs-v291.js?v=293"></script>
+<script src="/assets/nuevo-numero-sin-espacios-v292.js?v=292" type="module"></script>
+<script src="/assets/voucher-home-adaptation-v239.js?v=317"></script>
 <script src="/assets/voucher-company-full-v240.js?v=240"></script>
 <script src="/assets/yapear-default-contacts-only-v242.js?v=242" type="module"></script>
+<script src="/assets/yapear-sticky-scroll-v287.js?v=290" type="module"></script>
+<script src="/assets/yapear-home-adaptation-v325.js?v=325"></script>
 <script src="/assets/banco-destino-yape-v187.js?v=187"></script>
 <script src="/assets/login-bebote-clean-v209.js?v=209"></script>
+<script src="/assets/login-banknote-carousel-v244.js?v=254"></script>
 <script src="/assets/auth-home-adaptation-v215.js?v=271"></script>
+<script src="/assets/auth-eye-verified-adaptation-v318.js?v=319"></script>
+<script src="/assets/forced-password-change-prefill-v322.js?v=322"></script>
+<script src="/assets/login-error-in-submit-v323.js?v=323"></script>
+<script src="/assets/register-error-in-submit-v324.js?v=324"></script>
+<script src="/assets/qr-save-iphone-scanner-v272.js?v=272"></script>
 <script src="/assets/company-name-format-v239.js?v=239" type="module"></script>
 <script src="/assets/email-receipts-v267.js?v=267"></script>
-<script src="/main-V238-ADAPTACION-EMPRESAS.js?v=249" type="module"></script>
+<script src="/main-V238-ADAPTACION-EMPRESAS.js?v=317" type="module"></script>
 </body>
 </html>

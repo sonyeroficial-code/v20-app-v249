@@ -1,0 +1,104 @@
+/* V319: usa exactamente la escala cqw de la pantalla, sin clamps ni píxeles paralelos. */
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user)
+  .field-pwd input:not([type="checkbox"]) {
+  padding-right: 18.5cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .pwd-toggle {
+  top: 2.15cqw !important;
+  right: 3.1cqw !important;
+  width: 10.8cqw !important;
+  min-width: 10.8cqw !important;
+  height: 10.8cqw !important;
+  padding: 0 !important;
+  border-radius: 3cqw !important;
+  background-color: #f5ebf6 !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 5.9cqw 5.9cqw !important;
+  font-size: 0 !important;
+  transform: none !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user)
+  .pwd-toggle[aria-label^="Mostrar"] {
+  background-image: url("/assets/ojo-abierto-icon.svg") !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user)
+  .pwd-toggle[aria-label^="Ocultar"] {
+  background-image: url("/assets/ojo-cerrado-icon.svg") !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user)
+  .pwd-toggle:active {
+  transform: scale(.94) !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user)
+  .login-seller-verified {
+  left: var(--seller-badge-left-home, 61cqw) !important;
+  top: 7.2cqw !important;
+  width: 5.2cqw !important;
+  height: 5.2cqw !important;
+  max-width: none !important;
+  transform: none !important;
+}
+
+/* Iniciar sesión no lleva flecha; solo conserva el espacio para centrar el título. */
+body app-root app-login-user .bebote-login-back-slot {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Las pantallas secundarias reutilizan la flecha SVG blanca de la app. */
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user)
+  .auth-icon-button {
+  width: 11.3cqw !important;
+  height: 11.3cqw !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 3.3cqw !important;
+  color: #fff !important;
+  background: center / 2.7cqw 5.1cqw no-repeat url("/assets/atras-blanco.svg") !important;
+  box-shadow: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user)
+  .auth-icon-button svg {
+  display: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user)
+  .auth-icon-button:active {
+  transform: scale(.92) !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user)
+  .auth-icon-button:focus-visible,
+body app-root app-login-user .bebote-refresh-button:focus-visible {
+  outline: .65cqw solid rgba(88, 229, 196, .72) !important;
+  outline-offset: .5cqw !important;
+}
+
+body app-root app-login-user .bebote-refresh-button {
+  justify-self: end !important;
+  width: 10.8cqw !important;
+  height: 10.8cqw !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 3.3cqw !important;
+  color: #fff !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body app-root app-login-user .bebote-refresh-button svg {
+  width: 5.7cqw !important;
+  height: 5.7cqw !important;
+}
+
+body app-root app-login-user .bebote-refresh-button:active {
+  transform: scale(.92) !important;
+}
+

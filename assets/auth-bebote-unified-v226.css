@@ -65,7 +65,7 @@ body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-use
   aspect-ratio: 2 / 1 !important;
   border: 0 !important;
   border-radius: 0 !important;
-  background: center / contain no-repeat url("/assets/billete-bebote-login-v209.svg") !important;
+  background: center / contain no-repeat url("/assets/billete-bebote-meliodas-v247.webp") !important;
   filter: drop-shadow(0 8px 11px rgba(81, 17, 91, .1)) !important;
   pointer-events: none !important;
   transform: translateX(-50%) !important;

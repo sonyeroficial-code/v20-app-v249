@@ -1,8 +1,8 @@
-V20 — DATOS DE MI CUENTA VISIBLE 3.29 (BUILD 249)
+V21 — VERSIÓN COMPLETA Y LIMPIA 3.45 (BUILD 282, BASE V274)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
-2. Abre la carpeta V20-APP-V249 en Acode.
+2. Abre en Acode la carpeta donde extrajiste el ZIP.
 3. Ejecuta index.html desde el servidor de Acode.
 
 ESTRUCTURA
@@ -12,18 +12,29 @@ ESTRUCTURA
 - assets/: estilos, iconos compartidos y lógica adicional.
 - chunk-*.js: módulos internos necesarios para las pantallas.
 - main-V238-ADAPTACION-EMPRESAS.js: archivo principal activo.
-- notification-sw-v151.js: notificaciones de la aplicación.
+- notification-sw-v282.js: notificaciones y modo offline estable.
+- vercel.json: mantiene activas las rutas internas cuando Android restaura la app.
 
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- Las versiones antiguas que ya no utilizaba la app fueron eliminadas.
+- Al abrir el BUILD 282 por primera vez, la app elimina las cachés de builds
+  anteriores sin recargar ni interrumpir la pantalla actual.
+- Los trabajadores y módulos antiguos que ya no utiliza la app no vienen en
+  este paquete completo.
+- Al publicar en Vercel, sube también vercel.json. Evita el error 404 al volver
+  desde otra aplicación o al abrir directamente una pantalla interna.
 - Revisa GUIA-CARPETAS.txt para ubicar rápidamente cada anuncio.
 
 CAMBIOS CONSERVADOS
+- Inicio y navegación sin recargas automáticas del trabajador offline.
+- Visual aprobado del voucher restaurado: título rosado, Compartir más pequeño,
+  bloque “Más en Yape” y etiqueta “Nuevo”.
+- Luqea Bancom agregado como banco de destino sin modificar el voucher original.
 - Contactos guardados con Supabase y respaldo local.
 - Nombres empresariales completos en el voucher.
 - Contactos originales en “Yapear a”; los guardados no aparecen allí.
 - Pantalla de contactos con la misma lógica responsive del Home.
 - Los iconos animados del Home conservan su tamaño al volver desde otra app.
 - “Datos de mi cuenta” abre correctamente sin quedarse en una pantalla morada.
+- La app puede restaurar rutas como /home sin mostrar “Esta página no existe”.

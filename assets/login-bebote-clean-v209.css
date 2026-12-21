@@ -97,7 +97,7 @@ body app-root app-login-user .bebote-banknote-hero {
   width: min(100%, 560px);
   aspect-ratio: 2 / 1;
   margin: 1px auto 0;
-  background: center / contain no-repeat url("/assets/billete-bebote-login-v209.svg");
+  background: center / contain no-repeat url("/assets/billete-bebote-meliodas-v247.webp");
   filter: drop-shadow(0 8px 11px rgba(81, 17, 91, .1));
   pointer-events: none;
   user-select: none;
@@ -410,5 +410,10 @@ body app-root app-login-user .auth-version {
   body app-root app-login-user .pwd-toggle {
     top: 12px !important;
   }
+}
+
+/* La ayuda de conexión debe cubrir también el teclado de la clave. */
+app-login .noConexion {
+  z-index: 10010 !important;
 }
 

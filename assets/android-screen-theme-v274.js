@@ -1,8 +1,8 @@
 (function () {
   'use strict';
 
-  if (!/Android/i.test(navigator.userAgent) || window.__androidScreenThemeV153) return;
-  window.__androidScreenThemeV153 = true;
+  if (!/Android/i.test(navigator.userAgent) || window.__androidScreenThemeV274) return;
+  window.__androidScreenThemeV274 = true;
 
   var meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) {
@@ -16,9 +16,9 @@
   var routeColors = {
     '/': '#9000aa',
     '/home': '#9000aa',
-    '/yapeo': '#4a1972',
-    '/yapeo-editado': '#4a1972',
-    '/cargando': '#4a1972',
+    '/yapeo': '#660185',
+    '/yapeo-editado': '#660185',
+    '/cargando': '#660185',
     '/multiple': '#0d0120',
     '/cuenta': '#0a0020',
     '/qrcode': '#000000',
@@ -112,33 +112,21 @@
     return 0.299 * red + 0.587 * green + 0.114 * blue > 160;
   }
 
-  function exactStatusBarColor() {
-    var path = location.pathname;
-    if (path === '/bancos' || path === '/recmonto') return '#742284';
-    if (path === '/recargar') {
-      var recargar = document.querySelector('app-recargar');
-      var step = recargar && recargar.getAttribute('data-sonyer-recarga-step');
-      return step === 'operators' ? '#742284' : '#ffffff';
-    }
-    return '';
-  }
-
   function applyScreenColor() {
-    var screenColor = detectedScreenColor();
-    var statusColor = exactStatusBarColor() || screenColor;
-    if (!screenColor || !statusColor) return;
-    lastColor = screenColor + '|' + statusColor;
-    meta.setAttribute('content', statusColor);
-    document.documentElement.style.setProperty('--theme-color', statusColor);
-    document.documentElement.style.setProperty('--sb-color', statusColor);
-    document.documentElement.style.backgroundColor = screenColor;
-    document.body.style.backgroundColor = screenColor;
+    var color = detectedScreenColor();
+    if (!color || color === lastColor) return;
+    lastColor = color;
+    meta.setAttribute('content', color);
+    document.documentElement.style.setProperty('--theme-color', color);
+    document.documentElement.style.setProperty('--sb-color', color);
+    document.documentElement.style.backgroundColor = color;
+    document.body.style.backgroundColor = color;
     try {
       if (window.NativeStatusBar && typeof window.NativeStatusBar.setColor === 'function') {
-        window.NativeStatusBar.setColor(statusColor);
+        window.NativeStatusBar.setColor(color);
       }
       if (window.NativeStatusBar && typeof window.NativeStatusBar.setLightIcons === 'function') {
-        window.NativeStatusBar.setLightIcons(colorIsLight(statusColor));
+        window.NativeStatusBar.setLightIcons(colorIsLight(color));
       }
     } catch (_) {}
   }
@@ -157,7 +145,7 @@
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: ['class', 'style', 'hidden', 'data-sonyer-recarga-step']
+      attributeFilter: ['class', 'style']
     });
   }
 

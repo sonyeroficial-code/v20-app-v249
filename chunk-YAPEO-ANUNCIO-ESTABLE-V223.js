@@ -16836,9 +16836,13 @@ function we(t, e) {
   ) {
     let r = J();
     (N(),
-      W("ngIf", r.esRecarga || r.deNumero || r.deNuevo),
+      W("ngIf", r.esRecarga || r.deNumero || r.deNuevo || r.esMovimientoBcp),
       N(),
-      W("ngIf", !r.esRecarga && (r.deNumero || r.deNuevo)));
+      W(
+        "ngIf",
+        !r.esRecarga &&
+          (r.deNumero || r.deNuevo || r.esMovimientoBbva || r.esMovimientoBcp),
+      ));
   }
 }
 function Me(t, e) {
@@ -17059,7 +17063,7 @@ var Ut = new Map(),
             })
             .catch(() => {
               ((r.style.backgroundImage =
-                "url(/assets/baucher/animaciones/confetti-fallback.gif)"),
+                "url(/assets/pantallas/voucher/animaciones/AnimationYape.gif)"),
                 (r.style.backgroundPosition = "center top"),
                 (r.style.backgroundRepeat = "no-repeat"),
                 (r.style.backgroundSize = "cover"));
@@ -17698,6 +17702,25 @@ var Ut = new Map(),
           h = o.charAt(0).toUpperCase() + o.slice(1);
         return `${l} ${h}*`;
       }
+      get esMovimientoBbva() {
+        let r = this.normalizarDestinoMovimiento();
+        return this.voucher && (r === "bbva" || r === "bbva peru");
+      }
+      get esMovimientoBcp() {
+        let r = this.normalizarDestinoMovimiento();
+        return (
+          this.voucher &&
+          (r === "bcp" || r.startsWith("bcp ") || r.includes("banco de credito"))
+        );
+      }
+      normalizarDestinoMovimiento() {
+        return String(this.destino || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .toLowerCase();
+      }
       determinarPersonaje() {
         this.personajeImgLoaded = !1;
         let r = parseFloat((this.cantidad || "0").replace(",", "."));
@@ -18009,7 +18032,7 @@ var Ut = new Map(),
             ["class", "botones", 3, "click", 4, "ngIf"],
             ["class", "botones nvya mt-2 mb-2", 3, "click", 4, "ngIf"],
             [1, "botones", 3, "click"],
-            ["src", "/assets/flecha.svg", "alt", ""],
+            ["src", "/assets/flecha-icon.svg", "alt", ""],
             [1, "botones", "nvya", "mt-2", "mb-2", 3, "click"],
             ["src", "/assets/soporte-nuevo-v148.svg", "alt", ""],
             [1, "paraServicios"],

@@ -319,11 +319,11 @@ olvidoClave(){
 window.dispatchEvent(new CustomEvent("v20:abrir-recuperacion-celular"))}
 
 irCambioNumero(){
-this.router.navigate(["/nuevo-numero"])}
+}
 
 irAyuda(){
-window.open("https://example.invalid/support",
-"_blank")}
+this.noConexion()
+}
 mostrarPrecarga(){
 this.precarga=!0,
 setTimeout(()=>{
@@ -757,10 +757,6 @@ o&1&&(i(0,
 1)(2,
 "div",
 2),
-s("click",
-function(){
-return e.noConexion()}
-),
 d(3,
 "img",
 3),

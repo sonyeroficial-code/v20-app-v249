@@ -107,6 +107,7 @@
 .clean-tool-icon.icon-phone { background-image: url('/assets/pantallas/cuenta/iconos/cuenta-contacto.svg'); }
 .clean-tool-icon.icon-qr { background-image: url('/assets/mp-qr-icon.svg'); }
 .clean-tool-icon.icon-support { background-image: url('/assets/soporte-nuevo-v148.svg'); }
+.clean-tool-icon.icon-update { background-image: url('/assets/mp-informacion-icon.svg'); }
 
 .clean-tool-label {
   min-width: 0;
@@ -127,7 +128,7 @@
 
 .clean-tools-version {
   width: 100vw;
-  margin: 7vw 0 calc(0px - env(safe-area-inset-bottom, 0px) - 4vw) -4.5vw;
+  margin: 4vw 0 calc(0px - env(safe-area-inset-bottom, 0px) - 4vw) -4.5vw;
   padding: 6vw 5vw calc(env(safe-area-inset-bottom, 0px) + 4vw);
   box-sizing: border-box;
   color: #848484;
