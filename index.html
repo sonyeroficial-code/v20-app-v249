@@ -3,8 +3,8 @@
   <head>
     <!-- V156: pantalla Herramientas limpia, sin la estructura antigua oculta. -->
     <link rel="stylesheet" href="/assets/tools-clean-v158.css?v=303">
-    <link rel="stylesheet" href="/assets/app-update-v303.css?v=331">
-    <script src="/assets/app-update-v303.js?v=331" defer></script>
+    <link rel="stylesheet" href="/assets/app-update-v303.css?v=330">
+    <script src="/assets/app-update-v303.js?v=330" defer></script>
     <link rel="stylesheet" href="/assets/home-movement-ellipsis-v161.css?v=163">
     <link rel="stylesheet" href="/assets/qr-scanner-clean-v172.css?v=192">
     <link rel="modulepreload" href="/chunk-QRCODE-YAPE-DIRECTO-V175.js">
@@ -56,8 +56,8 @@
       }
       localStorage.removeItem('v20-device-profile-ready');
 
-      /* V331: incluye las imágenes del comprobante al compartir sin conexión. */
-      var appBuild = '331';
+      /* V330: solo activa una versión cuando todo el caché offline está completo. */
+      var appBuild = '330';
       try {
         if (localStorage.getItem('bebote-app-build') !== appBuild) {
           localStorage.setItem('bebote-app-build', appBuild);
@@ -66,7 +66,7 @@
 
       if (!('serviceWorker' in navigator)) return;
       try {
-        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=331', {
+        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=330', {
           scope: '/',
           updateViaCache: 'none'
         });
@@ -98,7 +98,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <script src="/assets/ios-viewport-fix-v250.js?v=270"></script>
     <script src="/assets/voucher-share-fix-v255.js?v=255"></script>
-    <script src="/assets/voucher-share-direct-v282.js?v=331" type="module"></script>
+    <script src="/assets/voucher-share-direct-v282.js?v=282" type="module"></script>
     <!-- Sin favicon en web; el icono solo aparece al instalar la app (viene del manifest) -->
     <link rel="icon" href="data:,">
     <link rel="manifest" href="/manifest.webmanifest">
