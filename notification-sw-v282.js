@@ -1,6 +1,6 @@
 'use strict';
 
-var OFFLINE_VERSION = 'v335';
+var OFFLINE_VERSION = 'v336';
 var OFFLINE_CACHE = 'yapeton-offline-' + OFFLINE_VERSION;
 var OFFLINE_MANIFEST = '/offline-assets.json';
 var APP_FALLBACKS = ['/', '/index.html'];
@@ -14,6 +14,8 @@ var CORE_ASSETS = [
   '/main-V238-ADAPTACION-EMPRESAS.js',
   '/assets/firebase-v10-access-guard.js',
   '/assets/app-features-loader-v335.js',
+  '/assets/supabase-users-transfer-contact-v238.js',
+  '/assets/registered-user-autocomplete-v238.js',
   '/assets/firebase-v10-auth-loader-v334.js',
   '/assets/fcm-push-loader-v334.js',
   '/assets/home-animations-lazy-v334.js',

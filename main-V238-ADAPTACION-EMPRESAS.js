@@ -64,6 +64,20 @@ import {
   tb as O,
 } from "./chunk-OKMIFRQF.js";
 import { f as I } from "./chunk-CGT2X6C5.js";
+try {
+  Object.defineProperty(window, "__SONYER_READ_SECURE_SESSION__", {
+    configurable: true,
+    value: function () {
+      try {
+        var raw = N("user-data-xmwiizz");
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) {
+        return null;
+      }
+    },
+  });
+  window.dispatchEvent(new CustomEvent("sonyer:secure-session-ready"));
+} catch (_) {}
 function Mt() {
   return () => Promise.resolve();
 }

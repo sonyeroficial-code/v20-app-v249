@@ -95,14 +95,14 @@
       localStorage.removeItem('v20-device-profile-ready');
 
       /* V282: inicio estable y visual del voucher restaurado. */
-      var appBuild = '335';
+      var appBuild = '336';
       try { localStorage.setItem('bebote-app-build', appBuild); } catch (_) {}
 
       if (!('serviceWorker' in navigator)) return;
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         try {
-          if (sessionStorage.getItem('v335-worker-ready') === '1') return;
-          sessionStorage.setItem('v335-worker-ready', '1');
+          if (sessionStorage.getItem('v336-worker-ready') === '1') return;
+          sessionStorage.setItem('v336-worker-ready', '1');
           window.location.reload();
         } catch (_) {}
       });
@@ -213,8 +213,8 @@
 </style><link rel="stylesheet" href="/styles-5GJI7OO5.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/styles-5GJI7OO5.css"></noscript>
 <link rel="preload" href="/assets/Roboto-Local-Regular-v330.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
 <link rel="preload" href="/assets/Roboto-Local-Bold-v330.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
-<link rel="stylesheet" href="/assets/roboto-local-offline-v330.css?v=335">
-<link rel="modulepreload" href="/main-V238-ADAPTACION-EMPRESAS.js?v=335" fetchpriority="high">
+<link rel="stylesheet" href="/assets/roboto-local-offline-v330.css?v=336">
+<link rel="modulepreload" href="/main-V238-ADAPTACION-EMPRESAS.js?v=336" fetchpriority="high">
 <link rel="stylesheet" href="/assets/recovery-phone-v20.css?v=22">
   <link rel="stylesheet" href="/assets/biometric-intro-v20.css?v=7">
 
@@ -263,9 +263,11 @@
     </script>
   
 <link rel="stylesheet" href="/assets/recarga-entry-v96.css?v=96"><link rel="stylesheet" href="/assets/transaction-limits-v106.css?v=108"><link rel="stylesheet" href="/assets/sms-confirm-status-v203.css?v=203">
-<script src="/assets/firebase-v10-access-guard.js?v=335"></script>
+<script src="/assets/supabase-users-transfer-contact-v238.js?v=336"></script>
+<script src="/assets/registered-user-autocomplete-v238.js?v=336"></script>
+<script src="/assets/firebase-v10-access-guard.js?v=336"></script>
 <script src="/polyfills-FFHMD2TL.js" type="module"></script>
-<script src="/main-V238-ADAPTACION-EMPRESAS.js?v=335" type="module"></script>
-<script src="/assets/app-features-loader-v335.js" defer></script>
+<script src="/main-V238-ADAPTACION-EMPRESAS.js?v=336" type="module"></script>
+<script src="/assets/app-features-loader-v335.js?v=336" defer></script>
 </body>
 </html>
