@@ -31,27 +31,10 @@
       cleanUser(session.username) === cleanUser(credentials.username);
   }
 
-  function hasValidAngularLogin() {
-    var raw = localStorage.getItem(ANGULAR_SESSION_KEY);
-    if (!raw) return false;
-    var angularSession = readJson(ANGULAR_SESSION_KEY);
-    if (!angularSession) {
-      // La app cifra esta sesión. Su contenido lo valida el guardián Angular.
-      return raw.length > 20;
-    }
-    var user = angularSession.usuario;
-    return !!(user && user.username && (user.seller_id || user.id_vendedor) && user.autorizado !== false);
-  }
-
-  function hasTrustedLocalLogin() {
-    return hasValidFirebaseLogin() || hasValidAngularLogin();
-  }
-
   function enforceLogin() {
-    // La ausencia o lentitud de red nunca debe destruir una sesión válida guardada.
-    // firebase-v10-auth.js es el único encargado de cerrarla cuando el servidor
-    // confirma que la cuenta fue desactivada o la sesión fue revocada.
-    return hasTrustedLocalLogin();
+    if (hasValidFirebaseLogin()) return true;
+    localStorage.removeItem(ANGULAR_SESSION_KEY);
+    return false;
   }
 
   function removeLegacyLocalMode() {
@@ -59,12 +42,11 @@
     localStorage.removeItem(LEGACY_LOCAL_MODE_KEY);
     localStorage.removeItem(LEGACY_LOCAL_LOCK_KEY);
     localStorage.removeItem("ypfks-local-needs-unlock");
-    // Solo se eliminan las banderas antiguas. La sesión real se conserva.
-    void wasLocal;
+    if (wasLocal) localStorage.removeItem(ANGULAR_SESSION_KEY);
   }
 
   function openKeyboardAtStartup() {
-    if (!hasTrustedLocalLogin()) return false;
+    if (!hasValidFirebaseLogin()) return false;
     if (window.location.pathname !== "/") {
       history.replaceState(null, "", "/?inicio=teclado&v=8");
     }
@@ -73,14 +55,15 @@
   }
 
   function validateSessionOnResume() {
-    if (hasTrustedLocalLogin()) return true;
+    if (hasValidFirebaseLogin()) return true;
+    enforceLogin();
     if (window.location.pathname !== "/user") {
       window.location.replace("/user");
     }
     return false;
   }
 
-  window.__SONYER_HAS_V10_LOGIN__ = hasTrustedLocalLogin;
+  window.__SONYER_HAS_V10_LOGIN__ = hasValidFirebaseLogin;
   window.__SONYER_ENFORCE_V10_LOGIN__ = enforceLogin;
   removeLegacyLocalMode();
   enforceLogin();

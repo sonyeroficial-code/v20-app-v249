@@ -64,20 +64,6 @@ import {
   tb as O,
 } from "./chunk-OKMIFRQF.js";
 import { f as I } from "./chunk-CGT2X6C5.js";
-try {
-  Object.defineProperty(window, "__SONYER_READ_SECURE_SESSION__", {
-    configurable: true,
-    value: function () {
-      try {
-        var raw = N("user-data-xmwiizz");
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) {
-        return null;
-      }
-    },
-  });
-  window.dispatchEvent(new CustomEvent("sonyer:secure-session-ready"));
-} catch (_) {}
 function Mt() {
   return () => Promise.resolve();
 }
@@ -1247,7 +1233,7 @@ var kt = (() => {
     }
     validateCurrentSession() {
       return I(this, null, function* () {
-        if (this.sessionHeartbeatInFlight || this.demoActive || !navigator.onLine) return;
+        if (this.sessionHeartbeatInFlight || this.demoActive) return;
         let t = N("user-data-xmwiizz");
         if (!t) return;
         let n = "";
@@ -1260,17 +1246,11 @@ var kt = (() => {
         if (!n) return;
         let a = `${D}/v1/auth/session-status?ngsw-bypass=true`;
         this.sessionHeartbeatInFlight = !0;
-        let d = new AbortController(),
-          g = setTimeout(() => d.abort(), 3500);
         try {
-          let y = yield fetch(a, {
-            headers: { Authorization: `Bearer ${n}` },
-            signal: d.signal,
-          });
-          yield xt(y, a, n);
+          let d = yield fetch(a, { headers: { Authorization: `Bearer ${n}` } });
+          yield xt(d, a, n);
         } catch {
         } finally {
-          clearTimeout(g),
           this.sessionHeartbeatInFlight = !1;
         }
       });
@@ -1733,7 +1713,7 @@ var l = (() => {
     canActivate(t, n) {
       let a = N("user-data-xmwiizz");
       if (!a) return x(this.router.createUrlTree(["/user"]));
-      if (!ft() && navigator.onLine) return x(this.router.createUrlTree(["/user"]));
+      if (!ft()) return x(this.router.createUrlTree(["/user"]));
       try {
         let d = JSON.parse(a),
           g = d?.usuario?.username,

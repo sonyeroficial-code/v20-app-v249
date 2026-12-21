@@ -1,4 +1,4 @@
-GUÍA DE RECURSOS POR PANTALLA — BUILD 282 (BASE V274)
+GUÍA DE RECURSOS POR PANTALLA — BUILD 327 (BASE V326)
 
 assets/pantallas/home/
   anuncios/      Anuncios del carrusel del Home.

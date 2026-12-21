@@ -1,4 +1,4 @@
-V21 — VERSIÓN COMPLETA Y LIMPIA 3.45 (BUILD 282, BASE V274)
+V38 — PWA Y MODO OFFLINE COMPLETO (BUILD 327, BASE V326)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,8 +18,10 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- Al abrir el BUILD 282 por primera vez, la app elimina las cachés de builds
+- Al abrir el BUILD 327 por primera vez, la app elimina las cachés de builds
   anteriores sin recargar ni interrumpir la pantalla actual.
+- Los 311 recursos web quedan incluidos en la precarga para que la interfaz
+  completa esté disponible desde el primer inicio sin conexión.
 - Los trabajadores y módulos antiguos que ya no utiliza la app no vienen en
   este paquete completo.
 - Al publicar en Vercel, sube también vercel.json. Evita el error 404 al volver
