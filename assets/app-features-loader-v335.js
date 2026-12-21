@@ -18,8 +18,6 @@
     "/assets/home-more-panel-smooth-v56.js",
     "/assets/voucher-banknotes-v109.js?v=109",
     "/assets/seller-id-uppercase.js?v=1",
-    "/assets/supabase-users-transfer-contact-v238.js?v=272",
-    "/assets/registered-user-autocomplete-v238.js?v=238",
     "/assets/sms-token-firebase-v202.js?v=202",
     "/assets/account-profile-current-v234.js?v=249",
     "/assets/home-animations-lazy-v334.js",
