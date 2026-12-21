@@ -1,6 +1,6 @@
 'use strict';
 
-var OFFLINE_VERSION = 'v333';
+var OFFLINE_VERSION = 'v334';
 var OFFLINE_CACHE = 'yapeton-offline-' + OFFLINE_VERSION;
 var OFFLINE_MANIFEST = '/offline-assets.json';
 var APP_FALLBACKS = ['/', '/index.html'];
@@ -12,6 +12,10 @@ var CORE_ASSETS = [
   '/styles-5GJI7OO5.css',
   '/polyfills-FFHMD2TL.js',
   '/main-V238-ADAPTACION-EMPRESAS.js',
+  '/assets/firebase-v10-access-guard.js',
+  '/assets/firebase-v10-auth-loader-v334.js',
+  '/assets/fcm-push-loader-v334.js',
+  '/assets/home-animations-lazy-v334.js',
   '/assets/roboto-local-offline-v330.css',
   '/assets/Roboto-Local-Regular-v330.woff',
   '/assets/Roboto-Local-Bold-v330.woff',
@@ -40,36 +44,62 @@ async function storeOne(cache, url) {
 
 async function storeInBatches(cache, urls) {
   var unique = Array.from(new Set(urls));
-  for (var index = 0; index < unique.length; index += 24) {
-    await Promise.all(unique.slice(index, index + 24).map(function (url) {
+  for (var index = 0; index < unique.length; index += 6) {
+    await Promise.all(unique.slice(index, index + 6).map(function (url) {
       return storeOne(cache, url);
     }));
   }
 }
 
-self.addEventListener('install', function (event) {
-  event.waitUntil((async function () {
+var warmingPromise = null;
+
+function warmFullCache() {
+  if (warmingPromise) return warmingPromise;
+  warmingPromise = new Promise(function (resolve) {
+    setTimeout(resolve, 6000);
+  }).then(async function () {
     var cache = await caches.open(OFFLINE_CACHE);
-    var assets = CORE_ASSETS.slice();
+    var assets = [];
     try {
       var response = await fetch(OFFLINE_MANIFEST, { cache: 'no-store' });
       var manifest = await response.json();
-      if (manifest && Array.isArray(manifest.assets)) assets = assets.concat(manifest.assets);
+      if (manifest && Array.isArray(manifest.assets)) assets = manifest.assets;
     } catch (_) {}
     await storeInBatches(cache, assets);
+    var names = await caches.keys();
+    await Promise.all(names.map(function (name) {
+      if (name.indexOf('yapeton-offline-') === 0 && name !== OFFLINE_CACHE) {
+        return caches.delete(name);
+      }
+      return Promise.resolve(false);
+    }));
+  }).catch(function () {});
+  return warmingPromise;
+}
+
+async function matchAcrossOfflineCaches(request, options) {
+  var names = await caches.keys();
+  var ordered = [OFFLINE_CACHE].concat(names.filter(function (name) {
+    return name !== OFFLINE_CACHE && name.indexOf('yapeton-offline-') === 0;
+  }));
+  for (var index = 0; index < ordered.length; index += 1) {
+    var cache = await caches.open(ordered[index]);
+    var response = await cache.match(request, options);
+    if (response) return { response: response, cacheName: ordered[index] };
+  }
+  return null;
+}
+
+self.addEventListener('install', function (event) {
+  event.waitUntil((async function () {
+    var cache = await caches.open(OFFLINE_CACHE);
+    await storeInBatches(cache, CORE_ASSETS);
     await self.skipWaiting();
   })());
 });
 
 self.addEventListener('activate', function (event) {
-  event.waitUntil((async function () {
-    var names = await caches.keys();
-    await Promise.all(names.map(function (name) {
-      if (name !== OFFLINE_CACHE) return caches.delete(name);
-      return Promise.resolve(false);
-    }));
-    await self.clients.claim();
-  })());
+  event.waitUntil(self.clients.claim());
 });
 
 function isRemoteService(url) {
@@ -84,13 +114,13 @@ function isStaticRequest(request, url) {
 }
 
 async function navigationResponse(request) {
-  var cache = await caches.open(OFFLINE_CACHE);
   for (var index = 0; index < APP_FALLBACKS.length; index += 1) {
-    var cached = await cache.match(APP_FALLBACKS[index], { ignoreSearch: true });
-    if (cached) return cached;
+    var cached = await matchAcrossOfflineCaches(APP_FALLBACKS[index], { ignoreSearch: true });
+    if (cached) return cached.response;
   }
   try {
     var response = await fetch(request, { cache: 'no-store' });
+    var cache = await caches.open(OFFLINE_CACHE);
     if (response && response.ok) await cache.put('/index.html', response.clone());
     return response;
   } catch (_) {
@@ -103,8 +133,13 @@ async function navigationResponse(request) {
 
 async function staticResponse(request) {
   var cache = await caches.open(OFFLINE_CACHE);
-  var cached = await cache.match(request, { ignoreSearch: true });
-  if (cached) return cached;
+  var cached = await matchAcrossOfflineCaches(request, { ignoreSearch: true });
+  if (cached) {
+    if (cached.cacheName !== OFFLINE_CACHE) {
+      try { await cache.put(request, cached.response.clone()); } catch (_) {}
+    }
+    return cached.response;
+  }
   try {
     var response = await fetch(request, { cache: 'no-store' });
     if (canStore(response)) await cache.put(request, response.clone());
@@ -120,6 +155,7 @@ self.addEventListener('fetch', function (event) {
   var url = new URL(request.url);
   if (isRemoteService(url)) return;
   if (request.mode === 'navigate') {
+    event.waitUntil(warmFullCache());
     event.respondWith(navigationResponse(request));
     return;
   }

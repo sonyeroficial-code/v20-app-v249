@@ -95,14 +95,14 @@
       localStorage.removeItem('v20-device-profile-ready');
 
       /* V282: inicio estable y visual del voucher restaurado. */
-      var appBuild = '333';
+      var appBuild = '334';
       try { localStorage.setItem('bebote-app-build', appBuild); } catch (_) {}
 
       if (!('serviceWorker' in navigator)) return;
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         try {
-          if (sessionStorage.getItem('v333-worker-ready') === '1') return;
-          sessionStorage.setItem('v333-worker-ready', '1');
+          if (sessionStorage.getItem('v334-worker-ready') === '1') return;
+          sessionStorage.setItem('v334-worker-ready', '1');
           window.location.reload();
         } catch (_) {}
       });
@@ -117,7 +117,7 @@
     </script>
     <link rel="preload" href="/assets/qrcode-nuevo.svg" as="image" type="image/svg+xml" fetchpriority="high">
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'self' https://zsbtgznbqsbkqbpfnume.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://*.api.infobip.com wss://*.firebaseio.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com; form-action 'none'; frame-src 'none'; base-uri 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; connect-src 'self' https://zsbtgznbqsbkqbpfnume.supabase.co https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://*.googleapis.com https://*.api.infobip.com wss://*.firebaseio.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://www.gstatic.com; form-action 'none'; frame-src 'none'; base-uri 'self'">
     <style id="voucher-confetti-over-card">
       #recibo-padre { isolation: isolate !important; }
       #recibo-padre .animation-serpentina,
@@ -213,8 +213,8 @@
 </style><link rel="stylesheet" href="/styles-5GJI7OO5.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/styles-5GJI7OO5.css"></noscript>
 <link rel="preload" href="/assets/Roboto-Local-Regular-v330.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
 <link rel="preload" href="/assets/Roboto-Local-Bold-v330.woff" as="font" type="font/woff" crossorigin fetchpriority="high">
-<link rel="stylesheet" href="/assets/roboto-local-offline-v330.css?v=333">
-<link rel="modulepreload" href="/main-V238-ADAPTACION-EMPRESAS.js?v=333" fetchpriority="high">
+<link rel="stylesheet" href="/assets/roboto-local-offline-v330.css?v=334">
+<link rel="modulepreload" href="/main-V238-ADAPTACION-EMPRESAS.js?v=334" fetchpriority="high">
 <link rel="stylesheet" href="/assets/recovery-phone-v20.css?v=22">
   <link rel="stylesheet" href="/assets/biometric-intro-v20.css?v=7">
 
@@ -278,7 +278,7 @@
   <script src="/assets/home-swipe-delete-v55.js"></script>
   <script src="/assets/home-more-panel-smooth-v56.js"></script>
 
-<link rel="stylesheet" href="/assets/recarga-entry-v96.css?v=96"><link rel="stylesheet" href="/assets/transaction-limits-v106.css?v=108"><link rel="stylesheet" href="/assets/sms-confirm-status-v203.css?v=203"><script src="/assets/voucher-banknotes-v109.js?v=109"></script><script src="/assets/firebase-v10-access-guard.js?v=333"></script><script async src="/assets/firebase-v10-auth.js?v=333" type="module"></script><script src="/assets/seller-id-uppercase.js?v=1"></script><script src="/assets/supabase-users-transfer-contact-v238.js?v=272"></script><script async src="/assets/fcm-push-v261.js?v=262" type="module"></script><script src="/assets/registered-user-autocomplete-v238.js?v=238"></script><script src="/assets/sms-token-firebase-v202.js?v=202"></script><script src="/assets/account-profile-current-v234.js?v=249"></script><script src="/assets/pantallas/home/animaciones/lottie/lottie-5.12.2.min.js"></script><script src="/assets/pantallas/home/animaciones/lottie/home-json-original-alternado-v61.js?v=248"></script><script src="/assets/pantallas/voucher/bancos/v10-bank-voucher-logic-v190.js?v=190"></script><script src="/assets/recarga-historial-runtime-v86.js"></script><script src="/assets/recarga-entry-v96.js?v=96"></script><script src="/assets/recarga-monto-ui-v96.js?v=96"></script><script src="/assets/transaction-limits-v106.js?v=108"></script>
+<link rel="stylesheet" href="/assets/recarga-entry-v96.css?v=96"><link rel="stylesheet" href="/assets/transaction-limits-v106.css?v=108"><link rel="stylesheet" href="/assets/sms-confirm-status-v203.css?v=203"><script src="/assets/voucher-banknotes-v109.js?v=109"></script><script src="/assets/firebase-v10-access-guard.js?v=334"></script><script async src="/assets/firebase-v10-auth-loader-v334.js" type="module"></script><script src="/assets/seller-id-uppercase.js?v=1"></script><script src="/assets/supabase-users-transfer-contact-v238.js?v=272"></script><script async src="/assets/fcm-push-loader-v334.js" type="module"></script><script src="/assets/registered-user-autocomplete-v238.js?v=238"></script><script src="/assets/sms-token-firebase-v202.js?v=202"></script><script src="/assets/account-profile-current-v234.js?v=249"></script><script src="/assets/home-animations-lazy-v334.js"></script><script src="/assets/pantallas/voucher/bancos/v10-bank-voucher-logic-v190.js?v=190"></script><script src="/assets/recarga-historial-runtime-v86.js"></script><script src="/assets/recarga-entry-v96.js?v=96"></script><script src="/assets/recarga-monto-ui-v96.js?v=96"></script><script src="/assets/transaction-limits-v106.js?v=108"></script>
 <script src="/assets/transfer-note-input-v143.js?v=143"></script>
 <script src="/assets/android-screen-theme-v274.js?v=274"></script>
 <script src="/assets/contacts-flat-v238.js?v=238"></script>
@@ -300,6 +300,6 @@
 <script src="/assets/qr-save-iphone-scanner-v272.js?v=272"></script>
 <script src="/assets/company-name-format-v239.js?v=239" type="module"></script>
 <script src="/assets/email-receipts-v267.js?v=267"></script>
-<script src="/main-V238-ADAPTACION-EMPRESAS.js?v=333" type="module"></script>
+<script src="/main-V238-ADAPTACION-EMPRESAS.js?v=334" type="module"></script>
 </body>
 </html>
