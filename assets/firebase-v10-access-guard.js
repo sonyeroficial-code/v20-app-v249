@@ -32,8 +32,14 @@
   }
 
   function hasValidAngularLogin() {
+    var raw = localStorage.getItem(ANGULAR_SESSION_KEY);
+    if (!raw) return false;
     var angularSession = readJson(ANGULAR_SESSION_KEY);
-    var user = angularSession && angularSession.usuario;
+    if (!angularSession) {
+      // La app cifra esta sesión. Su contenido lo valida el guardián Angular.
+      return raw.length > 20;
+    }
+    var user = angularSession.usuario;
     return !!(user && user.username && (user.seller_id || user.id_vendedor) && user.autorizado !== false);
   }
 
