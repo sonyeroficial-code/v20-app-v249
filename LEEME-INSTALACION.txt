@@ -1,4 +1,4 @@
-V40 — OFFLINE CON SESIÓN ESTABLE (BUILD 329, BASE V327)
+V41 — OFFLINE CON CACHÉ SEGURO (BUILD 330, BASE V327)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,8 +18,12 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 329 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 330 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
+- Si falta aunque sea un recurso, la versión incompleta no se activa y la app
+  sigue usando el caché anterior en vez de mostrar una pantalla negra.
+- Al navegar sin red, también se busca una copia válida en los cachés anteriores
+  antes de mostrar el mensaje de falta de conexión.
 - Los 311 recursos web quedan incluidos en la precarga para que la interfaz
   completa esté disponible desde el primer inicio sin conexión.
 - Las pantallas y recursos guardados se sirven primero desde el caché para

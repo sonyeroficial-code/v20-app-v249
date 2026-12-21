@@ -1,6 +1,6 @@
 'use strict';
 
-var OFFLINE_VERSION = 'v329';
+var OFFLINE_VERSION = 'v330';
 var OFFLINE_CACHE = 'yapeton-offline-' + OFFLINE_VERSION;
 var OFFLINE_MANIFEST = '/offline-assets.json';
 var APP_FALLBACKS = ['/', '/index.html'];
@@ -31,17 +31,46 @@ async function storeOne(cache, url) {
       credentials: 'same-origin'
     });
     var response = await fetch(networkRequest);
-    if (canStore(response)) await cache.put(canonicalRequest, response.clone());
-  } catch (_) {}
+    if (!canStore(response)) return false;
+    await cache.put(canonicalRequest, response.clone());
+    return true;
+  } catch (_) {
+    return false;
+  }
 }
 
-async function storeInBatches(cache, urls) {
+async function storeInBatches(cache, urls, required) {
   var unique = Array.from(new Set(urls));
+  var failed = [];
   for (var index = 0; index < unique.length; index += 8) {
-    await Promise.all(unique.slice(index, index + 8).map(function (url) {
+    var batch = unique.slice(index, index + 8);
+    var results = await Promise.all(batch.map(function (url) {
       return storeOne(cache, url);
     }));
+    results.forEach(function (saved, resultIndex) {
+      if (!saved) failed.push(batch[resultIndex]);
+    });
   }
+  if (required && failed.length) {
+    throw new Error('No se completó el caché offline: ' + failed.join(', '));
+  }
+  return failed;
+}
+
+async function cacheIsComplete(cache) {
+  var required = Array.from(new Set(CORE_ASSETS));
+  var manifestResponse = await cache.match(OFFLINE_MANIFEST, { ignoreSearch: true });
+  if (!manifestResponse) return false;
+  try {
+    var manifest = await manifestResponse.clone().json();
+    if (manifest && Array.isArray(manifest.assets)) required = required.concat(manifest.assets);
+  } catch (_) {
+    return false;
+  }
+  for (var index = 0; index < required.length; index += 1) {
+    if (!await cache.match(required[index], { ignoreSearch: true })) return false;
+  }
+  return true;
 }
 
 self.addEventListener('install', function (event) {
@@ -53,7 +82,9 @@ self.addEventListener('install', function (event) {
       var manifest = await response.json();
       if (manifest && Array.isArray(manifest.assets)) assets = assets.concat(manifest.assets);
     } catch (_) {}
-    await storeInBatches(cache, assets);
+    // La versión nueva solo puede activarse si toda la interfaz quedó guardada.
+    await storeInBatches(cache, assets, true);
+    if (!await cacheIsComplete(cache)) throw new Error('Caché offline incompleto');
     await self.skipWaiting();
   })());
 });
@@ -61,6 +92,8 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil((async function () {
     var names = await caches.keys();
+    var current = await caches.open(OFFLINE_CACHE);
+    if (!await cacheIsComplete(current)) throw new Error('No se activa un caché incompleto');
     await Promise.all(names.map(function (name) {
       if (name !== OFFLINE_CACHE) return caches.delete(name);
       return Promise.resolve(false);
@@ -80,11 +113,27 @@ function isStaticRequest(request, url) {
     /\.(?:js|css|svg|png|webp|jpe?g|gif|dat|json|mp3|woff2|webmanifest)$/i.test(url.pathname);
 }
 
+async function matchOlderCaches(request) {
+  var names = await caches.keys();
+  for (var index = names.length - 1; index >= 0; index -= 1) {
+    var name = names[index];
+    if (name === OFFLINE_CACHE || name.indexOf('yapeton-offline-') !== 0) continue;
+    var cache = await caches.open(name);
+    var cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+  }
+  return null;
+}
+
 async function navigationResponse(request) {
   var cache = await caches.open(OFFLINE_CACHE);
   for (var index = 0; index < APP_FALLBACKS.length; index += 1) {
     var cached = await cache.match(APP_FALLBACKS[index], { ignoreSearch: true });
     if (cached) return cached;
+  }
+  for (var fallbackIndex = 0; fallbackIndex < APP_FALLBACKS.length; fallbackIndex += 1) {
+    var older = await matchOlderCaches(APP_FALLBACKS[fallbackIndex]);
+    if (older) return older;
   }
   try {
     var response = await fetch(request, { cache: 'no-store' });
@@ -102,6 +151,8 @@ async function staticResponse(request) {
   var cache = await caches.open(OFFLINE_CACHE);
   var cached = await cache.match(request, { ignoreSearch: true });
   if (cached) return cached;
+  var older = await matchOlderCaches(request);
+  if (older) return older;
   try {
     var response = await fetch(request, { cache: 'no-store' });
     if (canStore(response)) await cache.put(request, response.clone());

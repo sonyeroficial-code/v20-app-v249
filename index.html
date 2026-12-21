@@ -3,8 +3,8 @@
   <head>
     <!-- V156: pantalla Herramientas limpia, sin la estructura antigua oculta. -->
     <link rel="stylesheet" href="/assets/tools-clean-v158.css?v=303">
-    <link rel="stylesheet" href="/assets/app-update-v303.css?v=329">
-    <script src="/assets/app-update-v303.js?v=329" defer></script>
+    <link rel="stylesheet" href="/assets/app-update-v303.css?v=330">
+    <script src="/assets/app-update-v303.js?v=330" defer></script>
     <link rel="stylesheet" href="/assets/home-movement-ellipsis-v161.css?v=163">
     <link rel="stylesheet" href="/assets/qr-scanner-clean-v172.css?v=192">
     <link rel="modulepreload" href="/chunk-QRCODE-YAPE-DIRECTO-V175.js">
@@ -56,8 +56,8 @@
       }
       localStorage.removeItem('v20-device-profile-ready');
 
-      /* V329: conserva la sesión validada cuando el dispositivo queda sin conexión. */
-      var appBuild = '329';
+      /* V330: solo activa una versión cuando todo el caché offline está completo. */
+      var appBuild = '330';
       try {
         if (localStorage.getItem('bebote-app-build') !== appBuild) {
           localStorage.setItem('bebote-app-build', appBuild);
@@ -66,7 +66,7 @@
 
       if (!('serviceWorker' in navigator)) return;
       try {
-        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js', {
+        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=330', {
           scope: '/',
           updateViaCache: 'none'
         });
@@ -232,7 +232,7 @@
   <script src="/assets/home-swipe-delete-v55.js"></script>
   <script src="/assets/home-more-panel-smooth-v56.js"></script>
 
-<link rel="stylesheet" href="/assets/recarga-entry-v96.css?v=96"><link rel="stylesheet" href="/assets/transaction-limits-v106.css?v=108"><link rel="stylesheet" href="/assets/sms-confirm-status-v203.css?v=203"><script src="/assets/voucher-banknotes-v109.js?v=109"></script><script src="/assets/firebase-v10-access-guard.js?v=329"></script><script src="/assets/firebase-v10-auth.js?v=329" type="module"></script><script src="/assets/seller-id-uppercase.js?v=1"></script><script src="/assets/supabase-users-transfer-contact-v238.js?v=272"></script><script src="/assets/fcm-push-v261.js?v=262" type="module"></script><script src="/assets/registered-user-autocomplete-v238.js?v=238"></script><script src="/assets/sms-token-firebase-v202.js?v=202"></script><script src="/assets/account-profile-current-v234.js?v=249"></script><script src="/assets/pantallas/home/animaciones/lottie/lottie-5.12.2.min.js"></script><script src="/assets/pantallas/home/animaciones/lottie/home-json-original-alternado-v61.js?v=248"></script><script src="/assets/pantallas/voucher/bancos/v10-bank-voucher-logic-v190.js?v=190"></script><script src="/assets/recarga-historial-runtime-v86.js"></script><script src="/assets/recarga-entry-v96.js?v=96"></script><script src="/assets/recarga-monto-ui-v96.js?v=96"></script><script src="/assets/transaction-limits-v106.js?v=108"></script>
+<link rel="stylesheet" href="/assets/recarga-entry-v96.css?v=96"><link rel="stylesheet" href="/assets/transaction-limits-v106.css?v=108"><link rel="stylesheet" href="/assets/sms-confirm-status-v203.css?v=203"><script src="/assets/voucher-banknotes-v109.js?v=109"></script><script src="/assets/firebase-v10-access-guard.js?v=330"></script><script src="/assets/firebase-v10-auth.js?v=330" type="module"></script><script src="/assets/seller-id-uppercase.js?v=1"></script><script src="/assets/supabase-users-transfer-contact-v238.js?v=272"></script><script src="/assets/fcm-push-v261.js?v=262" type="module"></script><script src="/assets/registered-user-autocomplete-v238.js?v=238"></script><script src="/assets/sms-token-firebase-v202.js?v=202"></script><script src="/assets/account-profile-current-v234.js?v=249"></script><script src="/assets/pantallas/home/animaciones/lottie/lottie-5.12.2.min.js"></script><script src="/assets/pantallas/home/animaciones/lottie/home-json-original-alternado-v61.js?v=248"></script><script src="/assets/pantallas/voucher/bancos/v10-bank-voucher-logic-v190.js?v=190"></script><script src="/assets/recarga-historial-runtime-v86.js"></script><script src="/assets/recarga-entry-v96.js?v=96"></script><script src="/assets/recarga-monto-ui-v96.js?v=96"></script><script src="/assets/transaction-limits-v106.js?v=108"></script>
 <script src="/assets/transfer-note-input-v143.js?v=143"></script>
 <script src="/assets/android-screen-theme-v274.js?v=274"></script>
 <script src="/assets/contacts-flat-v238.js?v=238"></script>
@@ -254,6 +254,6 @@
 <script src="/assets/qr-save-iphone-scanner-v272.js?v=272"></script>
 <script src="/assets/company-name-format-v239.js?v=239" type="module"></script>
 <script src="/assets/email-receipts-v267.js?v=267"></script>
-<script src="/main-V238-ADAPTACION-EMPRESAS.js?v=329" type="module"></script>
+<script src="/main-V238-ADAPTACION-EMPRESAS.js?v=330" type="module"></script>
 </body>
 </html>
