@@ -1,6 +1,6 @@
 'use strict';
 
-var OFFLINE_VERSION = 'v334';
+var OFFLINE_VERSION = 'v335';
 var OFFLINE_CACHE = 'yapeton-offline-' + OFFLINE_VERSION;
 var OFFLINE_MANIFEST = '/offline-assets.json';
 var APP_FALLBACKS = ['/', '/index.html'];
@@ -13,6 +13,7 @@ var CORE_ASSETS = [
   '/polyfills-FFHMD2TL.js',
   '/main-V238-ADAPTACION-EMPRESAS.js',
   '/assets/firebase-v10-access-guard.js',
+  '/assets/app-features-loader-v335.js',
   '/assets/firebase-v10-auth-loader-v334.js',
   '/assets/fcm-push-loader-v334.js',
   '/assets/home-animations-lazy-v334.js',
@@ -56,7 +57,7 @@ var warmingPromise = null;
 function warmFullCache() {
   if (warmingPromise) return warmingPromise;
   warmingPromise = new Promise(function (resolve) {
-    setTimeout(resolve, 6000);
+    setTimeout(resolve, 30000);
   }).then(async function () {
     var cache = await caches.open(OFFLINE_CACHE);
     var assets = [];

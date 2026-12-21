@@ -1,5 +1,5 @@
 {
-  "version": 334,
+  "version": 335,
   "assets": [
     "/assets/LogoYape.svg",
     "/assets/LogoYapeCuadrado.svg",
@@ -12,6 +12,7 @@
     "/assets/add-movement-fullscreen-v71.js",
     "/assets/android-screen-theme-v274.js",
     "/assets/app-version.json",
+    "/assets/app-features-loader-v335.js",
     "/assets/Roboto-Local-Bold-v330.woff",
     "/assets/Roboto-Local-Regular-v330.woff",
     "/assets/roboto-local-offline-v330.css",
