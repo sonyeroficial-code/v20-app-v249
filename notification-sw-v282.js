@@ -1,6 +1,6 @@
 'use strict';
 
-var OFFLINE_VERSION = 'v329';
+var OFFLINE_VERSION = 'v333';
 var OFFLINE_CACHE = 'yapeton-offline-' + OFFLINE_VERSION;
 var OFFLINE_MANIFEST = '/offline-assets.json';
 var APP_FALLBACKS = ['/', '/index.html'];
@@ -12,6 +12,9 @@ var CORE_ASSETS = [
   '/styles-5GJI7OO5.css',
   '/polyfills-FFHMD2TL.js',
   '/main-V238-ADAPTACION-EMPRESAS.js',
+  '/assets/roboto-local-offline-v330.css',
+  '/assets/Roboto-Local-Regular-v330.woff',
+  '/assets/Roboto-Local-Bold-v330.woff',
   '/assets/icons/Icon.png',
   '/assets/icons/icon-192x192.png',
   '/assets/icons/icon-96x96.png'

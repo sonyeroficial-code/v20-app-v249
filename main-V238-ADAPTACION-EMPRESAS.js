@@ -1233,7 +1233,7 @@ var kt = (() => {
     }
     validateCurrentSession() {
       return I(this, null, function* () {
-        if (this.sessionHeartbeatInFlight || this.demoActive) return;
+        if (this.sessionHeartbeatInFlight || this.demoActive || !navigator.onLine) return;
         let t = N("user-data-xmwiizz");
         if (!t) return;
         let n = "";
@@ -1246,11 +1246,17 @@ var kt = (() => {
         if (!n) return;
         let a = `${D}/v1/auth/session-status?ngsw-bypass=true`;
         this.sessionHeartbeatInFlight = !0;
+        let d = new AbortController(),
+          g = setTimeout(() => d.abort(), 3500);
         try {
-          let d = yield fetch(a, { headers: { Authorization: `Bearer ${n}` } });
-          yield xt(d, a, n);
+          let y = yield fetch(a, {
+            headers: { Authorization: `Bearer ${n}` },
+            signal: d.signal,
+          });
+          yield xt(y, a, n);
         } catch {
         } finally {
+          clearTimeout(g),
           this.sessionHeartbeatInFlight = !1;
         }
       });
@@ -1713,7 +1719,7 @@ var l = (() => {
     canActivate(t, n) {
       let a = N("user-data-xmwiizz");
       if (!a) return x(this.router.createUrlTree(["/user"]));
-      if (!ft()) return x(this.router.createUrlTree(["/user"]));
+      if (!ft() && navigator.onLine) return x(this.router.createUrlTree(["/user"]));
       try {
         let d = JSON.parse(a),
           g = d?.usuario?.username,
