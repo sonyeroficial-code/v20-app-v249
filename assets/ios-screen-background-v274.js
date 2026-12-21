@@ -12,10 +12,10 @@
 
   var routeColors = {
     "/": "#8200a3",
-    "/user": "#ffffff",
-    "/registrar": "#ffffff",
-    "/change-password": "#ffffff",
-    "/recuperar": "#ffffff",
+    "/user": "#5b0a68",
+    "/registrar": "#5b0a68",
+    "/change-password": "#5b0a68",
+    "/recuperar": "#5b0a68",
     "/home": "#9000aa",
     "/yapeo": "#660185",
     "/yapeo-editado": "#660185",
@@ -45,10 +45,10 @@
   var hostColors = {
     "app-home": "#9000aa",
     "app-login": "#8200a3",
-    "app-login-user": "#ffffff",
-    "app-registrar-user": "#ffffff",
-    "app-cambiarpassword": "#ffffff",
-    "app-recuperar-password": "#ffffff",
+    "app-login-user": "#5b0a68",
+    "app-registrar-user": "#5b0a68",
+    "app-cambiarpassword": "#5b0a68",
+    "app-recuperar-password": "#5b0a68",
     "app-yapeo": "#660185",
     "app-qrcode": "#000000"
   };

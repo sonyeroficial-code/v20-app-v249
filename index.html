@@ -56,8 +56,8 @@
       }
       localStorage.removeItem('v20-device-profile-ready');
 
-      /* V330: solo activa una versión cuando todo el caché offline está completo. */
-      var appBuild = '330';
+      /* V331: corrección visual de iPhone y caché offline completo. */
+      var appBuild = '331';
       try {
         if (localStorage.getItem('bebote-app-build') !== appBuild) {
           localStorage.setItem('bebote-app-build', appBuild);
@@ -66,7 +66,7 @@
 
       if (!('serviceWorker' in navigator)) return;
       try {
-        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=330', {
+        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=331', {
           scope: '/',
           updateViaCache: 'none'
         });
@@ -103,7 +103,7 @@
     <link rel="icon" href="data:,">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#742284">
-    <script src="/assets/ios-screen-background-v274.js?v=274"></script>
+    <script src="/assets/ios-screen-background-v274.js?v=331"></script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="/assets/icons/Icon.png">
@@ -172,7 +172,7 @@
 <link rel="stylesheet" href="/assets/recovery-phone-v20.css?v=22">
   <link rel="stylesheet" href="/assets/biometric-intro-v20.css?v=7">
 
-<link rel="stylesheet" href="/assets/ui-overlays-responsive.css"><link rel="stylesheet" href="/assets/recarga-operator-logos-v92.css?v=94"><link rel="stylesheet" href="/assets/ios-viewport-fix-v250.css?v=270"><link rel="stylesheet" href="/assets/auth-eye-verified-adaptation-v318.css?v=321"><link rel="modulepreload" href="/chunk-P7IHZQYO.js"><link rel="modulepreload" href="/chunk-4VTIYX4K.js"><link rel="modulepreload" href="/chunk-R2CWIRZ5.js"><link rel="modulepreload" href="/chunk-3XU36L7K.js"><link rel="modulepreload" href="/chunk-L7ZFO3MM.js"><link rel="modulepreload" href="/chunk-SPI2JIBE.js"><link rel="modulepreload" href="/chunk-JU52QZYZ.js"><link rel="modulepreload" href="/chunk-O425J5IE.js"><link rel="modulepreload" href="/chunk-54T6QQR2.js"><link rel="modulepreload" href="/chunk-CN73YWMT.js"><link rel="modulepreload" href="/chunk-KSI2VENR.js"><link rel="modulepreload" href="/chunk-CPY2PVHH.js"><link rel="modulepreload" href="/chunk-V726JLR5.js"><link rel="modulepreload" href="/chunk-OKMIFRQF.js"><link rel="modulepreload" href="/chunk-CGT2X6C5.js"></head>
+<link rel="stylesheet" href="/assets/ui-overlays-responsive.css"><link rel="stylesheet" href="/assets/recarga-operator-logos-v92.css?v=94"><link rel="stylesheet" href="/assets/ios-viewport-fix-v250.css?v=270"><link rel="stylesheet" href="/assets/ios-auth-visual-fix-v331.css?v=331"><link rel="stylesheet" href="/assets/auth-eye-verified-adaptation-v318.css?v=321"><link rel="modulepreload" href="/chunk-P7IHZQYO.js"><link rel="modulepreload" href="/chunk-4VTIYX4K.js"><link rel="modulepreload" href="/chunk-R2CWIRZ5.js"><link rel="modulepreload" href="/chunk-3XU36L7K.js"><link rel="modulepreload" href="/chunk-L7ZFO3MM.js"><link rel="modulepreload" href="/chunk-SPI2JIBE.js"><link rel="modulepreload" href="/chunk-JU52QZYZ.js"><link rel="modulepreload" href="/chunk-O425J5IE.js"><link rel="modulepreload" href="/chunk-54T6QQR2.js"><link rel="modulepreload" href="/chunk-CN73YWMT.js"><link rel="modulepreload" href="/chunk-KSI2VENR.js"><link rel="modulepreload" href="/chunk-CPY2PVHH.js"><link rel="modulepreload" href="/chunk-V726JLR5.js"><link rel="modulepreload" href="/chunk-OKMIFRQF.js"><link rel="modulepreload" href="/chunk-CGT2X6C5.js"></head>
   <body>
     <!-- Splash visible inmediatamente (logo solo en app instalada) -->
     <div id="splash">

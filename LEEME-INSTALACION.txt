@@ -1,4 +1,4 @@
-V41 — OFFLINE CON CACHÉ SEGURO (BUILD 330, BASE V327)
+V42 — IPHONE COMPATIBLE + OFFLINE SEGURO (BUILD 331, BASE V330)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,13 +18,13 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 330 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 331 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
 - Al navegar sin red, también se busca una copia válida en los cachés anteriores
   antes de mostrar el mensaje de falta de conexión.
-- Los 311 recursos web quedan incluidos en la precarga para que la interfaz
+- Los 312 recursos web quedan incluidos en la precarga para que la interfaz
   completa esté disponible desde el primer inicio sin conexión.
 - Las pantallas y recursos guardados se sirven primero desde el caché para
   abrir rápido, incluso cuando no hay internet.
@@ -34,6 +34,12 @@ IMPORTANTE
   sin conexión y se reanuda cuando vuelve la red.
 - El aviso automático de actualización está desactivado. La comprobación
   manual continúa disponible desde la aplicación.
+- En iPhone, el degradado morado continúa detrás de la isla dinámica y la barra
+  superior en las pantallas de acceso.
+- En Cambiar clave, Recuperar clave y Crear cuenta, la altura del encabezado
+  incluye el área segura del iPhone para que el billete no quede recortado.
+- Los ajustes visuales de este BUILD se activan solo en iOS; Android conserva
+  exactamente su adaptación anterior.
 - Los trabajadores y módulos antiguos que ya no utiliza la app no vienen en
   este paquete completo.
 - Al publicar en Vercel, sube también vercel.json. Evita el error 404 al volver
