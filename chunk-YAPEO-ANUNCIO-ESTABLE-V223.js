@@ -17051,7 +17051,7 @@ var Ut = new Map(),
       ngAfterViewInit() {
         ((this.animationInitTimer = setTimeout(
           () => this.startAnimationsOnce(),
-          650,
+          this.isAndroidConfetti ? 650 : 300,
         )),
           document.addEventListener(
             "visibilitychange",
@@ -17061,10 +17061,11 @@ var Ut = new Map(),
           document.addEventListener("contextmenu", this.blockContext));
       }
       onPersonajeImageLoad() {
-        ((this.personajeImgLoaded = !0),
-          requestAnimationFrame(() =>
-            requestAnimationFrame(() => this.startAnimationsOnce()),
-          ));
+        (this.personajeImgLoaded = !0),
+          this.isAndroidConfetti &&
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => this.startAnimationsOnce()),
+            );
       }
       startAnimationsOnce() {
         if (this.animationsDestroyed || this.animationInitStarted) return;

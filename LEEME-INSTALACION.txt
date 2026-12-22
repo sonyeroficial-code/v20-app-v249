@@ -1,4 +1,4 @@
-V55 — LOGO YAPE CON CAPA FIJA AL COMPARTIR (BUILD 344, BASE V343)
+V56 — CHECK ORIGINAL EN IPHONE (BUILD 345, BASE V344)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,7 +18,7 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 344 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 345 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
@@ -56,6 +56,10 @@ IMPORTANTE
   que Android pueda capturar el contenedor SVG de la animación del check.
 - El check visible continúa animándose normalmente; el cambio se aplica solo
   a la imagen PNG preparada para compartir o descargar.
+- En iPhone, el confeti y el check vuelven a comenzar con el retardo original
+  de 300 ms; la carga del billete ya no puede adelantarlos ni alterar su ritmo.
+- La sincronización del billete con el inicio de las animaciones queda limitada
+  exclusivamente a Android, donde sí mejora la fluidez de entrada al voucher.
 - iPhone conserva el comportamiento visual aprobado de la versión anterior.
 - En Herramientas, Mi cuenta y Primera configuración, el área de la hora y la
   isla dinámica usa fondo blanco con indicadores oscuros, igual que la pantalla.
