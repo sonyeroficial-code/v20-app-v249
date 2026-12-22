@@ -1,4 +1,4 @@
-V52 — FPS AUTOMÁTICO Y CHECK ANTICIPADO (BUILD 341, BASE V340)
+V53 — VOUCHER Y BILLETE INSTANTÁNEO (BUILD 342, BASE V341)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,7 +18,7 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 341 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 342 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
@@ -44,6 +44,12 @@ IMPORTANTE
   guarda el perfil del celular para mantener fluidez en los siguientes yapeos.
 - El check comienza 320 ms antes de terminar el confeti, continúa en bucle y se
   reactiva al volver a la aplicación; el confeti se destruye al finalizar.
+- El voucher reserva desde el primer cuadro la proporción real del billete para
+  evitar que el contenido salte cuando Android termina de decodificar la imagen.
+- El billete tiene prioridad alta; el anuncio inferior queda en carga diferida
+  y con prioridad baja para que no compita durante la entrada al voucher.
+- El confeti comienza apenas el billete está pintado. Si la imagen demora, un
+  límite de 650 ms inicia la animación para que el check nunca aparezca tarde.
 - iPhone conserva el comportamiento visual aprobado de la versión anterior.
 - En Herramientas, Mi cuenta y Primera configuración, el área de la hora y la
   isla dinámica usa fondo blanco con indicadores oscuros, igual que la pantalla.
