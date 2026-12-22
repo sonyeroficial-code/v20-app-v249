@@ -1,0 +1,32 @@
+GUÍA DE RECURSOS POR PANTALLA — BUILD 330 (BASE V327)
+
+assets/pantallas/home/
+  anuncios/      Anuncios del carrusel del Home.
+  animaciones/   Animaciones usadas en el Home.
+  recursos/      Imágenes adicionales del Home.
+
+assets/pantallas/voucher/
+  anuncios/      Anuncios mostrados debajo del voucher.
+  animaciones/   Animaciones del comprobante.
+  bancos/        Lógica de vouchers bancarios.
+  billetes/      Imágenes de billetes del voucher.
+
+assets/pantallas/movimientos/anuncios/
+  Anuncios de la pantalla Movimientos.
+
+assets/pantallas/servicios/anuncios/
+  Anuncios de la pantalla Servicios.
+
+assets/pantallas/recarga/anuncios/
+  Anuncios de la pantalla Recarga.
+
+assets/pantallas/login/animaciones/
+  Animaciones del inicio de sesión y biometría.
+
+assets/pantallas/cuenta/iconos/
+  Iconos propios de Mi cuenta y Herramientas.
+
+IMPORTANTE
+- Puedes reemplazar una imagen manteniendo exactamente el mismo nombre y formato.
+- No muevas los archivos chunk-*.js ni cambies sus nombres.
+- Las rutas internas ya están actualizadas para esta organización.

@@ -1,0 +1,258 @@
+/* V325: las dos vistas de Yapear comparten la escala y el viewport del Home. */
+body app-root app-yapear {
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  height: var(--yapear-home-height, var(--app-height, 100dvh)) !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  background: #fff !important;
+}
+
+body app-root app-yapear .yp-page {
+  container-type: inline-size;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8cqw) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8cqw) !important;
+  background: #fff !important;
+  touch-action: pan-y !important;
+}
+
+body app-root app-yapear .yp-page::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Estado inicial. */
+body app-root app-yapear .yp-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 40 !important;
+  width: 100% !important;
+  min-height: calc(env(safe-area-inset-top, 0px) + 23cqw) !important;
+  padding: 0 !important;
+  background: #fff !important;
+  box-sizing: border-box !important;
+}
+
+body app-root app-yapear .yp-close {
+  position: absolute !important;
+  top: calc(env(safe-area-inset-top, 0px) + 2.5cqw) !important;
+  left: 4cqw !important;
+  width: 10cqw !important;
+  height: 10cqw !important;
+  padding: 0 !important;
+}
+
+body app-root app-yapear .yp-close svg {
+  width: 5.7cqw !important;
+  height: 5.7cqw !important;
+}
+
+body app-root app-yapear .yp-title {
+  position: absolute !important;
+  left: 5cqw !important;
+  bottom: 2.6cqw !important;
+  width: auto !important;
+  margin: 0 !important;
+  color: #742284 !important;
+  font-size: 6.2cqw !important;
+  line-height: 1.08 !important;
+  text-align: left !important;
+}
+
+body app-root app-yapear .yp-header > div:last-child {
+  width: 10cqw !important;
+}
+
+body app-root app-yapear .yp-search-wrap {
+  position: sticky !important;
+  top: calc(env(safe-area-inset-top, 0px) + 23cqw) !important;
+  z-index: 35 !important;
+  width: 100% !important;
+  padding: 2cqw 4cqw 4cqw !important;
+  background: #fff !important;
+}
+
+body app-root app-yapear .yp-search-box {
+  width: 100% !important;
+  min-height: 11.5cqw !important;
+  padding: 2.5cqw 4cqw !important;
+  gap: 2.5cqw !important;
+  border-radius: 10cqw !important;
+}
+
+body app-root app-yapear .yp-search-icon {
+  width: 4.6cqw !important;
+  height: 4.6cqw !important;
+}
+
+body app-root app-yapear .yp-search-input {
+  min-width: 0 !important;
+  font-size: 3.8cqw !important;
+  line-height: 1.25 !important;
+}
+
+/* Estado compacto al desplazar: usa la misma escala, no una segunda medida fija. */
+body app-root app-yapear .yp-page.yp-scroll-collapsed .yp-header {
+  min-height: calc(env(safe-area-inset-top, 0px) + 13cqw) !important;
+  padding: 0 !important;
+}
+
+body app-root app-yapear .yp-page.yp-scroll-collapsed .yp-close {
+  top: calc(env(safe-area-inset-top, 0px) + 1.5cqw) !important;
+}
+
+body app-root app-yapear .yp-page.yp-scroll-collapsed .yp-title {
+  left: 16cqw !important;
+  bottom: 2.7cqw !important;
+  color: #222d41 !important;
+  font-size: 4.4cqw !important;
+}
+
+body app-root app-yapear .yp-page.yp-scroll-collapsed .yp-header > div:last-child {
+  width: 0 !important;
+}
+
+body app-root app-yapear .yp-page.yp-scroll-collapsed .yp-search-wrap {
+  top: calc(env(safe-area-inset-top, 0px) + 13cqw) !important;
+  padding: 1.5cqw 4cqw 2cqw !important;
+}
+
+/* Contenido de ambos estados con las proporciones del Home. */
+body app-root app-yapear .yp-error {
+  margin: 0 4cqw 3cqw !important;
+  padding: 3cqw 4cqw !important;
+  border-radius: 3cqw !important;
+  font-size: 3.5cqw !important;
+}
+
+body app-root app-yapear .yp-nuevo-num {
+  min-height: 18cqw !important;
+  padding: 4cqw 5cqw !important;
+  gap: 3.5cqw !important;
+}
+
+body app-root app-yapear .yp-nuevo-icon {
+  width: 10cqw !important;
+  height: 10cqw !important;
+  flex: 0 0 10cqw !important;
+}
+
+body app-root app-yapear .yp-nuevo-icon svg {
+  width: 5cqw !important;
+  height: 5cqw !important;
+}
+
+body app-root app-yapear .yp-nuevo-label {
+  min-width: 0 !important;
+  font-size: 4.2cqw !important;
+}
+
+body app-root app-yapear .yp-nuevo-info {
+  min-width: 0 !important;
+  gap: .5cqw !important;
+}
+
+body app-root app-yapear .yp-nuevo-sub {
+  font-size: 3.5cqw !important;
+}
+
+body app-root app-yapear .yp-nuevo-num > svg:last-child {
+  width: 4cqw !important;
+  height: 4cqw !important;
+}
+
+body app-root app-yapear .yp-section-label {
+  padding: 5cqw 5cqw 2.5cqw !important;
+  font-size: 4.2cqw !important;
+}
+
+body app-root app-yapear .yp-frecuentes {
+  gap: 5cqw !important;
+  padding: 2cqw 5cqw 4cqw !important;
+}
+
+body app-root app-yapear .yp-frecuente-item {
+  min-width: 18cqw !important;
+  gap: 1.5cqw !important;
+}
+
+body app-root app-yapear .yp-avatar {
+  width: 14cqw !important;
+  height: 14cqw !important;
+  font-size: 5cqw !important;
+}
+
+body app-root app-yapear .yp-frecuente-nombre {
+  max-width: 18cqw !important;
+  font-size: 3.3cqw !important;
+}
+
+body app-root app-yapear .yp-frecuente-num {
+  font-size: 3cqw !important;
+}
+
+body app-root app-yapear .yp-contactos-list {
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+body app-root app-yapear .yp-contacto-item {
+  width: 100% !important;
+  min-height: 19cqw !important;
+  padding: 4.5cqw 5cqw !important;
+}
+
+body app-root app-yapear .yp-contacto-info {
+  min-width: 0 !important;
+  gap: .8cqw !important;
+}
+
+body app-root app-yapear .yp-contacto-nombre {
+  font-size: 4.2cqw !important;
+  line-height: 1.16 !important;
+}
+
+body app-root app-yapear .yp-contacto-num {
+  font-size: 3.8cqw !important;
+  line-height: 1.18 !important;
+}
+
+body app-root app-yapear .yp-no-resultados {
+  padding: 8cqw 5cqw !important;
+  font-size: 4cqw !important;
+}
+
+body app-root app-yapear.yapear-keyboard-open .yp-page {
+  scroll-padding-bottom: max(7cqw, calc(var(--yapear-keyboard-height, 0px) + 3cqw)) !important;
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  body app-root app-yapear .yp-header {
+    min-height: calc(env(safe-area-inset-top, 0px) + 16cqw) !important;
+  }
+
+  body app-root app-yapear .yp-search-wrap {
+    top: calc(env(safe-area-inset-top, 0px) + 16cqw) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body app-root app-yapear :is(.yp-header, .yp-close, .yp-title, .yp-search-wrap) {
+    transition: none !important;
+  }
+}

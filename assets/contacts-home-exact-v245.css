@@ -1,0 +1,230 @@
+/* Misma lógica del Home real: 100dvh, un único scroll y medidas en vw. */
+body app-root app-contactos{
+  position:relative!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:none!important;
+  height:100%!important;
+  min-height:100%!important;
+  overflow:hidden!important;
+  background:#f7f5f8!important;
+}
+
+body app-root app-contactos .contacts-page,
+body app-root app-contactos .contacts-page.theme-dark{
+  position:relative!important;
+  width:100%!important;
+  min-width:100%!important;
+  max-width:none!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:auto!important;
+  overscroll-behavior:none!important;
+  -webkit-overflow-scrolling:touch!important;
+  scrollbar-width:none!important;
+  scroll-padding-block:16vw calc(env(safe-area-inset-bottom,0px) + 8vw)!important;
+  touch-action:pan-y!important;
+}
+
+body app-root app-contactos .contacts-page::-webkit-scrollbar{display:none!important}
+
+body app-root app-contactos .contacts-header{
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  min-height:19.3vw!important;
+  padding:calc(env(safe-area-inset-top,0px) + 2.55vw) 4.6vw 2.8vw!important;
+  grid-template-columns:10.7vw minmax(0,1fr)!important;
+  gap:3.05vw!important;
+}
+
+body app-root app-contactos .icon-button{
+  width:10.7vw!important;
+  height:10.7vw!important;
+  border-radius:3.05vw!important;
+}
+
+body app-root app-contactos .icon-button svg{
+  width:6.35vw!important;
+  height:6.35vw!important;
+}
+
+body app-root app-contactos .contacts-header>div{gap:.25vw!important}
+body app-root app-contactos .contacts-header>div strong{
+  font-size:6.1vw!important;
+  line-height:1.08!important;
+}
+body app-root app-contactos .contacts-header>div span{
+  font-size:3.05vw!important;
+  line-height:1.2!important;
+}
+
+body app-root app-contactos .contacts-content{
+  width:100%!important;
+  max-width:none!important;
+  min-height:0!important;
+  flex:1 0 auto!important;
+  margin:0!important;
+  padding:3.55vw 3.55vw calc(env(safe-area-inset-bottom,0px) + 7.1vw)!important;
+  display:block!important;
+  overflow:visible!important;
+}
+
+body app-root app-contactos .contact-card{
+  padding:4.3vw!important;
+  border-width:.25vw!important;
+  border-radius:4.85vw!important;
+}
+
+body app-root app-contactos .section-title{
+  grid-template-columns:9.7vw minmax(0,1fr) auto!important;
+  gap:2.55vw!important;
+  margin-bottom:3.55vw!important;
+}
+
+body app-root app-contactos .step-number{
+  width:9.7vw!important;
+  height:9.7vw!important;
+  border-radius:2.8vw!important;
+  background-size:5.6vw!important;
+}
+
+body app-root app-contactos .section-title h2{
+  font-size:5.1vw!important;
+  line-height:1.12!important;
+}
+
+body app-root app-contactos form{gap:3.05vw!important}
+body app-root app-contactos .field{gap:1.5vw!important}
+body app-root app-contactos .field-label{
+  font-size:2.8vw!important;
+  letter-spacing:.08vw!important;
+}
+
+body app-root app-contactos .input-shell{
+  height:12.7vw!important;
+  padding:0 3.3vw!important;
+  border-width:.36vw!important;
+  border-radius:3.55vw!important;
+  gap:2.3vw!important;
+}
+
+body app-root app-contactos .input-shell svg{
+  width:4.6vw!important;
+  height:4.6vw!important;
+}
+body app-root app-contactos .input-shell input{font-size:3.8vw!important}
+body app-root app-contactos .prefix{
+  padding:1.25vw 2.05vw!important;
+  border-radius:2.3vw!important;
+  font-size:3.05vw!important;
+}
+body app-root app-contactos .digits{font-size:2.55vw!important}
+
+body app-root app-contactos .bank-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:2.05vw!important;
+}
+
+body app-root app-contactos .bank-chip,
+body app-root app-contactos .bank-more-v236{
+  height:20.1vw!important;
+  padding:1.8vw 1vw!important;
+  gap:1.25vw!important;
+  border-width:.33vw!important;
+  border-radius:3.55vw!important;
+  font-size:2.8vw!important;
+}
+
+body app-root app-contactos .bank-logo-v236{
+  width:8.65vw!important;
+  height:8.65vw!important;
+  border-radius:2.8vw!important;
+  font-size:3.05vw!important;
+}
+
+body app-root app-contactos .bank-logo-yape{background-size:7.9vw!important}
+body app-root app-contactos .bank-more-v236::before{
+  height:6.35vw!important;
+  font-size:5.6vw!important;
+  line-height:4.6vw!important;
+}
+
+body app-root app-contactos .feedback{
+  padding:2.3vw 2.8vw!important;
+  border-radius:2.8vw!important;
+  font-size:3.05vw!important;
+}
+
+body app-root app-contactos .primary-action{
+  height:12.45vw!important;
+  border-radius:3.55vw!important;
+  font-size:3.8vw!important;
+}
+
+body app-root app-contactos .contact-save-status-v237{
+  gap:2.3vw!important;
+  font-size:3.3vw!important;
+}
+
+body app-root app-contactos .list-section{
+  margin-top:3.3vw!important;
+}
+body app-root app-contactos .list-section>.section-title{
+  margin:0 .5vw 2.3vw!important;
+}
+body app-root app-contactos .list-section .section-title h2{font-size:5.1vw!important}
+
+body app-root app-contactos .search-shell,
+body app-root app-contactos .search-shell-v236{
+  height:10.7vw!important;
+  gap:2.3vw!important;
+  margin:0 0 2.3vw!important;
+  padding:0 3.05vw!important;
+  border-width:.33vw!important;
+  border-radius:3.3vw!important;
+}
+
+body app-root app-contactos .search-shell input,
+body app-root app-contactos .search-shell-v236 input{font-size:3.55vw!important}
+
+body app-root app-contactos .contact-list{gap:2.05vw!important}
+body app-root app-contactos .contact-row{
+  grid-template-columns:11.7vw minmax(0,1fr) auto!important;
+  gap:1.25vw 2.55vw!important;
+  min-height:19.3vw!important;
+  padding:2.8vw!important;
+  border-width:.25vw!important;
+  border-radius:4.1vw!important;
+}
+
+body app-root app-contactos .avatar{
+  width:11.7vw!important;
+  height:11.7vw!important;
+  border-radius:3.3vw!important;
+  font-size:3.55vw!important;
+}
+body app-root app-contactos .contact-info strong{font-size:3.55vw!important}
+body app-root app-contactos .contact-info span{font-size:3.05vw!important}
+body app-root app-contactos .pending-tag{
+  margin-top:.75vw!important;
+  padding:.75vw 2.05vw .75vw 6.1vw!important;
+  font-size:2.55vw!important;
+}
+body app-root app-contactos .row-button{
+  height:8.9vw!important;
+  padding:0 3.05vw!important;
+  border-radius:2.8vw!important;
+  font-size:3.05vw!important;
+}
+body app-root app-contactos .contact-menu-v236{
+  width:8.65vw!important;
+  height:8.65vw!important;
+  border-radius:2.8vw!important;
+  font-size:4.85vw!important;
+}
+

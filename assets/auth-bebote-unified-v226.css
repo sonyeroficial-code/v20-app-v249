@@ -1,0 +1,988 @@
+/* V226 — Estilo único con la escala proporcional completa del Home.
+   El hero morado anterior se desactiva; no se monta una pantalla duplicada. */
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) {
+  --bebote-purple: #68106f;
+  --bebote-purple-deep: #3d0748;
+  --bebote-mint: #58e5c4;
+  display: block;
+  width: 100%;
+  height: var(--app-height, 100dvh);
+  overflow: hidden;
+  background: #fbf9fc;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-screen {
+  width: 100% !important;
+  height: var(--app-height, 100dvh) !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  color: #251429 !important;
+  background:
+    radial-gradient(circle at 8% 27%, rgba(105, 22, 117, .05), transparent 27%),
+    linear-gradient(180deg, #fff 0%, #fbf8fc 100%) !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero {
+  position: relative !important;
+  width: 100% !important;
+  min-height: clamp(218px, 61vw, 292px) !important;
+  height: auto !important;
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) clamp(17px, 4.7vw, 26px) 0 !important;
+  overflow: hidden !important;
+  color: var(--bebote-purple) !important;
+  background: rgba(255, 255, 255, .98) !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero::before {
+  content: "ACCESO PERSONAL";
+  position: absolute;
+  z-index: 3;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  color: var(--bebote-purple);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 1 !important;
+  inset: auto !important;
+  left: 50% !important;
+  top: calc(env(safe-area-inset-top, 0px) + 54px) !important;
+  width: min(calc(100% - 28px), 560px) !important;
+  height: auto !important;
+  aspect-ratio: 2 / 1 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: center / contain no-repeat url("/assets/billete-bebote-meliodas-v247.webp") !important;
+  filter: drop-shadow(0 8px 11px rgba(81, 17, 91, .1)) !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-topbar {
+  position: relative !important;
+  z-index: 4 !important;
+  width: 100% !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: 44px 1fr 44px !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-icon-button {
+  width: 44px !important;
+  height: 44px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: var(--bebote-purple) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-icon-button svg {
+  width: 22px !important;
+  height: 22px !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) :is(
+  .security-chip,
+  .pulse-stage,
+  .hero-caption,
+  .auth-topbar-spacer,
+  .receipt-seam
+) {
+  display: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-card {
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(100%, 560px) !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 clamp(18px, 5vw, 30px) calc(env(safe-area-inset-bottom, 0px) + 25px) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #251429 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-heading {
+  margin: 0 0 14px !important;
+  text-align: center !important;
+  animation: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-eyebrow {
+  display: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-title {
+  margin: 0 !important;
+  color: #64106c !important;
+  font-family: Roboto, system-ui, sans-serif !important;
+  font-size: clamp(27px, 7.4vw, 37px) !important;
+  line-height: 1.04 !important;
+  font-weight: 830 !important;
+  letter-spacing: -.035em !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-subtitle {
+  max-width: none !important;
+  margin: 7px 0 0 !important;
+  color: #756a78 !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-form {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .form-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .field {
+  position: relative !important;
+  width: 100% !important;
+  animation: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .field input:not([type="checkbox"]) {
+  width: 100% !important;
+  height: 58px !important;
+  padding: 23px 72px 7px 58px !important;
+  border: 1px solid #dfcce4 !important;
+  border-radius: 15px !important;
+  outline: 0 !important;
+  color: #251429 !important;
+  background: #fff !important;
+  box-shadow: 0 4px 12px rgba(64, 20, 72, .035) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  caret-color: var(--bebote-purple) !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .field input:disabled {
+  color: #776d7a !important;
+  background: #faf8fb !important;
+  opacity: .72 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .field-symbol {
+  position: absolute !important;
+  z-index: 2 !important;
+  left: 14px !important;
+  top: 15px !important;
+  width: 32px !important;
+  height: 28px !important;
+  border-radius: 10px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #731a7d !important;
+  background: #f5ebf6 !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  pointer-events: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .field > label {
+  position: absolute !important;
+  z-index: 1 !important;
+  left: 58px !important;
+  top: 8px !important;
+  color: #75207e !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  font-weight: 820 !important;
+  text-transform: uppercase !important;
+  pointer-events: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .field-hint {
+  display: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .pwd-toggle {
+  position: absolute !important;
+  z-index: 3 !important;
+  top: 14px !important;
+  right: 12px !important;
+  min-width: 58px !important;
+  height: 31px !important;
+  padding: 0 10px !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  color: #6d1676 !important;
+  background: #f5ebf6 !important;
+  font-size: 10px !important;
+  font-weight: 850 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-submit {
+  width: 100% !important;
+  min-height: 58px !important;
+  margin-top: 14px !important;
+  padding: 8px 9px 8px 20px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  color: #fff !important;
+  background: linear-gradient(135deg, #64106c, #83188c) !important;
+  box-shadow: 0 10px 22px rgba(105, 22, 117, .19) !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  animation: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-submit:disabled {
+  opacity: .48 !important;
+  box-shadow: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-submit-arrow {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 13px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #163c37 !important;
+  background: var(--bebote-mint) !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-submit-arrow svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .recovery-progress {
+  width: 100% !important;
+  margin: 0 0 14px !important;
+  display: grid !important;
+  grid-template-columns: 28px 1fr 28px 1fr 28px !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .recovery-step {
+  width: 28px !important;
+  height: 28px !important;
+  flex: 0 0 28px !important;
+  border-radius: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #85788a !important;
+  background: #eee7f0 !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  font-weight: 900 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .recovery-step.active {
+  color: #173d37 !important;
+  background: var(--bebote-mint) !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .recovery-line {
+  width: 100% !important;
+  height: 2px !important;
+  border-radius: 999px !important;
+  background: #e6dce8 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .recovery-line.active {
+  background: var(--bebote-mint) !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) :is(.auth-banner, .recovery-context) {
+  border: 1px solid #eaddee !important;
+  border-radius: 15px !important;
+  color: #5f1769 !important;
+  background: linear-gradient(105deg, #f8eff9, #effcf9) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-banner {
+  width: 100% !important;
+  margin-top: 14px !important;
+  padding: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  text-align: left !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .recovery-context {
+  margin: 0 0 14px !important;
+  padding: 12px 14px !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-banner-icon {
+  width: 42px !important;
+  height: 42px !important;
+  flex: 0 0 42px !important;
+  border-radius: 13px !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #6c1775 !important;
+  background: #f5ebf6 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-banner-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-banner-text {
+  min-width: 0 !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-banner-title {
+  color: #251429 !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-banner-sub {
+  color: #756a78 !important;
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-banner-arrow {
+  color: #68106f !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) :is(.info-banner, .toast-msg) {
+  border: 1px solid #eaddee !important;
+  border-radius: 14px !important;
+  color: #5f1769 !important;
+  background: #f8eff9 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user),
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) *,
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) *::before,
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) *::after {
+  box-sizing: border-box;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-links {
+  margin-top: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-secondary {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid #7d2788;
+  border-radius: 14px;
+  color: #6c1775;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 850;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-version {
+  margin: 14px 0 0;
+  color: #8a748e;
+  text-align: center;
+  font-size: 10px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-inline-links,
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .recovery-actions {
+  margin-top: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-text-link {
+  min-height: 34px;
+  padding: 6px 7px;
+  border: 0;
+  color: #681771;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-link-divider {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c8bdcb;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) :is(.recovery-step-copy, .recovery-success) h2 {
+  margin: 0 0 5px;
+  color: #251429;
+  font-size: 19px;
+  font-weight: 850;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) :is(.recovery-step-copy, .recovery-success) p {
+  margin: 0;
+  color: #756a78;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .recovery-step-copy {
+  margin-bottom: 14px;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) :is(.auth-success, .recovery-success) {
+  min-height: 270px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-success h2 {
+  margin: 0 0 7px;
+  color: #64106c;
+  font-size: 24px;
+  font-weight: 850;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-success p {
+  margin: 0;
+  color: #756a78;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) :is(.success-icon, .modal-check) {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  color: #173d37;
+  background: var(--bebote-mint);
+  box-shadow: 0 12px 24px rgba(56, 215, 197, .24);
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) :is(.success-icon, .modal-check) svg {
+  width: 32px;
+  height: 32px;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .spinner {
+  width: 19px;
+  height: 19px;
+  margin: 0 auto;
+  border: 2px solid rgba(255, 255, 255, .35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: bebote-auth-spin .65s linear infinite;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) :is(.success-spinner, .recovery-success-spinner) {
+  margin-top: 20px;
+  border-color: rgba(104, 16, 111, .18);
+  border-top-color: var(--bebote-purple);
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .modal-overlay {
+  position: fixed;
+  z-index: 4000;
+  inset: 0;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(31, 5, 39, .62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .modal-card {
+  width: min(100%, 330px);
+  padding: 28px 22px;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #251429;
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(20, 0, 26, .28);
+  text-align: center;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .modal-title {
+  margin: 0 0 7px;
+  color: #64106c;
+  font-size: 24px;
+  font-weight: 850;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .modal-text {
+  margin: 0;
+  color: #756a78;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .info-banner {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px 13px;
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .info-title {
+  margin-bottom: 2px;
+  color: #68106f;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .info-message {
+  font-weight: 650;
+}
+
+@keyframes bebote-auth-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Adaptación Home: host fijo, contenedor por ancho y un único scroll interno. */
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  height: var(--auth-home-height, var(--app-height, 100dvh)) !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+body app-root app-login-user .bebote-login-screen,
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-screen {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+  scrollbar-width: none !important;
+  scroll-padding-block: 64px max(25vh, calc(env(safe-area-inset-bottom, 0px) + 28px));
+  touch-action: pan-y !important;
+  container-type: inline-size;
+}
+
+body app-root app-login-user .bebote-login-screen::-webkit-scrollbar,
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-screen::-webkit-scrollbar {
+  display: none !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user).bebote-keyboard-open {
+  height: var(--auth-home-height) !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user).bebote-keyboard-open :is(.bebote-login-main, .auth-card) {
+  padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  body app-root app-login-user .bebote-banknote-hero {
+    width: min(62%, 430px) !important;
+  }
+
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero {
+    min-height: 190px !important;
+  }
+
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero::after {
+    width: min(62%, 430px) !important;
+  }
+}
+
+/* Escala Home: todas las medidas visuales responden al ancho del contenedor. */
+body app-root app-login-user .bebote-login-header,
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero {
+  padding-inline: 4.7cqw !important;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2cqw) !important;
+}
+
+body app-root app-login-user .bebote-login-topbar,
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-topbar {
+  min-height: 12.4cqw !important;
+  grid-template-columns: 11.3cqw minmax(0, 1fr) 11.3cqw !important;
+  gap: 2cqw !important;
+}
+
+body app-root app-login-user .bebote-login-back-slot,
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-icon-button {
+  width: 11.3cqw !important;
+  height: 11.3cqw !important;
+  border-radius: 3.3cqw !important;
+}
+
+body app-root app-login-user .bebote-login-back-slot::before,
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-icon-button svg {
+  width: 5.7cqw !important;
+  height: 5.7cqw !important;
+}
+
+body app-root app-login-user .bebote-login-title,
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero::before {
+  height: 12.4cqw !important;
+  min-height: 0 !important;
+  top: calc(env(safe-area-inset-top, 0px) + 2cqw) !important;
+  font-size: 3.1cqw !important;
+  letter-spacing: .27cqw !important;
+}
+
+body app-root app-login-user .bebote-refresh-button {
+  width: 10.8cqw !important;
+  height: 10.8cqw !important;
+  border-radius: 3.3cqw !important;
+}
+
+body app-root app-login-user .bebote-refresh-button svg {
+  width: 5.7cqw !important;
+  height: 5.7cqw !important;
+}
+
+body app-root app-login-user .bebote-banknote-hero {
+  width: 94cqw !important;
+  max-width: none !important;
+  margin-top: .3cqw !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero {
+  min-height: 61cqw !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero::after {
+  top: calc(env(safe-area-inset-top, 0px) + 14cqw) !important;
+  width: 94cqw !important;
+  max-width: none !important;
+}
+
+body app-root app-login-user .bebote-login-main,
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-card {
+  width: 100% !important;
+  max-width: none !important;
+  padding-inline: 5cqw !important;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6.5cqw) !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-heading {
+  margin-bottom: 3.2cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-title {
+  font-size: 9.2cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-subtitle {
+  margin-top: 1.8cqw !important;
+  font-size: 3.1cqw !important;
+  line-height: 1.4 !important;
+}
+
+body app-root app-login-user .seller-signal {
+  width: 100% !important;
+  min-height: 12.4cqw !important;
+  margin-bottom: 3cqw !important;
+  padding: 1.8cqw 2.6cqw !important;
+  grid-template-columns: 8.7cqw minmax(0, 1fr) 4.6cqw !important;
+  gap: 2.3cqw !important;
+  border-radius: 3.8cqw !important;
+}
+
+body app-root app-login-user .seller-signal-icon {
+  width: 8.7cqw !important;
+  height: 8.7cqw !important;
+  border-radius: 2.8cqw !important;
+}
+
+body app-root app-login-user .seller-signal-icon svg {
+  width: 4.6cqw !important;
+  height: 4.6cqw !important;
+}
+
+body app-root app-login-user .seller-signal strong {
+  font-size: 3.1cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .form-stack {
+  gap: 2.6cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .field input:not([type="checkbox"]) {
+  height: 15cqw !important;
+  padding: 5.9cqw 18.5cqw 1.8cqw 14.9cqw !important;
+  border-radius: 3.8cqw !important;
+  font-size: 3.85cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .field-symbol {
+  left: 3.6cqw !important;
+  top: 3.85cqw !important;
+  width: 8.2cqw !important;
+  height: 7.2cqw !important;
+  border-radius: 2.6cqw !important;
+  font-size: 2.55cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .field > label {
+  left: 14.9cqw !important;
+  top: 2.05cqw !important;
+  font-size: 2.55cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .pwd-toggle {
+  top: 3.6cqw !important;
+  right: 3.1cqw !important;
+  min-width: 14.9cqw !important;
+  height: 7.9cqw !important;
+  padding-inline: 2.6cqw !important;
+  border-radius: 2.8cqw !important;
+  font-size: 2.55cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-submit {
+  min-height: 15cqw !important;
+  margin-top: 3.6cqw !important;
+  padding: 2cqw 2.3cqw 2cqw 5.1cqw !important;
+  border-radius: 4.1cqw !important;
+  gap: 3cqw !important;
+  font-size: 3.85cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-submit-arrow {
+  width: 10.3cqw !important;
+  height: 10.3cqw !important;
+  border-radius: 3.3cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-submit-arrow svg {
+  width: 4.6cqw !important;
+  height: 4.6cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .recovery-progress {
+  margin-bottom: 3.6cqw !important;
+  grid-template-columns: 7.2cqw 1fr 7.2cqw 1fr 7.2cqw !important;
+  gap: 1.8cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .recovery-step {
+  width: 7.2cqw !important;
+  height: 7.2cqw !important;
+  flex-basis: 7.2cqw !important;
+  font-size: 2.55cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) :is(.auth-banner, .recovery-context, .info-banner) {
+  border-radius: 3.8cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-banner {
+  margin-top: 3.6cqw !important;
+  padding: 3.1cqw !important;
+  gap: 3.1cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-banner-icon {
+  width: 10.8cqw !important;
+  height: 10.8cqw !important;
+  flex-basis: 10.8cqw !important;
+  border-radius: 3.3cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-banner-title {
+  font-size: 3.1cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-banner-sub {
+  font-size: 2.55cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) :is(.auth-secondary, .auth-text-link) {
+  font-size: 3.1cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-secondary {
+  min-height: 12.3cqw !important;
+  border-radius: 3.6cqw !important;
+}
+
+body app-root :is(app-login-user, app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-version {
+  margin-top: 3.6cqw !important;
+  font-size: 2.55cqw !important;
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  body app-root app-login-user .bebote-banknote-hero {
+    width: 62cqw !important;
+  }
+
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero {
+    min-height: 47cqw !important;
+  }
+
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero::after {
+    width: 62cqw !important;
+  }
+}
+
+@media (max-height: 720px) {
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero {
+    min-height: 204px !important;
+  }
+
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero::after {
+    width: min(88%, 470px) !important;
+  }
+
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .field input:not([type="checkbox"]) {
+    height: 54px !important;
+  }
+
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .field-symbol {
+    top: 13px !important;
+  }
+
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .pwd-toggle {
+    top: 12px !important;
+  }
+}
+
+/* Cambiar clave: reutiliza los ojitos originales de la app. */
+body app-root app-cambiarpassword .pwd-toggle {
+  width: 10.8cqw !important;
+  min-width: 10.8cqw !important;
+  height: 10.8cqw !important;
+  top: 2.15cqw !important;
+  right: 3.1cqw !important;
+  padding: 0 !important;
+  border-radius: 3cqw !important;
+  background-color: #f5ebf6 !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 5.9cqw 5.9cqw !important;
+  font-size: 0 !important;
+}
+
+body app-root app-cambiarpassword .pwd-toggle[aria-label^="Mostrar"] {
+  background-image: url("/assets/ojo-abierto-icon.svg") !important;
+}
+
+body app-root app-cambiarpassword .pwd-toggle[aria-label^="Ocultar"] {
+  background-image: url("/assets/ojo-cerrado-icon.svg") !important;
+}
+
+@media (min-width: 700px) {
+  body app-root app-cambiarpassword .pwd-toggle {
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    top: 7px !important;
+    right: 12px !important;
+    border-radius: 12px !important;
+    background-size: 23px 23px !important;
+  }
+}
+
+/* Inicio de sesión: el mismo ojito original de la app. */
+body app-root app-login-user .pwd-toggle {
+  width: 10.8cqw !important;
+  min-width: 10.8cqw !important;
+  height: 10.8cqw !important;
+  top: 2.15cqw !important;
+  right: 3.1cqw !important;
+  padding: 0 !important;
+  border-radius: 3cqw !important;
+  background-color: #f5ebf6 !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 5.9cqw 5.9cqw !important;
+  font-size: 0 !important;
+}
+
+body app-root app-login-user .pwd-toggle[aria-label^="Mostrar"] {
+  background-image: url("/assets/ojo-abierto-icon.svg") !important;
+}
+
+body app-root app-login-user .pwd-toggle[aria-label^="Ocultar"] {
+  background-image: url("/assets/ojo-cerrado-icon.svg") !important;
+}
+
+@media (min-width: 700px) {
+  body app-root app-login-user .pwd-toggle {
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
+    top: 7px !important;
+    right: 12px !important;
+    border-radius: 12px !important;
+    background-size: 23px 23px !important;
+  }
+}

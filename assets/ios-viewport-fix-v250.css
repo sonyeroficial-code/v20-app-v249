@@ -1,0 +1,107 @@
+/* V252: altura PWA estable y teclado iOS sin recalcular la pantalla completa. */
+html.ios-viewport-v250,
+html.ios-viewport-v250 body,
+html.ios-viewport-v250 app-root {
+  width: 100% !important;
+  height: var(--app-height) !important;
+  min-height: var(--app-height) !important;
+  max-height: var(--app-height) !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+html.ios-viewport-v250 body {
+  position: fixed !important;
+  inset: 0 !important;
+}
+
+html.ios-viewport-v250 app-root {
+  position: relative !important;
+  display: block !important;
+}
+
+html.ios-viewport-v250 app-root > router-outlet + * {
+  width: 100% !important;
+  height: var(--app-height) !important;
+  min-height: 0 !important;
+  max-height: var(--app-height) !important;
+  overflow-x: hidden !important;
+}
+
+/* Los contenedores fijos llegan hasta el área del indicador de inicio. */
+html.ios-viewport-v250 :is(
+  app-preload,
+  app-preload .entrance,
+  app-preload .father,
+  app-home .alert.flex-column
+) {
+  height: var(--app-height) !important;
+}
+
+/*
+ * El teclado no reduce el host ni cambia la escala del diseño. Solo agrega
+ * espacio desplazable dentro del formulario para mantener visible el campo.
+ */
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root :is(
+  app-login-user .bebote-login-screen,
+  app-cambiarpassword .auth-screen,
+  app-recuperar-password .auth-screen,
+  app-registrar-user .auth-screen
+) {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow-y: auto !important;
+  scroll-padding-top: 16px !important;
+  scroll-padding-bottom: calc(var(--ios-keyboard-height, 0px) + 24px) !important;
+}
+
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-login-user .bebote-login-main,
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root :is(
+  app-cambiarpassword,
+  app-recuperar-password,
+  app-registrar-user
+) .auth-card {
+  padding-bottom: calc(
+    var(--ios-keyboard-height, 0px) + env(safe-area-inset-bottom, 0px) + 24px
+  ) !important;
+}
+
+/* V270: desplazamiento corto y estable en Login y Crear cuenta. */
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root :is(
+  app-login-user .bebote-login-screen,
+  app-registrar-user .auth-screen
+) {
+  overflow-anchor: none !important;
+  overscroll-behavior-y: none !important;
+}
+
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root :is(
+  app-login-user,
+  app-registrar-user
+) .field :is(input, textarea, select) {
+  scroll-margin-top: 16px !important;
+  scroll-margin-bottom: 18px !important;
+}
+
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-login-user .bebote-login-main,
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-registrar-user .auth-card {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(56px, 12vh, 110px)) !important;
+}
+
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-cuenta.setup-keyboard-open .setup-overlay {
+  height: var(--app-height) !important;
+  min-height: 0 !important;
+  max-height: var(--app-height) !important;
+}
+
+html.ios-viewport-v250.ios-keyboard-open-v250 body app-root app-cuenta.setup-keyboard-open .setup-sheet {
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  overflow-y: auto !important;
+  scroll-padding-bottom: calc(var(--ios-keyboard-height, 0px) + 24px) !important;
+  padding-bottom: calc(
+    var(--ios-keyboard-height, 0px) + env(safe-area-inset-bottom, 0px) + 5cqw
+  ) !important;
+}

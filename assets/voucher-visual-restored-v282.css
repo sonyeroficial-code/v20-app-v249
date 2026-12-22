@@ -1,0 +1,80 @@
+/* V282: restaura los detalles visuales aprobados del voucher. */
+app-yapeo,
+app-yapeo-editado {
+  background: #660185 !important;
+}
+
+app-yapeo #recibo-padre.father,
+app-yapeo-editado #recibo-padre.father,
+app-yapeo-editado .father {
+  background: #660185 !important;
+  background-image: none !important;
+}
+
+app-yapeo #recibo-card,
+app-yapeo-editado #recibo-card {
+  font-family: Roboto, Arial, sans-serif !important;
+}
+
+app-yapeo #recibo-card .yapeaste,
+app-yapeo-editado #recibo-card .yapeaste {
+  color: #884a92 !important;
+}
+
+app-yapeo #recibo-card .compartir img,
+app-yapeo-editado #recibo-card .compartir img {
+  width: 4vw !important;
+  height: 4vw !important;
+}
+
+app-yapeo #recibo-card .compartir h3,
+app-yapeo-editado #recibo-card .compartir h3 {
+  font-size: 3.8vw !important;
+  padding-left: 1.3vw !important;
+}
+
+app-yapeo .paraServicios .transfp,
+app-yapeo-editado .paraServicios .transfp {
+  background-color: rgba(0, 0, 0, 0.20) !important;
+  padding: 3.3vw !important;
+  border-radius: 4vw !important;
+}
+
+app-yapeo .paraServicios .moreyape,
+app-yapeo-editado .paraServicios .moreyape {
+  font-size: 4.5vw !important;
+  font-weight: 700 !important;
+}
+
+app-yapeo .paraServicios .nuevo,
+app-yapeo-editado .paraServicios .nuevo {
+  background-color: #f2b000 !important;
+  border-radius: 1.4vw !important;
+  padding: 0.65vw 1.5vw !important;
+  margin-left: 1.3vw !important;
+}
+
+app-yapeo .paraServicios .nuevo h3,
+app-yapeo-editado .paraServicios .nuevo h3 {
+  color: #000 !important;
+  font-size: 2.5vw !important;
+  font-weight: 700 !important;
+}
+
+app-yapeo #recibo-padre > .inicioCom,
+app-yapeo #recibo-padre > #inicioCom-btn,
+app-yapeo-editado #recibo-padre > .inicioCom,
+app-yapeo-editado #recibo-padre > #inicioCom-btn {
+  background-color: #8d3d9b !important;
+}
+
+app-yapeo #recibo-padre .movimiento-voucher-logo .yape-logo-overlay,
+app-yapeo-editado #recibo-padre .movimiento-voucher-logo .yape-logo-overlay {
+  left: 10vw !important;
+}
+
+app-yapeo #recibo-padre .movimiento-voucher-logo .yape-logo-overlay img,
+app-yapeo-editado #recibo-padre .movimiento-voucher-logo .yape-logo-overlay img {
+  width: 11vw !important;
+  height: auto !important;
+}

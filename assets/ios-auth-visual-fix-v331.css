@@ -1,0 +1,58 @@
+/* V331: continuidad visual de las pantallas de acceso en iPhone.
+ * Solo se activa cuando ios-viewport-fix detecta iOS; Android no cambia.
+ */
+html.ios-viewport-v250 body app-root :is(
+  app-login-user .bebote-login-header,
+  app-cambiarpassword .auth-hero,
+  app-recuperar-password .auth-hero,
+  app-registrar-user .auth-hero
+) {
+  background: linear-gradient(
+    180deg,
+    #5b0a68 0%,
+    #751184 48%,
+    #64096f 100%
+  ) !important;
+}
+
+/*
+ * En iPhone el safe-area superior desplaza el billete. La altura anterior no
+ * incluía ese espacio y la tarjeta blanca cortaba la parte inferior.
+ */
+html.ios-viewport-v250 body app-root :is(
+  app-cambiarpassword,
+  app-recuperar-password,
+  app-registrar-user
+) .auth-hero {
+  min-height: calc(env(safe-area-inset-top, 0px) + 54.5cqw) !important;
+}
+
+/* Mantiene visible el billete completo antes del inicio de la tarjeta blanca. */
+html.ios-viewport-v250 body app-root :is(
+  app-cambiarpassword,
+  app-recuperar-password,
+  app-registrar-user
+) .auth-hero::after {
+  top: calc(env(safe-area-inset-top, 0px) + 13.2cqw) !important;
+  width: 92cqw !important;
+  aspect-ratio: 2.3 / 1 !important;
+}
+
+html.ios-viewport-v250 body app-root :is(
+  app-login-user,
+  app-cambiarpassword,
+  app-recuperar-password,
+  app-registrar-user
+) {
+  background-color: #5b0a68 !important;
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  html.ios-viewport-v250 body app-root :is(
+    app-cambiarpassword,
+    app-recuperar-password,
+    app-registrar-user
+  ) .auth-hero {
+    min-height: calc(env(safe-area-inset-top, 0px) + 47cqw) !important;
+  }
+}

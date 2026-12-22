@@ -1,0 +1,93 @@
+/* V248 — Cambio, registro y recuperación con el mismo escenario del login. */
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-screen {
+  background: #fff !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero {
+  min-height: 54.5cqw !important;
+  padding-bottom: 0 !important;
+  color: #fff !important;
+  background: linear-gradient(145deg, #51065e 0%, #751184 52%, #64096f 100%) !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero::before {
+  color: #fff !important;
+  text-shadow: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero::after {
+  top: calc(env(safe-area-inset-top, 0px) + 13.2cqw) !important;
+  width: 92cqw !important;
+  aspect-ratio: 2.3 / 1 !important;
+  filter: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-topbar {
+  grid-template-columns: clamp(34px, 8cqw, 40px) minmax(0, 1fr) clamp(34px, 8cqw, 40px) !important;
+  gap: 2cqw !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-icon-button {
+  justify-self: start !important;
+  width: clamp(34px, 8cqw, 40px) !important;
+  height: clamp(34px, 8cqw, 40px) !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-icon-button svg {
+  width: clamp(18px, 4.5cqw, 22px) !important;
+  height: clamp(18px, 4.5cqw, 22px) !important;
+  stroke-width: 2.15 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-card {
+  z-index: 3 !important;
+  margin-top: -1px !important;
+  padding-top: 3.8cqw !important;
+  border-radius: 6.2cqw 6.2cqw 0 0 !important;
+  background: #fff !important;
+  box-shadow: 0 -7px 20px rgba(45, 5, 54, .09) !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-heading {
+  margin-bottom: 3.1cqw !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-title {
+  font-size: clamp(27px, 7.7cqw, 35px) !important;
+  line-height: 1.05 !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-subtitle {
+  margin-top: 1.6cqw !important;
+  font-size: clamp(11px, 3cqw, 13px) !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-submit {
+  padding-inline: 20px !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-submit > .auth-submit-arrow {
+  display: none !important;
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero {
+    min-height: 185px !important;
+  }
+
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-hero::after {
+    top: calc(env(safe-area-inset-top, 0px) + 48px) !important;
+    width: min(62%, 430px) !important;
+  }
+
+  body app-root :is(app-cambiarpassword, app-recuperar-password, app-registrar-user) .auth-card {
+    padding-top: 12px !important;
+    border-radius: 20px 20px 0 0 !important;
+  }
+}

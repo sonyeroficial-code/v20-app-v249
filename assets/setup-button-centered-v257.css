@@ -1,0 +1,16 @@
+/* V257 — Botón principal limpio, sin bloque turquesa ni flecha. */
+body app-root app-cuenta .setup-submit {
+  justify-content: center !important;
+  padding-inline: 4.4cqw !important;
+  text-align: center !important;
+}
+
+body app-root app-cuenta .setup-submit-arrow {
+  display: none !important;
+}
+
+body app-root app-cuenta .setup-submit > span:not(.setup-spinner) {
+  width: auto !important;
+  margin: 0 !important;
+  text-align: center !important;
+}

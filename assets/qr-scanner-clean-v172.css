@@ -1,0 +1,196 @@
+/* Escáner responsive V192: conserva la misma escala proporcional por ancho del Home. */
+app-qrcode {
+  position: fixed !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-width: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background: radial-gradient(circle at 50% 38%, #5f5363 0, #332a37 42%, #211b24 100%) !important;
+}
+
+app-qrcode .qr-page,
+app-qrcode .qr-preview {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-width: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  background: radial-gradient(circle at 50% 38%, #5f5363 0, #332a37 42%, #211b24 100%) !important;
+}
+
+app-qrcode .father {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+}
+
+app-qrcode .camera {
+  position: absolute !important;
+  top: 32% !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: 50% !important;
+  width: 48vw !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  transform: translateX(-50%) !important;
+  pointer-events: none !important;
+}
+
+app-qrcode .camera::before {
+  content: "";
+  display: block;
+  width: 48vw;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 2.4vw;
+  background: transparent;
+}
+
+app-qrcode .camera > span {
+  width: 92vw !important;
+  margin-top: 4.2vw !important;
+  color: #fff !important;
+  font: 600 4vw/1.25 Roboto, Arial, sans-serif !important;
+  text-align: center !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .55) !important;
+}
+
+app-qrcode .linterna {
+  position: fixed !important;
+  right: auto !important;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 15.8vh) !important;
+  left: 50% !important;
+  z-index: 6 !important;
+  min-width: 37vw !important;
+  min-height: 12vw !important;
+  margin: 0 !important;
+  padding: 0 5vw !important;
+  transform: translateX(-50%) !important;
+  border: 1px solid rgba(60, 50, 80, .18) !important;
+  border-radius: 2vw !important;
+  color: #6f687d !important;
+  background: #fff !important;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .16) !important;
+  font: 600 4vw/1 Roboto, Arial, sans-serif !important;
+  white-space: nowrap !important;
+  pointer-events: auto !important;
+}
+
+app-qrcode .footer {
+  position: fixed !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  z-index: 5 !important;
+  width: 100% !important;
+  padding: 0 3.6vw calc(env(safe-area-inset-bottom, 0px) + 3.6vw) !important;
+  box-sizing: border-box !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  pointer-events: auto !important;
+}
+
+app-qrcode .qrfoption {
+  width: 100% !important;
+  min-height: 14.5vw !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 2vw !important;
+  color: #111 !important;
+  background: #fff !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18) !important;
+}
+
+app-qrcode .btnopt {
+  min-height: inherit !important;
+  padding: 0 5vw !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 4vw !important;
+}
+
+app-qrcode .upload-icon {
+  width: 8vw !important;
+  height: 8vw !important;
+  flex: 0 0 8vw !important;
+  background-size: 7vw !important;
+}
+
+app-qrcode .h3donarnombre1 {
+  color: #111 !important;
+  font: 700 4.3vw/1.2 Roboto, Arial, sans-serif !important;
+  text-align: left !important;
+}
+
+app-qrcode .close {
+  position: absolute !important;
+  top: calc(env(safe-area-inset-top, 0px) + 3.6vw) !important;
+  right: max(3.6vw, env(safe-area-inset-right, 0px)) !important;
+  z-index: 8 !important;
+  width: 12vw !important;
+  height: 12vw !important;
+  border-radius: 50% !important;
+  background-color: rgba(0, 0, 0, .18) !important;
+  background-size: 6vw !important;
+  pointer-events: auto !important;
+}
+
+app-qrcode .qrerr-overlay,
+app-qrcode .camera-starting {
+  display: none !important;
+}
+
+app-qrcode .qr-loading {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1200 !important;
+  display: block !important;
+}
+
+app-qrcode .qr-loading app-preload,
+app-qrcode .qr-loading .entrance,
+app-qrcode .qr-loading .father {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1200 !important;
+}
+
+/* Los avisos manuales se ven discretos; los datos reales conservan su estilo. */
+app-monto .nombre::placeholder {
+  color: #c9c9c9 !important;
+  opacity: 1 !important;
+  font-size: 4.2vw !important;
+  font-weight: 400 !important;
+}
+
+app-monto .numero::placeholder {
+  color: #cccccc !important;
+  opacity: 1 !important;
+  font-size: 3.2vw !important;
+  font-weight: 400 !important;
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  app-qrcode .camera { top: 15% !important; width: min(31vh, 260px) !important; }
+  app-qrcode .camera::before { width: min(31vh, 260px) !important; }
+  app-qrcode .camera > span { margin-top: 9px !important; font-size: 14px !important; }
+  app-qrcode .linterna { bottom: 22px !important; left: 30% !important; min-width: 180px !important; min-height: 48px !important; padding: 0 18px !important; }
+  app-qrcode .footer { right: 14px !important; bottom: 14px !important; left: auto !important; width: 42% !important; padding: 0 !important; }
+  app-qrcode .qrfoption { min-height: 54px !important; }
+}

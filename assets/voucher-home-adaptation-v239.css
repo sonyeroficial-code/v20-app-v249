@@ -1,0 +1,86 @@
+app-yapeo,
+app-yapeo-editado{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  background:#4a1972!important;
+}
+
+app-yapeo #recibo-padre.father,
+app-yapeo-editado #recibo-padre.father{
+  width:100%!important;
+  height:100vh!important;
+  height:var(--app-height,100dvh)!important;
+  min-height:0!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:none!important;
+  -webkit-overflow-scrolling:touch!important;
+  scroll-behavior:smooth!important;
+  padding-top:env(safe-area-inset-top,0px)!important;
+  padding-right:env(safe-area-inset-right,0px)!important;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),10px)!important;
+  padding-left:env(safe-area-inset-left,0px)!important;
+}
+
+app-yapeo .nombre,
+app-yapeo-editado .nombre{
+  width:100%!important;
+  min-width:0!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  line-height:1.12!important;
+}
+
+app-yapeo.voucher-ios #recibo-padre.father,
+app-yapeo-editado.voucher-ios #recibo-padre.father{
+  padding-bottom:max(env(safe-area-inset-bottom,0px),14px)!important;
+}
+
+/* V334: separación corta bajo la barra superior del iPhone. */
+html.ios-viewport-v250 app-yapeo #recibo-padre.father,
+html.ios-viewport-v250 app-yapeo-editado #recibo-padre.father{
+  padding-top:calc(env(safe-area-inset-top,0px) + 2.5vw)!important;
+}
+
+/* En iPhone la X debe quedar debajo del reloj/isla dinámica. */
+app-yapeo.voucher-ios #recibo-padre > .inicioCom,
+app-yapeo.voucher-ios #recibo-padre > #inicioCom-btn,
+html.ios-viewport-v250 app-yapeo #recibo-padre > .inicioCom,
+html.ios-viewport-v250 app-yapeo #recibo-padre > #inicioCom-btn,
+html.ios-viewport-v250 app-yapeo-editado #recibo-padre > .inicioCom,
+html.ios-viewport-v250 app-yapeo-editado #recibo-padre > #inicioCom-btn{
+  top:calc(max(env(safe-area-inset-top,0px),5.5vw) + 2.5vw)!important;
+  right:max(env(safe-area-inset-right,0px),0px)!important;
+  z-index:10!important;
+}
+
+app-yapeo.voucher-short .personaje-banner,
+app-yapeo-editado.voucher-short .personaje-banner{
+  min-height:48vw!important;
+}
+
+app-yapeo.voucher-short .yapeaste-sup,
+app-yapeo-editado.voucher-short .yapeaste-sup{
+  margin-bottom:2vw!important;
+}
+
+app-yapeo.voucher-short .paraFecha,
+app-yapeo-editado.voucher-short .paraFecha{
+  padding-top:2vw!important;
+  padding-bottom:3vw!important;
+}
+
+app-yapeo.voucher-narrow .nombre,
+app-yapeo-editado.voucher-narrow .nombre{
+  font-size:5.2vw!important;
+}
+
+@media (prefers-reduced-motion:reduce){
+  app-yapeo #recibo-padre.father,
+  app-yapeo-editado #recibo-padre.father{scroll-behavior:auto!important}
+}
