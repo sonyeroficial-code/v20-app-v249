@@ -17006,6 +17006,20 @@ var Ut = new Map(),
           (this.imagenRetinaSeleccionada = this.receiptFallbacks[0]),
           (this.bannerAdLoaded = !1),
           (this.lottieAnims = []),
+          (this.confettiAnim = null),
+          (this.checkAnim = null),
+          (this.checkLoading = !1),
+          (this.animationInitTimer = null),
+          (this.confettiGuardTimer = null),
+          (this.confettiRaf = null),
+          (this.animationsDestroyed = !1),
+          (this.isAndroidConfetti = /Android/i.test(navigator.userAgent)),
+          (this.resumeCheckAnimation = () => {
+            !document.hidden &&
+              this.checkAnim &&
+              (this.checkAnim.play(),
+              requestAnimationFrame(() => this.checkAnim?.play()));
+          }),
           (this.blockContext = (l) => {
             l.target?.closest(".personaje-banner") && l.preventDefault();
           }),
@@ -17031,13 +17045,115 @@ var Ut = new Map(),
         return i.then((s) => JSON.parse(s));
       }
       ngAfterViewInit() {
-        (setTimeout(() => this.initAnimations(), 300),
+        ((this.animationInitTimer = setTimeout(
+          () => this.initAnimations(),
+          300,
+        )),
+          document.addEventListener(
+            "visibilitychange",
+            this.resumeCheckAnimation,
+          ),
+          window.addEventListener("pageshow", this.resumeCheckAnimation),
           document.addEventListener("contextmenu", this.blockContext));
       }
       ngOnDestroy() {
-        (this.lottieAnims.forEach((r) => r.destroy()),
+        ((this.animationsDestroyed = !0),
+          this.animationInitTimer && clearTimeout(this.animationInitTimer),
+          this.confettiGuardTimer && clearTimeout(this.confettiGuardTimer),
+          this.confettiRaf && cancelAnimationFrame(this.confettiRaf),
+          this.lottieAnims.forEach((r) => r.destroy()),
           (this.lottieAnims = []),
+          (this.confettiAnim = null),
+          (this.checkAnim = null),
+          document.removeEventListener(
+            "visibilitychange",
+            this.resumeCheckAnimation,
+          ),
+          window.removeEventListener("pageshow", this.resumeCheckAnimation),
           document.removeEventListener("contextmenu", this.blockContext));
+      }
+      removeLottieAnimation(r) {
+        r &&
+          ((this.lottieAnims = this.lottieAnims.filter((i) => i !== r)),
+          r.destroy());
+      }
+      finishConfetti(r = !1) {
+        if (this.animationsDestroyed) return;
+        (this.confettiGuardTimer && clearTimeout(this.confettiGuardTimer),
+          (this.confettiGuardTimer = null),
+          this.confettiRaf && cancelAnimationFrame(this.confettiRaf),
+          (this.confettiRaf = null));
+        let i = this.confettiAnim;
+        ((this.confettiAnim = null),
+          this.removeLottieAnimation(i),
+          r &&
+            requestAnimationFrame(() =>
+              requestAnimationFrame(() => this.startCheckAnimation()),
+            ));
+      }
+      playAndroidConfetti(r, i) {
+        if (this.animationsDestroyed || this.confettiAnim !== r) return;
+        (this.confettiGuardTimer && clearTimeout(this.confettiGuardTimer),
+          (this.confettiGuardTimer = null));
+        let s = Number(i.fr) || 40,
+          n = Number(i.ip) || 0,
+          a = Number(i.op) || n + 1,
+          l = Math.max(250, ((a - n) / s) * 1e3),
+          o = 1e3 / 30,
+          h = performance.now(),
+          d = -o;
+        r.goToAndStop(n, !0);
+        let C = (p) => {
+          if (this.animationsDestroyed || this.confettiAnim !== r) return;
+          let b = p - h;
+          if (b - d >= o || b >= l) {
+            d = b;
+            let g = Math.min(1, b / l),
+              y = n + (a - n - 1) * g;
+            r.goToAndStop(y, !0);
+          }
+          b < l
+            ? (this.confettiRaf = requestAnimationFrame(C))
+            : this.finishConfetti(!0);
+        };
+        ((this.confettiRaf = requestAnimationFrame(C)),
+          (this.confettiGuardTimer = setTimeout(
+            () => this.finishConfetti(!0),
+            l + 700,
+          )));
+      }
+      startCheckAnimation() {
+        if (
+          this.animationsDestroyed ||
+          this.checkAnim ||
+          this.checkLoading
+        )
+          return;
+        let r = document.getElementById("check-container");
+        if (!r) return;
+        ((this.checkLoading = !0),
+          (r.innerHTML = ""),
+          this.loadProtectedLottie(
+            "assets/baucher/animaciones/check-logo-baucher.dat",
+          )
+            .then((i) => {
+              if (this.animationsDestroyed) return;
+              let s = Dt.default.loadAnimation({
+                container: r,
+                renderer: "svg",
+                loop: !0,
+                autoplay: !0,
+                animationData: i,
+              });
+              ((this.checkAnim = s),
+                this.lottieAnims.push(s),
+                s.setSubframe?.(!0),
+                s.play());
+            })
+            .catch(() => {})
+            .finally(() => {
+              this.checkLoading = !1;
+            }));
       }
       initAnimations() {
         let r = document.getElementById("lottie-container");
@@ -17047,45 +17163,45 @@ var Ut = new Map(),
             "assets/baucher/animaciones/confetti-yape.dat",
           )
             .then((s) => {
-              this.lottieAnims.push(
-                Dt.default.loadAnimation({
-                  container: r,
-                  renderer: "canvas",
-                  loop: !1,
-                  autoplay: !0,
-                  animationData: s,
-                  rendererSettings: {
-                    clearCanvas: !0,
-                    preserveAspectRatio: "xMidYMid slice",
-                  },
-                }),
-              );
+              if (this.animationsDestroyed) return;
+              let n = Dt.default.loadAnimation({
+                container: r,
+                renderer: "canvas",
+                loop: !1,
+                autoplay: !this.isAndroidConfetti,
+                animationData: s,
+                rendererSettings: {
+                  clearCanvas: !0,
+                  preserveAspectRatio: "xMidYMid slice",
+                  dpr: this.isAndroidConfetti
+                    ? 1
+                    : window.devicePixelRatio || 1,
+                },
+              });
+              ((this.confettiAnim = n),
+                this.lottieAnims.push(n),
+                this.isAndroidConfetti
+                  ? ((this.confettiGuardTimer = setTimeout(
+                      () => this.finishConfetti(!0),
+                      5e3,
+                    )),
+                    n.addEventListener("DOMLoaded", () =>
+                      this.playAndroidConfetti(n, s),
+                    ))
+                  : n.addEventListener("complete", () =>
+                      this.finishConfetti(!1),
+                    ));
             })
             .catch(() => {
-              ((r.style.backgroundImage =
-                "url(/assets/pantallas/voucher/animaciones/AnimationYape.gif)"),
-                (r.style.backgroundPosition = "center top"),
-                (r.style.backgroundRepeat = "no-repeat"),
-                (r.style.backgroundSize = "cover"));
+              this.isAndroidConfetti
+                ? this.startCheckAnimation()
+                : ((r.style.backgroundImage =
+                    "url(/assets/pantallas/voucher/animaciones/AnimationYape.gif)"),
+                  (r.style.backgroundPosition = "center top"),
+                  (r.style.backgroundRepeat = "no-repeat"),
+                  (r.style.backgroundSize = "cover"));
             }));
-        let i = document.getElementById("check-container");
-        i &&
-          ((i.innerHTML = ""),
-          this.loadProtectedLottie(
-            "assets/baucher/animaciones/check-logo-baucher.dat",
-          )
-            .then((s) => {
-              this.lottieAnims.push(
-                Dt.default.loadAnimation({
-                  container: i,
-                  renderer: "svg",
-                  loop: !0,
-                  autoplay: !0,
-                  animationData: s,
-                }),
-              );
-            })
-            .catch(() => {}));
+        (!this.isAndroidConfetti || !r) && this.startCheckAnimation();
       }
       get telefonoFormateado() {
         let r = (this.numeroMostrar || "").toString().trim();

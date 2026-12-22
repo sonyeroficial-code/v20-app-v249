@@ -1,4 +1,4 @@
-V50 — DETECCIÓN QR REAL EN CÁMARA IPHONE (BUILD 339, BASE V338)
+V51 — CONFETI Y CHECK FLUIDOS EN ANDROID (BUILD 340, BASE V339)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,7 +18,7 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 339 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 340 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
@@ -38,8 +38,11 @@ IMPORTANTE
   superior en las pantallas de acceso.
 - En Cambiar clave, Recuperar clave y Crear cuenta, la altura del encabezado
   incluye el área segura del iPhone para que el billete no quede recortado.
-- Los ajustes visuales de este BUILD se activan solo en iOS; Android conserva
-  exactamente su adaptación anterior.
+- En Android, el confeti del voucher conserva el mismo diseño, pero se reproduce
+  a un máximo de 30 FPS y usa una resolución interna adecuada para su recurso.
+- Al terminar el confeti en Android se destruye y libera antes de iniciar el
+  check; el check continúa en bucle y se reactiva al volver a la aplicación.
+- iPhone conserva el comportamiento visual aprobado de la versión anterior.
 - En Herramientas, Mi cuenta y Primera configuración, el área de la hora y la
   isla dinámica usa fondo blanco con indicadores oscuros, igual que la pantalla.
 - En las pantallas moradas, iPhone conserva el fondo morado y los indicadores
