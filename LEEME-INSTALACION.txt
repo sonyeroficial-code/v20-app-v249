@@ -1,4 +1,4 @@
-V57 — SVG YAPE ESTÁTICO AL COMPARTIR (BUILD 346, BASE V345)
+V58 — SVG YAPE DIBUJADO AL COMPARTIR (BUILD 347, BASE V346)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,7 +18,7 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 346 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 347 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
@@ -64,6 +64,10 @@ IMPORTANTE
   comprobante de Movimientos; no se usa una animación como logo.
 - Al compartir, se elimina el check únicamente de la copia y se muestra el SVG
   ya cargado. El check real de Android y iPhone permanece intacto y animado.
+- Para evitar que Android omita el SVG al capturar el HTML, el logo se dibuja
+  directamente sobre el canvas PNG final, usando el mismo LogoYape.svg.
+- El logo se coloca con la misma posición y ancho de 12vw que el comprobante
+  compartido desde Movimientos; no depende de Lottie ni de otra animación.
 - iPhone conserva el comportamiento visual aprobado de la versión anterior.
 - En Herramientas, Mi cuenta y Primera configuración, el área de la hora y la
   isla dinámica usa fondo blanco con indicadores oscuros, igual que la pantalla.

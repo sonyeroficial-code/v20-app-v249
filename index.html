@@ -56,8 +56,8 @@
       }
       localStorage.removeItem('v20-device-profile-ready');
 
-      /* V346: SVG Yape estático y precargado para compartir. */
-      var appBuild = '346';
+      /* V347: SVG Yape dibujado directamente en la imagen compartida. */
+      var appBuild = '347';
       try {
         if (localStorage.getItem('bebote-app-build') !== appBuild) {
           localStorage.setItem('bebote-app-build', appBuild);
@@ -66,7 +66,7 @@
 
       if (!('serviceWorker' in navigator)) return;
       try {
-        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=346', {
+        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=347', {
           scope: '/',
           updateViaCache: 'none'
         });
@@ -103,7 +103,7 @@
     <link rel="icon" href="data:,">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#742284">
-    <script src="/assets/ios-screen-background-v274.js?v=346"></script>
+    <script src="/assets/ios-screen-background-v274.js?v=347"></script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="/assets/icons/Icon.png">
@@ -255,10 +255,10 @@
 <script src="/assets/company-name-format-v239.js?v=239" type="module"></script>
 <script src="/assets/email-receipts-v267.js?v=267"></script>
 <script type="module">
-  import('/assets/ios-qr-live-engine-v339.js?v=346')
+  import('/assets/ios-qr-live-engine-v339.js?v=347')
     .catch(function () { return null; })
     .then(function () {
-      return import('/main-V238-ADAPTACION-EMPRESAS.js?v=346');
+      return import('/main-V238-ADAPTACION-EMPRESAS.js?v=347');
     });
 </script>
 </body>

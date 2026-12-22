@@ -17857,7 +17857,8 @@ var Ut = new Map(),
                 C &&
                   (C.style.cssText = `position:absolute;top:${0.12 * s}px;left:${0.08 * s}px;z-index:99;display:block;`),
                 p &&
-                  (p.style.cssText = `display:block;width:${0.15 * s}px;height:auto;opacity:1;pointer-events:none;`));
+                  (p.style.cssText =
+                    "display:none;width:0;height:0;opacity:0;pointer-events:none;"));
             }
             n.appendChild(h);
           } else {
@@ -17883,6 +17884,20 @@ var Ut = new Map(),
               backgroundColor: null,
               logging: !1,
             });
+            if (!this.voucher) {
+              let m = n.querySelector(".share-logo-yape"),
+                f = h.getContext("2d");
+              if (m && f)
+                try {
+                  m.decode && (yield m.decode().catch(() => {}));
+                  let v = h.width / s,
+                    x = 0.08 * s * v,
+                    S = 0.12 * s * v,
+                    w = 0.12 * s * v,
+                    k = w * (272 / 214);
+                  f.drawImage(m, x, S, w, k);
+                } catch {}
+            }
             document.body.contains(n) && document.body.removeChild(n);
             let d = h.toDataURL("image/png", 0.92),
               C = yield (yield fetch(d)).blob(),
