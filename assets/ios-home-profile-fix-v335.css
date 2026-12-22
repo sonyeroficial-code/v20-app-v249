@@ -1,4 +1,0 @@
-/* V335: separación corta del Home bajo la barra superior de iPhone. */
-html.ios-viewport-v250 body app-root app-home .homehead {
-  padding-top: calc(env(safe-area-inset-top, 0px) + 3.5vw) !important;
-}

@@ -1,0 +1,3 @@
+/* V336: el buscador ya incluye el área segura de iPhone.
+   No se agrega otro padding al contenedor porque duplicaba el espacio
+   bajo la isla dinámica. */

@@ -1,4 +1,4 @@
-V46 — HOME Y PERFIL IPHONE + OFFLINE SEGURO (BUILD 335, BASE V334)
+V47 — HOME IPHONE CORREGIDO + PERFIL BLANCO (BUILD 336, BASE V335)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,7 +18,7 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 335 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 336 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
@@ -46,8 +46,8 @@ IMPORTANTE
   claros; el estilo de la barra superior cambia según el color de cada pantalla.
 - El voucher en iPhone comienza 2.5vw más abajo de la zona segura para evitar
   que el billete y el botón de cierre se mezclen con el difuminado superior.
-- El encabezado del Home baja 2.5vw adicionales en iPhone para separar la barra
-  de búsqueda y los accesos de la isla dinámica.
+- El Home usa una sola vez el área segura de iPhone; así la barra de búsqueda
+  queda debajo de la isla dinámica sin dejar un espacio morado excesivo.
 - Al abrir Mi Perfil desde el Home, la barra superior cambia a blanco con
   indicadores oscuros; al cerrarlo vuelve automáticamente al morado del Home.
 - Los trabajadores y módulos antiguos que ya no utiliza la app no vienen en
