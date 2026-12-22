@@ -56,8 +56,8 @@
       }
       localStorage.removeItem('v20-device-profile-ready');
 
-      /* V337: barra superior usa el color real de Recargas y Pagar Servicio. */
-      var appBuild = '337';
+      /* V338: lector QR de cámara compatible con iPhone. */
+      var appBuild = '338';
       try {
         if (localStorage.getItem('bebote-app-build') !== appBuild) {
           localStorage.setItem('bebote-app-build', appBuild);
@@ -66,7 +66,7 @@
 
       if (!('serviceWorker' in navigator)) return;
       try {
-        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=337', {
+        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=338', {
           scope: '/',
           updateViaCache: 'none'
         });
@@ -103,7 +103,7 @@
     <link rel="icon" href="data:,">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#742284">
-    <script src="/assets/ios-screen-background-v274.js?v=337"></script>
+    <script src="/assets/ios-screen-background-v274.js?v=338"></script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="/assets/icons/Icon.png">
@@ -252,8 +252,9 @@
 <script src="/assets/login-error-in-submit-v323.js?v=323"></script>
 <script src="/assets/register-error-in-submit-v324.js?v=324"></script>
 <script src="/assets/qr-save-iphone-scanner-v272.js?v=272"></script>
+<script src="/assets/ios-qr-live-engine-v338.js?v=338" type="module"></script>
 <script src="/assets/company-name-format-v239.js?v=239" type="module"></script>
 <script src="/assets/email-receipts-v267.js?v=267"></script>
-<script src="/main-V238-ADAPTACION-EMPRESAS.js?v=330" type="module"></script>
+<script src="/main-V238-ADAPTACION-EMPRESAS.js?v=338" type="module"></script>
 </body>
 </html>
