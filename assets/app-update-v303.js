@@ -2,7 +2,7 @@
   'use strict';
 
   var CURRENT_VERSION = 'V10';
-  var CURRENT_BUILD = 345;
+  var CURRENT_BUILD = 346;
   var VERSION_URL = '/assets/app-version.json';
   var checking = false;
   var overlay = null;

@@ -1,4 +1,4 @@
-V56 — CHECK ORIGINAL EN IPHONE (BUILD 345, BASE V344)
+V57 — SVG YAPE ESTÁTICO AL COMPARTIR (BUILD 346, BASE V345)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,7 +18,7 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 345 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 346 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
@@ -60,6 +60,10 @@ IMPORTANTE
   de 300 ms; la carga del billete ya no puede adelantarlos ni alterar su ritmo.
 - La sincronización del billete con el inicio de las animaciones queda limitada
   exclusivamente a Android, donde sí mejora la fluidez de entrada al voucher.
+- El yapeo nuevo precarga oculto el mismo /assets/LogoYape.svg que ya utiliza el
+  comprobante de Movimientos; no se usa una animación como logo.
+- Al compartir, se elimina el check únicamente de la copia y se muestra el SVG
+  ya cargado. El check real de Android y iPhone permanece intacto y animado.
 - iPhone conserva el comportamiento visual aprobado de la versión anterior.
 - En Herramientas, Mi cuenta y Primera configuración, el área de la hora y la
   isla dinámica usa fondo blanco con indicadores oscuros, igual que la pantalla.

@@ -16412,6 +16412,7 @@ function ne(t, e) {
       X(2, "div", 15),
       B(3, "div", 16),
       X(4, "div", 18),
+      X(5, "img", 89),
       G()());
   }
   if (t & 2) {
@@ -17850,14 +17851,13 @@ var Ut = new Map(),
               (d && ((d.style.opacity = "1"), (d.style.transition = "none")),
               !this.voucher)
             ) {
-              h.querySelector(".yape-logo-overlay")?.remove();
-              let C = document.createElement("img");
-              ((C.src = "/assets/LogoYape.svg"),
-                (C.alt = "Yape"),
-                (C.width = 214),
-                (C.height = 272),
-                (C.style.cssText = `position:absolute;top:${0.12 * s}px;left:${0.08 * s}px;width:${0.15 * s}px;height:auto;display:block;opacity:1;z-index:99;pointer-events:none;`),
-                h.appendChild(C));
+              let C = h.querySelector(".yape-logo-overlay"),
+                p = h.querySelector(".share-logo-yape");
+              (C?.querySelector("#check-container")?.remove(),
+                C &&
+                  (C.style.cssText = `position:absolute;top:${0.12 * s}px;left:${0.08 * s}px;z-index:99;display:block;`),
+                p &&
+                  (p.style.cssText = `display:block;width:${0.15 * s}px;height:auto;opacity:1;pointer-events:none;`));
             }
             n.appendChild(h);
           } else {
@@ -18362,11 +18362,22 @@ var Ut = new Map(),
               3,
               "click",
             ],
+            [
+              "src",
+              "/assets/LogoYape.svg",
+              "alt",
+              "Yape",
+              1,
+              "share-logo-yape",
+              2,
+              "display",
+              "none",
+            ],
           ],
           template: function (i, s) {
             (i & 1 &&
               (B(0, "div", 0),
-              it(1, se, 5, 6, "div", 1)(2, ne, 5, 6, "div", 1)(
+              it(1, se, 5, 6, "div", 1)(2, ne, 6, 6, "div", 1)(
                 3,
                 le,
                 3,
