@@ -1,4 +1,4 @@
-V51 — CONFETI Y CHECK FLUIDOS EN ANDROID (BUILD 340, BASE V339)
+V52 — FPS AUTOMÁTICO Y CHECK ANTICIPADO (BUILD 341, BASE V340)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,7 +18,7 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 340 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 341 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
@@ -38,10 +38,12 @@ IMPORTANTE
   superior en las pantallas de acceso.
 - En Cambiar clave, Recuperar clave y Crear cuenta, la altura del encabezado
   incluye el área segura del iPhone para que el billete no quede recortado.
-- En Android, el confeti del voucher conserva el mismo diseño, pero se reproduce
-  a un máximo de 30 FPS y usa una resolución interna adecuada para su recurso.
-- Al terminar el confeti en Android se destruye y libera antes de iniciar el
-  check; el check continúa en bucle y se reactiva al volver a la aplicación.
+- En Android, la app detecta memoria, núcleos, resolución y rendimiento real
+  para elegir automáticamente 40, 30 o 24 FPS y la resolución interna adecuada.
+- Si detecta cuadros perdidos mientras reproduce el confeti, reduce el nivel y
+  guarda el perfil del celular para mantener fluidez en los siguientes yapeos.
+- El check comienza 320 ms antes de terminar el confeti, continúa en bucle y se
+  reactiva al volver a la aplicación; el confeti se destruye al finalizar.
 - iPhone conserva el comportamiento visual aprobado de la versión anterior.
 - En Herramientas, Mi cuenta y Primera configuración, el área de la hora y la
   isla dinámica usa fondo blanco con indicadores oscuros, igual que la pantalla.

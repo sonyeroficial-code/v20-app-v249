@@ -17014,6 +17014,9 @@ var Ut = new Map(),
           (this.confettiRaf = null),
           (this.animationsDestroyed = !1),
           (this.isAndroidConfetti = /Android/i.test(navigator.userAgent)),
+          (this.confettiTargetFps = 30),
+          (this.confettiCanvasDpr = 1),
+          (this.confettiProfileFromStorage = !1),
           (this.resumeCheckAnimation = () => {
             !document.hidden &&
               this.checkAnim &&
@@ -17077,6 +17080,55 @@ var Ut = new Map(),
           ((this.lottieAnims = this.lottieAnims.filter((i) => i !== r)),
           r.destroy());
       }
+      getAndroidConfettiProfile() {
+        let r = "v20-confetti-performance-v1";
+        try {
+          let i = JSON.parse(localStorage.getItem(r) || "null");
+          if (
+            i &&
+            [24, 30, 40].includes(Number(i.fps)) &&
+            Number(i.savedAt) > Date.now() - 6048e5
+          )
+            return (
+              (this.confettiProfileFromStorage = !0),
+              {
+                fps: Number(i.fps),
+                dpr: Math.max(1, Math.min(2, Number(i.dpr) || 1)),
+              }
+            );
+        } catch {}
+        let i = Number(navigator.deviceMemory) || 0,
+          s = Number(navigator.hardwareConcurrency) || 0,
+          n = window.devicePixelRatio || 1,
+          a = Math.max(1, window.innerWidth) *
+            Math.max(1, window.innerHeight) *
+            n *
+            n;
+        return i >= 6 && s >= 6 && a <= 55e5
+          ? { fps: 40, dpr: Math.min(2, n) }
+          : (i >= 4 || i === 0) && s >= 4
+            ? { fps: 30, dpr: Math.min(1.25, n) }
+            : { fps: 24, dpr: 1 };
+      }
+      saveAndroidConfettiProfile(r) {
+        let i = r >= 40 ? 2 : r >= 30 ? 1.25 : 1;
+        ((this.confettiTargetFps = r),
+          (this.confettiCanvasDpr = Math.min(
+            i,
+            window.devicePixelRatio || 1,
+          )));
+        try {
+          localStorage.setItem(
+            "v20-confetti-performance-v1",
+            JSON.stringify({
+              fps: this.confettiTargetFps,
+              dpr: this.confettiCanvasDpr,
+              savedAt: Date.now(),
+            }),
+          );
+          this.confettiProfileFromStorage = !0;
+        } catch {}
+      }
       finishConfetti(r = !1) {
         if (this.animationsDestroyed) return;
         (this.confettiGuardTimer && clearTimeout(this.confettiGuardTimer),
@@ -17086,10 +17138,7 @@ var Ut = new Map(),
         let i = this.confettiAnim;
         ((this.confettiAnim = null),
           this.removeLottieAnimation(i),
-          r &&
-            requestAnimationFrame(() =>
-              requestAnimationFrame(() => this.startCheckAnimation()),
-            ));
+          r && this.startCheckAnimation());
       }
       playAndroidConfetti(r, i) {
         if (this.animationsDestroyed || this.confettiAnim !== r) return;
@@ -17099,24 +17148,55 @@ var Ut = new Map(),
           n = Number(i.ip) || 0,
           a = Number(i.op) || n + 1,
           l = Math.max(250, ((a - n) / s) * 1e3),
-          o = 1e3 / 30,
+          o = 1e3 / this.confettiTargetFps,
           h = performance.now(),
-          d = -o;
+          d = -o,
+          C = h,
+          p = 0,
+          b = 0,
+          g = !1,
+          y = !1;
         r.goToAndStop(n, !0);
-        let C = (p) => {
+        let A = (v) => {
           if (this.animationsDestroyed || this.confettiAnim !== r) return;
-          let b = p - h;
-          if (b - d >= o || b >= l) {
-            d = b;
-            let g = Math.min(1, b / l),
-              y = n + (a - n - 1) * g;
-            r.goToAndStop(y, !0);
+          let x = v - h,
+            S = v - C;
+          if (
+            ((C = v),
+            p++,
+            S > 32 && b++,
+            !g && x >= 450)
+          ) {
+            g = !0;
+            let w = (p * 1e3) / Math.max(1, x),
+              k = b / Math.max(1, p),
+              T = this.confettiTargetFps,
+              E;
+            (T >= 40 && (w < 46 || k > 0.2)
+              ? (T = w < 32 || k > 0.45 ? 24 : 30)
+              : T === 30 && (w < 38 || k > 0.3) && (T = 24),
+              (E = T !== this.confettiTargetFps),
+              E &&
+                ((this.confettiTargetFps = T),
+                (o = 1e3 / T),
+                (d = x)),
+              (E || !this.confettiProfileFromStorage) &&
+                this.saveAndroidConfettiProfile(T));
           }
-          b < l
-            ? (this.confettiRaf = requestAnimationFrame(C))
+          if (!y && x >= l - 320) {
+            ((y = !0), this.startCheckAnimation());
+          }
+          if (x - d >= o || x >= l) {
+            d = x;
+            let w = Math.min(1, x / l),
+              k = n + (a - n - 1) * w;
+            r.goToAndStop(k, !0);
+          }
+          x < l
+            ? (this.confettiRaf = requestAnimationFrame(A))
             : this.finishConfetti(!0);
         };
-        ((this.confettiRaf = requestAnimationFrame(C)),
+        ((this.confettiRaf = requestAnimationFrame(A)),
           (this.confettiGuardTimer = setTimeout(
             () => this.finishConfetti(!0),
             l + 700,
@@ -17157,6 +17237,11 @@ var Ut = new Map(),
       }
       initAnimations() {
         let r = document.getElementById("lottie-container");
+        if (this.isAndroidConfetti) {
+          let i = this.getAndroidConfettiProfile();
+          ((this.confettiTargetFps = i.fps),
+            (this.confettiCanvasDpr = i.dpr));
+        }
         r &&
           ((r.innerHTML = ""),
           this.loadProtectedLottie(
@@ -17174,7 +17259,7 @@ var Ut = new Map(),
                   clearCanvas: !0,
                   preserveAspectRatio: "xMidYMid slice",
                   dpr: this.isAndroidConfetti
-                    ? 1
+                    ? this.confettiCanvasDpr
                     : window.devicePixelRatio || 1,
                 },
               });
