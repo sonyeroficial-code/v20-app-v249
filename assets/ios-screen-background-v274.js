@@ -20,8 +20,8 @@
     "/yapeo": "#660185",
     "/yapeo-editado": "#660185",
     "/cargando": "#660185",
-    "/multiple": "#0d0120",
-    "/cuenta": "#0a0020",
+    "/multiple": "#ffffff",
+    "/cuenta": "#ffffff",
     "/gestionar-email": "#f4eef6",
     "/qrcode": "#000000",
     "/dox": "#120019",
@@ -49,6 +49,8 @@
     "app-registrar-user": "#5b0a68",
     "app-cambiarpassword": "#5b0a68",
     "app-recuperar-password": "#5b0a68",
+    "app-multiple": "#ffffff",
+    "app-cuenta": "#ffffff",
     "app-yapeo": "#660185",
     "app-qrcode": "#000000"
   };
@@ -108,6 +110,16 @@
     return mappedRouteColor(path) || hostColor || "#742284";
   }
 
+  function statusBarStyleFor(color) {
+    var hex = String(color || "").replace("#", "");
+    if (!/^[0-9a-f]{6}$/i.test(hex)) return "black-translucent";
+    var red = parseInt(hex.slice(0, 2), 16);
+    var green = parseInt(hex.slice(2, 4), 16);
+    var blue = parseInt(hex.slice(4, 6), 16);
+    var brightness = red * 299 + green * 587 + blue * 114;
+    return brightness >= 180000 ? "default" : "black-translucent";
+  }
+
   function paintRealBackground() {
     var path = normalizedPath();
     var host = routeHost();
@@ -115,6 +127,7 @@
     var root = document.documentElement;
     var appRoot = document.querySelector("app-root");
     var meta = document.querySelector('meta[name="theme-color"]');
+    var appleStatus = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
 
     root.style.setProperty("--ios-screen-background", color);
     root.style.setProperty("--theme-color", color);
@@ -131,6 +144,7 @@
       host.style.setProperty("background-color", color, "important");
     }
     if (meta) meta.setAttribute("content", color);
+    if (appleStatus) appleStatus.setAttribute("content", statusBarStyleFor(color));
 
     lastPath = path;
     lastColor = color;
