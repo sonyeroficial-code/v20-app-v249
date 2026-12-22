@@ -1,6 +1,6 @@
 'use strict';
 
-var OFFLINE_VERSION = 'v347';
+var OFFLINE_VERSION = 'v342';
 var OFFLINE_CACHE = 'yapeton-offline-' + OFFLINE_VERSION;
 var OFFLINE_MANIFEST = '/offline-assets.json';
 var APP_FALLBACKS = ['/', '/index.html'];

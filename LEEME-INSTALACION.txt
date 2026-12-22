@@ -1,4 +1,4 @@
-V58 — SVG YAPE DIBUJADO AL COMPARTIR (BUILD 347, BASE V346)
+V53 — VOUCHER Y BILLETE INSTANTÁNEO (BUILD 342, BASE V341)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,7 +18,7 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 347 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 342 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
@@ -50,24 +50,6 @@ IMPORTANTE
   y con prioridad baja para que no compita durante la entrada al voucher.
 - El confeti comienza apenas el billete está pintado. Si la imagen demora, un
   límite de 650 ms inicia la animación para que el check nunca aparezca tarde.
-- Al compartir un yapeo recién realizado, la copia elimina el check clonado y
-  agrega el logo Yape como una capa fija independiente sobre el billete.
-- La capa usa posición, tamaño y prioridad propios, por lo que ya no depende de
-  que Android pueda capturar el contenedor SVG de la animación del check.
-- El check visible continúa animándose normalmente; el cambio se aplica solo
-  a la imagen PNG preparada para compartir o descargar.
-- En iPhone, el confeti y el check vuelven a comenzar con el retardo original
-  de 300 ms; la carga del billete ya no puede adelantarlos ni alterar su ritmo.
-- La sincronización del billete con el inicio de las animaciones queda limitada
-  exclusivamente a Android, donde sí mejora la fluidez de entrada al voucher.
-- El yapeo nuevo precarga oculto el mismo /assets/LogoYape.svg que ya utiliza el
-  comprobante de Movimientos; no se usa una animación como logo.
-- Al compartir, se elimina el check únicamente de la copia y se muestra el SVG
-  ya cargado. El check real de Android y iPhone permanece intacto y animado.
-- Para evitar que Android omita el SVG al capturar el HTML, el logo se dibuja
-  directamente sobre el canvas PNG final, usando el mismo LogoYape.svg.
-- El logo se coloca con la misma posición y ancho de 12vw que el comprobante
-  compartido desde Movimientos; no depende de Lottie ni de otra animación.
 - iPhone conserva el comportamiento visual aprobado de la versión anterior.
 - En Herramientas, Mi cuenta y Primera configuración, el área de la hora y la
   isla dinámica usa fondo blanco con indicadores oscuros, igual que la pantalla.

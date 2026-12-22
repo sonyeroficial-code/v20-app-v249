@@ -16412,7 +16412,6 @@ function ne(t, e) {
       X(2, "div", 15),
       B(3, "div", 16),
       X(4, "div", 18),
-      X(5, "img", 89),
       G()());
   }
   if (t & 2) {
@@ -17052,7 +17051,7 @@ var Ut = new Map(),
       ngAfterViewInit() {
         ((this.animationInitTimer = setTimeout(
           () => this.startAnimationsOnce(),
-          this.isAndroidConfetti ? 650 : 300,
+          650,
         )),
           document.addEventListener(
             "visibilitychange",
@@ -17062,11 +17061,10 @@ var Ut = new Map(),
           document.addEventListener("contextmenu", this.blockContext));
       }
       onPersonajeImageLoad() {
-        (this.personajeImgLoaded = !0),
-          this.isAndroidConfetti &&
-            requestAnimationFrame(() =>
-              requestAnimationFrame(() => this.startAnimationsOnce()),
-            );
+        ((this.personajeImgLoaded = !0),
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => this.startAnimationsOnce()),
+          ));
       }
       startAnimationsOnce() {
         if (this.animationsDestroyed || this.animationInitStarted) return;
@@ -17847,20 +17845,8 @@ var Ut = new Map(),
               ";width:100%;height:auto;margin:0;min-height:0;background:transparent;"),
               h.querySelector(".img-shield")?.remove());
             let d = h.querySelector(".personaje-img");
-            if (
-              (d && ((d.style.opacity = "1"), (d.style.transition = "none")),
-              !this.voucher)
-            ) {
-              let C = h.querySelector(".yape-logo-overlay"),
-                p = h.querySelector(".share-logo-yape");
-              (C?.querySelector("#check-container")?.remove(),
-                C &&
-                  (C.style.cssText = `position:absolute;top:${0.12 * s}px;left:${0.08 * s}px;z-index:99;display:block;`),
-                p &&
-                  (p.style.cssText =
-                    "display:none;width:0;height:0;opacity:0;pointer-events:none;"));
-            }
-            n.appendChild(h);
+            (d && ((d.style.opacity = "1"), (d.style.transition = "none")),
+              n.appendChild(h));
           } else {
             let h = document.createElement("div");
             h.style.cssText = "width:90%;padding-bottom:8vw;";
@@ -17884,20 +17870,6 @@ var Ut = new Map(),
               backgroundColor: null,
               logging: !1,
             });
-            if (!this.voucher) {
-              let m = n.querySelector(".share-logo-yape"),
-                f = h.getContext("2d");
-              if (m && f)
-                try {
-                  m.decode && (yield m.decode().catch(() => {}));
-                  let v = h.width / s,
-                    x = 0.08 * s * v,
-                    S = 0.12 * s * v,
-                    w = 0.12 * s * v,
-                    k = w * (272 / 214);
-                  f.drawImage(m, x, S, w, k);
-                } catch {}
-            }
             document.body.contains(n) && document.body.removeChild(n);
             let d = h.toDataURL("image/png", 0.92),
               C = yield (yield fetch(d)).blob(),
@@ -18377,22 +18349,11 @@ var Ut = new Map(),
               3,
               "click",
             ],
-            [
-              "src",
-              "/assets/LogoYape.svg",
-              "alt",
-              "Yape",
-              1,
-              "share-logo-yape",
-              2,
-              "display",
-              "none",
-            ],
           ],
           template: function (i, s) {
             (i & 1 &&
               (B(0, "div", 0),
-              it(1, se, 5, 6, "div", 1)(2, ne, 6, 6, "div", 1)(
+              it(1, se, 5, 6, "div", 1)(2, ne, 5, 6, "div", 1)(
                 3,
                 le,
                 3,
