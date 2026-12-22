@@ -56,8 +56,8 @@
       }
       localStorage.removeItem('v20-device-profile-ready');
 
-      /* V336: Home sin espacio duplicado y barra blanca en Mi Perfil. */
-      var appBuild = '336';
+      /* V337: barra superior usa el color real de Recargas y Pagar Servicio. */
+      var appBuild = '337';
       try {
         if (localStorage.getItem('bebote-app-build') !== appBuild) {
           localStorage.setItem('bebote-app-build', appBuild);
@@ -66,7 +66,7 @@
 
       if (!('serviceWorker' in navigator)) return;
       try {
-        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=336', {
+        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=337', {
           scope: '/',
           updateViaCache: 'none'
         });
@@ -103,7 +103,7 @@
     <link rel="icon" href="data:,">
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#742284">
-    <script src="/assets/ios-screen-background-v274.js?v=336"></script>
+    <script src="/assets/ios-screen-background-v274.js?v=337"></script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="apple-touch-icon" href="/assets/icons/Icon.png">

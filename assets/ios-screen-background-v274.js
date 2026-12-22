@@ -26,7 +26,7 @@
     "/qrcode": "#000000",
     "/dox": "#120019",
     "/servicestg": "#09090f",
-    "/servicios": "#9000aa",
+    "/servicios": "#87009e",
     "/monto": "#ffffff",
     "/yapear": "#ffffff",
     "/bancos": "#ffffff",
@@ -111,8 +111,25 @@
     return style.display !== "none" && style.visibility !== "hidden";
   }
 
+  function elementVisible(selector) {
+    var element = document.querySelector(selector);
+    if (!element || element.hidden) return false;
+    var style = getComputedStyle(element);
+    return style.display !== "none" &&
+      style.visibility !== "hidden" &&
+      style.opacity !== "0";
+  }
+
   function screenColor(path, host) {
     if (path === "/home" && profileMenuOpen()) return "#ffffff";
+    /* La entrada de recargas es morada; los pasos posteriores son blancos. */
+    if (path === "/recargar" && elementVisible("#sonyer-recarga-entry-v87")) {
+      return "#8b009d";
+    }
+    /* Pagar Servicio es una hoja blanca dentro de la ruta morada Servicios. */
+    if (path === "/servicios" && elementVisible("app-servicios .service-payment")) {
+      return "#ffffff";
+    }
     var hostColor = colorFromHost(host);
     if (path === "/" && hostColor) return hostColor;
     return mappedRouteColor(path) || hostColor || "#742284";
@@ -181,7 +198,18 @@
       var host = routeHost();
       var nextColor = screenColor(path, host);
       if (path !== lastPath || nextColor !== lastColor || host) schedulePaint();
-    }).observe(appRoot, { childList: true, subtree: true });
+    }).observe(appRoot, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: [
+        "hidden",
+        "class",
+        "style",
+        "data-sonyer-recarga-step",
+        "data-sonyer-recarga-ready"
+      ]
+    });
   }
 
   ["popstate", "hashchange", "pageshow", "resize", "orientationchange"].forEach(function (eventName) {
