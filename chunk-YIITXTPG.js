@@ -1,1 +1,0 @@
-import{a,b}from"./chunk-EUPQSLJ2.js";import"./chunk-CAXFKXXM.js";import"./chunk-54T6QQR2.js";import"./chunk-42WZEOH4.js";import"./chunk-CPY2PVHH.js";import"./chunk-V726JLR5.js";import"./chunk-OKMIFRQF.js";import"./chunk-CGT2X6C5.js";export{b as ConfigAppComponent,a as getFrecuentes};

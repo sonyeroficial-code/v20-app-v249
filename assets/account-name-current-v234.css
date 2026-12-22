@@ -1,5 +1,0 @@
-/* Respeta las mayusculas y minusculas escritas por el usuario. */
-body app-root app-cuenta .identity-name input,
-body app-root app-cuenta input[name="setup-name"] {
-  text-transform: none !important;
-}

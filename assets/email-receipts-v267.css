@@ -1,4 +1,0 @@
-html body app-cuenta .email-receipt-status{width:max-content!important;max-width:calc(100% - 15vw)!important;margin:1.5vw 0 0 13.5vw!important;padding:1.2vw 2.5vw!important;display:inline-flex!important;align-items:center!important;border-radius:99vw!important;color:#8b5a00!important;background:#fff2d9!important;font-size:2.7vw!important;font-weight:850!important;line-height:1!important;letter-spacing:.06vw!important;text-transform:uppercase!important}
-html body app-cuenta .email-receipt-status.is-active{color:#087565!important;background:#dff8f1!important}
-html body app-cuenta .email-receipt-status.is-error{color:#b43850!important;background:#ffe8ed!important}
-@media (min-width:650px){html body app-cuenta .email-receipt-status{max-width:420px!important;margin:7px 0 0 65px!important;padding:6px 12px!important;font-size:12px!important}}
