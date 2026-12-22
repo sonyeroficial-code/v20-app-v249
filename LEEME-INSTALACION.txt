@@ -1,4 +1,4 @@
-V49 — ESCÁNER QR CON CÁMARA EN IPHONE (BUILD 338, BASE V337)
+V50 — DETECCIÓN QR REAL EN CÁMARA IPHONE (BUILD 339, BASE V338)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,7 +18,7 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 338 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 339 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
@@ -54,10 +54,10 @@ IMPORTANTE
   su mismo morado; al pasar al formulario blanco cambia automáticamente.
 - La pantalla Pagar Servicio usa blanco en el área superior con indicadores
   oscuros, mientras la pantalla principal de Servicios conserva su morado.
-- En iPhone, el escáner de cámara usa el trabajador jsQR en lugar del detector
-  nativo inestable y analiza el centro de la imagen con mayor resolución.
-- El análisis en vivo intenta QR normales e invertidos y solicita enfoque
-  continuo cuando WebKit y la cámara del dispositivo lo permiten.
+- En iPhone, el escáner procesa directamente los cuadros de la cámara; ya no
+  depende del Worker que podía mostrar imagen sin entregar ninguna detección.
+- El lector revisa el centro con alta resolución y también el cuadro completo,
+  reconoce QR normales o invertidos y mantiene el enfoque continuo disponible.
 - Android conserva sin cambios su lector de cámara aprobado.
 - Los trabajadores y módulos antiguos que ya no utiliza la app no vienen en
   este paquete completo.
