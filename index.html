@@ -56,8 +56,8 @@
       }
       localStorage.removeItem('v20-device-profile-ready');
 
-      /* V333: barra superior blanca en las pantallas claras de iPhone. */
-      var appBuild = '333';
+      /* V334: espacio superior corto para el voucher en iPhone. */
+      var appBuild = '334';
       try {
         if (localStorage.getItem('bebote-app-build') !== appBuild) {
           localStorage.setItem('bebote-app-build', appBuild);
@@ -66,7 +66,7 @@
 
       if (!('serviceWorker' in navigator)) return;
       try {
-        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=333', {
+        var registration = await navigator.serviceWorker.register('/notification-sw-v282.js?v=334', {
           scope: '/',
           updateViaCache: 'none'
         });
@@ -117,7 +117,7 @@
     <link rel="stylesheet" href="/assets/voucher-official-colors-v274.css?v=274">
     <link rel="stylesheet" href="/assets/voucher-visual-restored-v282.css?v=282">
     <!-- V315: la adaptación validada de V21 carga al final para que ningún estilo posterior la pise. -->
-    <link rel="stylesheet" href="/assets/voucher-home-adaptation-v239.css?v=317">
+    <link rel="stylesheet" href="/assets/voucher-home-adaptation-v239.css?v=334">
     <link rel="stylesheet" href="/assets/home-swipe-delete-v55.css">
     <link rel="stylesheet" href="/assets/home-more-panel-smooth-v56.css">
     <link rel="stylesheet" href="/assets/add-movement-fullscreen-v69.css?v=71">

@@ -1,4 +1,4 @@
-V44 — BARRA BLANCA IPHONE + OFFLINE SEGURO (BUILD 333, BASE V331)
+V45 — VOUCHER IPHONE MÁS ABAJO + OFFLINE SEGURO (BUILD 334, BASE V333)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,7 +18,7 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 333 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 334 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
@@ -44,6 +44,8 @@ IMPORTANTE
   isla dinámica usa fondo blanco con indicadores oscuros, igual que la pantalla.
 - En las pantallas moradas, iPhone conserva el fondo morado y los indicadores
   claros; el estilo de la barra superior cambia según el color de cada pantalla.
+- El voucher en iPhone comienza 2.5vw más abajo de la zona segura para evitar
+  que el billete y el botón de cierre se mezclen con el difuminado superior.
 - Los trabajadores y módulos antiguos que ya no utiliza la app no vienen en
   este paquete completo.
 - Al publicar en Vercel, sube también vercel.json. Evita el error 404 al volver

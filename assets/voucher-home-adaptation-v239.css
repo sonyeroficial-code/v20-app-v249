@@ -41,6 +41,12 @@ app-yapeo-editado.voucher-ios #recibo-padre.father{
   padding-bottom:max(env(safe-area-inset-bottom,0px),14px)!important;
 }
 
+/* V334: separación corta bajo la barra superior del iPhone. */
+html.ios-viewport-v250 app-yapeo #recibo-padre.father,
+html.ios-viewport-v250 app-yapeo-editado #recibo-padre.father{
+  padding-top:calc(env(safe-area-inset-top,0px) + 2.5vw)!important;
+}
+
 /* En iPhone la X debe quedar debajo del reloj/isla dinámica. */
 app-yapeo.voucher-ios #recibo-padre > .inicioCom,
 app-yapeo.voucher-ios #recibo-padre > #inicioCom-btn,
@@ -48,7 +54,7 @@ html.ios-viewport-v250 app-yapeo #recibo-padre > .inicioCom,
 html.ios-viewport-v250 app-yapeo #recibo-padre > #inicioCom-btn,
 html.ios-viewport-v250 app-yapeo-editado #recibo-padre > .inicioCom,
 html.ios-viewport-v250 app-yapeo-editado #recibo-padre > #inicioCom-btn{
-  top:max(env(safe-area-inset-top,0px),5.5vw)!important;
+  top:calc(max(env(safe-area-inset-top,0px),5.5vw) + 2.5vw)!important;
   right:max(env(safe-area-inset-right,0px),0px)!important;
   z-index:10!important;
 }
