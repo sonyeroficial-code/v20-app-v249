@@ -1,4 +1,4 @@
-V53 — VOUCHER Y BILLETE INSTANTÁNEO (BUILD 342, BASE V341)
+V54 — LOGO YAPE AL COMPARTIR CORREGIDO (BUILD 343, BASE V342)
 
 INSTALACIÓN
 1. Extrae el archivo ZIP completo.
@@ -18,7 +18,7 @@ ESTRUCTURA
 IMPORTANTE
 - No cambies los nombres ni muevas los archivos chunk-*.js.
 - No abras index.html directamente como file://; usa el servidor de Acode.
-- El BUILD 342 conserva el caché anterior hasta que la versión nueva termina
+- El BUILD 343 conserva el caché anterior hasta que la versión nueva termina
   de precargarse; después el trabajador elimina las versiones antiguas.
 - Si falta aunque sea un recurso, la versión incompleta no se activa y la app
   sigue usando el caché anterior en vez de mostrar una pantalla negra.
@@ -50,6 +50,10 @@ IMPORTANTE
   y con prioridad baja para que no compita durante la entrada al voucher.
 - El confeti comienza apenas el billete está pintado. Si la imagen demora, un
   límite de 650 ms inicia la animación para que el check nunca aparezca tarde.
+- Al compartir un yapeo recién realizado, la copia sustituye únicamente el
+  check animado por el logo Yape, igual que el comprobante de Movimientos.
+- El check visible continúa animándose normalmente; el cambio se aplica solo
+  a la imagen PNG preparada para compartir o descargar.
 - iPhone conserva el comportamiento visual aprobado de la versión anterior.
 - En Herramientas, Mi cuenta y Primera configuración, el área de la hora y la
   isla dinámica usa fondo blanco con indicadores oscuros, igual que la pantalla.

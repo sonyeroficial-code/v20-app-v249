@@ -17844,9 +17844,21 @@ var Ut = new Map(),
             ((h.style.cssText +=
               ";width:100%;height:auto;margin:0;min-height:0;background:transparent;"),
               h.querySelector(".img-shield")?.remove());
-            let d = h.querySelector(".personaje-img");
-            (d && ((d.style.opacity = "1"), (d.style.transition = "none")),
-              n.appendChild(h));
+            let d = h.querySelector(".personaje-img"),
+              C = h.querySelector(".yape-logo-overlay");
+            if (
+              (d && ((d.style.opacity = "1"), (d.style.transition = "none")),
+              C && !C.querySelector("img"))
+            ) {
+              C.innerHTML = "";
+              let p = document.createElement("img");
+              ((p.src = "/assets/LogoYape.svg"),
+                (p.alt = "Yape"),
+                (p.style.cssText =
+                  "width:15vw;height:auto;display:block;opacity:1;"),
+                C.appendChild(p));
+            }
+            n.appendChild(h);
           } else {
             let h = document.createElement("div");
             h.style.cssText = "width:90%;padding-bottom:8vw;";
