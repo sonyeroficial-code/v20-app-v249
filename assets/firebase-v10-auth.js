@@ -26,6 +26,45 @@ const cleanUser = value => String(value || "").trim().toLowerCase();
 const cleanEmail = value => String(value || "").trim().toLowerCase();
 const validEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail(value));
 
+// Resolve a linked and verified Telegram ID to the canonical seller username.
+// Seller usernames keep working exactly as they did before this integration.
+async function resolveSellerId(value) {
+  const input = cleanId(value);
+  if (!/^\d{5,20}$/.test(input)) return input;
+  // Primary: verify the Telegram identity using the authorized bot.
+  try {
+    const response = await fetch(
+      'https://sonyer-ventas-bot.sonyer-oficial.workers.dev/seller-resolve?id=' + encodeURIComponent(input),
+      { cache: 'no-store', mode: 'cors' }
+    );
+    if (response.ok) {
+      const data = await response.json();
+      const seller = cleanId(data && data.sellerId);
+      if (/^[A-Z0-9_]{3,20}$/.test(seller)) return seller;
+    }
+    // An explicit 404 means the ID is not authorized; don't bypass that decision.
+    if (response.status === 404 || response.status === 403) return input;
+  } catch (error) {
+    console.warn('Consulta Telegram desde la app no disponible:', error && error.message);
+  }
+  // Backup: inspect the existing, verified seller linkage directly in Firestore.
+  // It is read-only and uses the same sellers collection as username registration.
+  try {
+    const matches = await getDocs(query(
+      collection(db, 'sellers'), where('telegramId', '==', input)
+    ));
+    const verified = matches.docs.find(item => {
+      const seller = item.data() || {};
+      return seller.telegramVerified === true && seller.active === true &&
+        cleanId(seller.telegramId) === input;
+    });
+    if (verified && /^[A-Z0-9_]{3,20}$/.test(verified.id)) return verified.id;
+  } catch (error) {
+    console.warn('No se pudo consultar el enlace de Telegram en Firestore:', error && error.code);
+  }
+  return input;
+}
+
 function visibleUser(value) {
   const user = cleanUser(value);
   if (user.startsWith("yape_")) return cleanUser(user.slice(5));
@@ -305,7 +344,7 @@ function observable(promiseFactory) {
 }
 
 async function login(sellerIdValue, usernameValue, passwordValue) {
-  const sellerId = cleanId(sellerIdValue);
+  const sellerId = await resolveSellerId(sellerIdValue);
   const submittedUsername = cleanUser(usernameValue);
   const password = String(passwordValue || "").trim();
   if (!sellerId || !submittedUsername || password.length < 4) return { mensaje: "Credenciales incorrectas" };
@@ -366,8 +405,30 @@ async function login(sellerIdValue, usernameValue, passwordValue) {
   };
 }
 
+// Aviso al bot: Firebase verifica el token antes de leer el registro en el servidor.
+// El envío es independiente del registro; no contiene contraseñas ni cambia la cuenta.
+async function notifyTelegramNewAccount(userDocId, firebaseIdToken) {
+  if (!userDocId || !firebaseIdToken) return false;
+  // Wait for confirmation before the registration view navigates away.
+  // A failed Telegram request MUST NOT undo the Firebase registration.
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const response = await fetch("https://sonyer-ventas-bot.sonyer-oficial.workers.dev/register-notify", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ uid: userDocId, idToken: firebaseIdToken }),
+      signal: controller.signal
+    });
+    if (!response.ok) console.warn("Aviso Telegram no confirmado:", response.status);
+    return response.ok;
+  } catch (error) {
+    console.warn("Aviso Telegram no confirmado. Comprueba la conectividad y los logs del Worker.");
+    return false;
+  } finally { clearTimeout(timeout); }
+}
+
 async function register(sellerIdValue, usernameValue, passwordValue, emailValue) {
-  const sellerId = cleanId(sellerIdValue);
+  const sellerId = await resolveSellerId(sellerIdValue);
   const username = cleanUser(usernameValue);
   const password = String(passwordValue || "").trim();
   const email = cleanEmail(emailValue);
@@ -394,6 +455,8 @@ async function register(sellerIdValue, usernameValue, passwordValue, emailValue)
       sourceLabel: APP_SOURCE, createdAt: serverTimestamp()
     });
     rememberCredentials(sellerId, username, password, createdRef.id);
+    // Confirm receipt before the app changes screens, without invalidating signup if Telegram is offline.
+    await notifyTelegramNewAccount(createdRef.id, authCreated.idToken);
     return { response: "User registrado correctamente", uid: createdRef.id };
   } catch (error) {
     if (authCreated && authCreated.idToken) {
@@ -406,7 +469,7 @@ async function register(sellerIdValue, usernameValue, passwordValue, emailValue)
 }
 
 async function changePassword(sellerIdValue, usernameValue, oldPasswordValue, newPasswordValue) {
-  const sellerId = cleanId(sellerIdValue);
+  const sellerId = await resolveSellerId(sellerIdValue);
   const username = cleanUser(usernameValue);
   const oldPassword = String(oldPasswordValue || "").trim();
   const newPassword = String(newPasswordValue || "").trim();
